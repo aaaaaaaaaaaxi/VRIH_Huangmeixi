@@ -1,0 +1,622 @@
+% ===========================================================================
+%  VolOpera — 技术论文 (VRIH 正刊投稿版)
+%  目标期刊: Virtual Reality & Intelligent Hardware (Elsevier/KeAi)
+%  编译: XeLaTeX (Overleaf: Menu -> Settings -> Compiler -> XeLaTeX)
+%  说明: 参考文献由 make_bibitems.py 生成并内联在文末（顺序编码制）
+%        投稿上传文件（全部平铺，无子文件夹）：
+%          VRIH-technical-paper.tex   -> item type = Manuscript
+%          VRIH2026.cls               -> item type = Manuscript（编译必需）
+%          Figure_1.jpg               -> item type = Figure
+%          Figure_2.png               -> item type = Figure
+%        .tex 中的图名与上传名必须完全一致，EM 才能编译定位。
+% ===========================================================================
+\documentclass{VRIH2026}
+
+% --- Overleaf 兼容：官方 cls 硬编码 Times New Roman（微软字体），无则回退 ---
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}}
+
+% --- 官方 cls 第 657 行把奇数页页眉写死成样例论文的作者和标题，在此覆盖 ---
+\makeatletter
+\fancyhead[CO]{\bahao\@runhead}
+\makeatother
+\thispagestyle{empty}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\pdfstringdefDisableCommands{\renewcommand*{\bm}[1]{#1}}
+\usepackage{bm}
+
+\begin{document}
+
+% ===========================================================================
+% 稿件元信息
+% ===========================================================================
+\ensubject{Computer Graphics Techniques}
+\ArticleType{Article}
+
+\title{VolOpera: A Dual Gaussian Splatting Pipeline for Volumetric and Interactive Digital Human Reconstruction of Huangmei Opera}
+{[VolOpera: A dual Gaussian splatting pipeline for Huangmei opera digital humans]}
+
+\author[1]{[Given Name Family]}{[corresponding.author@example.edu.cn]}
+\runhead{\textit{Virtual Reality \& Intelligent Hardware}}
+
+\AuthorCitation{[Family G N, Family G N. VolOpera: A dual Gaussian splatting pipeline]}
+
+\address[1]{[Department, School of [X], The Hong Kong University of Science and Technology
+(Guangzhou), [City] [Postcode], China]}
+
+% ===========================================================================
+% 摘要（<= 250 词）与关键词（1-7 个）
+% ===========================================================================
+\abstract{{\bf Abstract:} Reconstructing a digital human from a traditional Chinese
+opera performer requires solving two problems at once: faithfully reproducing a staged
+performance with its costume dynamics and stylized stage steps, and producing an animatable
+embodiment that can respond to a user in real time. Existing techniques address these
+separately. Dynamic Gaussian reconstruction captures performance detail but treats every
+frame independently, so the result cannot be reposed. Animatable Gaussian avatars bind
+appearance to a parametric body model, but are typically trained on a single generic subject
+and are not designed for the long-sleeved costumes and highly stylized movement of Chinese
+opera. We present VolOpera, a capture-to-interaction pipeline that combines both in one
+system for Huangmei Opera, a national intangible cultural heritage form. A 32-view studio
+capture of the costumed performer is reconstructed frame by frame with a dual Gaussian
+method and compressed into a streamable per-frame sequence for volumetric playback. A second
+32-view capture in training attire yields per-frame body parameters and appearance images
+that train an animatable Gaussian avatar and a categorized movement library of conversational
+actions, hand shapes, stage steps, and plot-specific excerpts. At run time, speech recognition,
+retrieval-augmented generation over a curated Huangmei knowledge base, a large language model,
+speech synthesis, and semantic motion selection drive the avatar in Unity on tethered VR
+hardware. We describe the pipeline, its engineering choices, and the design rationale that
+makes the combination coherent for opera.}
+
+\keywords{{\bf Keywords:} 3D Gaussian splatting; volumetric video; digital human; Chinese opera; intangible cultural heritage; virtual reality}
+
+\maketitle
+
+% ===========================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Intangible cultural heritage encompasses traditions, knowledge, and skills that communities
+transmit across generations and continually recreate through practice \cite{1}. Chinese opera
+is a prominent example: it integrates singing, stylized speech, codified bodily technique,
+stage steps, hand gestures, role types, and symbolic spatial movement. Huangmei Opera, a
+regional form centred on the Anhui and Hubei area, was listed among China's first batch of
+national representative intangible cultural heritage projects in 2006 \cite{2}. Because the
+performer's body carries the meaning, digitizing this form is not a matter of recording an
+image but of reconstructing a body in motion, in costume, in space.
+
+Two technical requirements follow from this, and they pull in opposite directions. The first is
+\emph{representational fidelity}: a viewer must be able to see the performance as it was
+enacted, including the water-sleeve dynamics of the costume, the codified stage steps, and the
+spatial relation between performer and stage. The second is \emph{interactivity}: the same
+performer must be able to answer questions, demonstrate specific movements, and respond to a
+user's initiative, so that the digital human becomes an interpreter rather than a recording.
+
+Recent Gaussian representations make both requirements reachable, but not simultaneously.
+Dynamic Gaussian methods reconstruct performance directly from multi-view video and achieve
+high visual fidelity at real-time rendering cost \cite{3,4}. Their defining property is that
+every frame is reconstructed independently: the output is a sequence of per-frame models
+rather than a single object with a controllable state, so it cannot be reposed, retimed, or
+driven by an animation. Animatable Gaussian avatars invert the trade-off. They couple a
+parametric body representation with a learned appearance field, so that new motion can drive
+the avatar \cite{16,17,18}, as in pruned blendshape mobile avatars \cite{5}. What they do not
+retain is the specificity of a staged performance: they are designed around a subject in
+ordinary clothing and ordinary movement.
+
+Chinese opera makes this gap concrete. The water sleeves and headdress of the costume generate
+large non-rigid motion at the silhouette boundary, which is exactly where independent per-frame
+reconstruction degrades. The stage steps are highly stylized and carry codified meaning, so a
+generic motion source cannot substitute for them. And the identity of the performer is
+themselves a cultural object: a digital human that changes face, costume, or body between the
+performance and the interaction phase breaks the continuity that makes the reconstruction
+trustworthy in the first place.
+
+We present VolOpera, a capture-to-interaction pipeline that combines dynamic and animatable
+Gaussian representations in a single system for Huangmei Opera. The design is driven by five
+requirements stated in Section~\ref{sec:requirements}: faithful reconstruction of the staged
+performance; an animatable embodiment with the same identity; a motion repertoire that carries
+opera semantics rather than generic gestures; a knowledge-grounded conversational layer; and
+real-time operation on commodity VR hardware. The central design decision is to capture the same
+performer twice under different conditions and to reconstruct those two sessions with two
+complementary techniques, then to join them at run time through a shared motion vocabulary
+rather than through a single unified representation.
+
+This paper is a technical report on that pipeline and the engineering decisions behind it. The
+system's evaluation with human participants forms a separate study, which is cited where it is
+referenced below; this paper concentrates on the reconstruction and interaction techniques
+themselves. Our contributions are:
+
+\begin{enumerate}
+\item A \emph{dual-representation} capture-to-interaction pipeline for a cultural performing
+form, in which one performer yields both a streamable per-frame Gaussian sequence for
+faithful performance playback and a parametrically driven Gaussian avatar for real-time
+interaction, sharing a single identity (Section~\ref{sec:pipeline}).
+\item A motion library that represents opera-specific movement, including codified hand shapes
+and stage steps, as body-parameter sequences that can be retrieved by semantic label, and the
+runtime mechanism that produces those labels from an answer's meaning (Section~\ref{sec:motion}).
+\item A knowledge-grounded interaction stack that connects speech recognition, retrieval over a
+curated cultural knowledge base, language-model generation, speech synthesis, and motion
+selection into a single run-time loop deployed in a VR engine (Section~\ref{sec:runtime}).
+\item An engineering account of the combination on Huangmei Opera, including the capture
+configuration, the reconstruction and compression stages, the data volumes involved, and the
+failure modes observed for opera-specific motion and costume (Sections~\ref{sec:impl}--\ref{sec:discussion}).
+\end{enumerate}
+
+% ===========================================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Volumetric video: capture, representation, and playback}
+\label{sec:rw-volumetric}
+
+Volumetric video records a subject as temporally varying three-dimensional content, allowing
+viewers to change position and viewing direction with six degrees of freedom
+\cite{8,9,10,11}. Early pipelines relied on textured geometry; a large body of work has since
+addressed content creation for immersive extended reality \cite{10}. In virtual and augmented
+reality, volumetric capture avatars have been shown to support close observation and active
+exploration, at the cost of occlusion problems, reconstruction artifacts under rapid motion, and
+rendering expense \cite{11,13}. These properties make volumetric video well suited to
+performance documentation, where the observer's interest lies in bodily technique rather than in
+a narrative frame.
+
+\subsection{Dynamic and animatable Gaussian human representations}
+\label{sec:rw-gaussians}
+
+3D Gaussian splatting represents a scene as an explicit set of anisotropic Gaussian primitives
+and renders it in real time \cite{3}. Applied to humans, two families of methods have emerged.
+\emph{Dynamic} methods reconstruct each frame of a performance independently and interpolate
+between them, which gives high fidelity for captured motion; DualGS improves robustness for
+human-centric volumetric video under occlusion and fast movement \cite{4}.
+\emph{Animatable} methods instead bind appearance to a parametric body model, so that the
+appearance can be driven by new motion. GaussianAvatar derives an animatable model from a
+single video \cite{16}, SplattingAvatar embeds Gaussians in a mesh for real-time animation
+\cite{17}, DEGAS combines full-body motion with detailed facial expression \cite{18}, and
+pruned local blendshapes compress mobile avatars for real-time use on headset hardware
+\cite{5}. For expressive-body applications the body parameters are typically taken from a
+parametric model such as SMPL-X, which represents body, hands, and face jointly \cite{19,20}.
+
+The two families are complementary but are rarely combined in one system, because they solve
+different halves of the same problem. A dynamic sequence has no parametric handle and cannot
+answer a question; an animatable avatar has no staged performance and cannot show how a
+specific passage was actually enacted.
+
+\subsection{Digital representation of traditional Chinese opera}
+\label{sec:rw-opera}
+
+Several projects have documented Chinese opera for digital consumption. Kunqu performance has
+been captured as Gaussian volumetric video and compared against planar video and a
+motion-captured mesh character, with the Gaussian performance rated more highly for visual
+experience, immersion, cultural understanding, and engagement motivation \cite{7}. Cantonese
+opera performers have been captured volumetrically and placed in an interactive experience
+in which the user's own singing and gestures drive point-cloud effects \cite{14}. Situated
+narrative has connected opera performance to historical and material context in virtual
+reality \cite{15}. These works establish both the technical feasibility of volumetric opera and
+the cultural motivation for reconstructing it.
+
+\subsection{Conversational virtual humans with grounded knowledge}
+\label{sec:rw-dialogue}
+
+Virtual humans that converse can shift cultural presentation from scripted monologue to
+user-driven inquiry, and large language models allow open-ended responses paired with
+actions matched to the answer \cite{26}. Grounding such responses in curated material is
+usually achieved with retrieval-augmented generation \cite{21}, and the spoken channel can be
+handled by dedicated automatic speech recognition toolkits \cite{22,23} and neural speech
+synthesis \cite{25}. Our system assembles these components into a run-time loop in which the
+same mechanism that generates the answer also selects the movement that accompanies it.
+
+% ===========================================================================
+\section{System Overview and Design Requirements}
+\label{sec:overview}
+
+Fig.~\ref{fig:overview} summarizes the system. A shared immersive environment hosts three
+stages: the reconstruction of the historic Yuqingtang opera stage in Qimen County, Huangshan,
+Anhui Province, a Qing-dynasty ancestral-hall performance space associated with local opera
+and community activity \cite{6}; the presentation of the performance, either as planar video or
+as volumetric Gaussian content; and an interactive Gaussian avatar that answers questions and
+demonstrates movements.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{Figure_1.jpg}
+  \caption{Overview of the VolOpera system: a reconstructed historic opera stage, the
+  volumetric presentation of a Huangmei Opera excerpt, and an interactive Gaussian avatar
+  derived from the same professional performer.}
+  \label{fig:overview}
+\end{figure}
+
+\subsection{Design requirements}
+\label{sec:requirements}
+
+The combination reported in this paper follows from five requirements, which we state
+explicitly because each one constrains a different part of the pipeline.
+
+\begin{description}
+\item[R1, Performance fidelity.] The staged performance must be reproduced as captured, with
+costume dynamics and stage steps visible from free viewpoints.
+\item[R2, Animatable embodiment.] The performer must also exist in a form that can be driven by
+new motion parameters, so that the system can respond rather than only replay.
+\item[R3, Identity continuity.] Both representations must be recognizably the same performer.
+Splitting the pipeline across two unrelated subjects would undermine the cultural claim.
+\item[R4, Opera-specific motion.] The motion repertoire must include codified hand shapes and
+stage steps and must be addressable by meaning, so that an explanation can be accompanied by
+the movement it describes.
+\item[R5, Deployability.] The complete loop must run in real time on hardware available to
+cultural institutions, not only on a research workstation.
+\end{description}
+
+R1 and R2 are the pair that motivates the central design decision, and they pull in opposite
+directions: a representation faithful to one specific performance is by construction
+non-reposable, whereas a parametrically controllable representation is by construction
+generic. R3 is what forces the solution to be a single performer rather than two assets, and
+R4 is what rules out a generic gesture library. R5 constrains the data formats that the
+reconstruction and interaction stages are allowed to produce.
+
+% ===========================================================================
+\section{Technical Pipeline}
+\label{sec:pipeline}
+
+Fig.~\ref{fig:pipeline} shows the pipeline. It has three parts: a volumetric performance
+branch that turns a costumed multi-view capture into a streamable Gaussian sequence; an
+avatar branch that turns a second multi-view capture into a parametrically driven Gaussian
+avatar together with a categorized movement library; and a run-time branch that joins speech,
+knowledge, language, and motion into a live interaction loop.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{Figure_2.png}
+  \caption{The VolOpera pipeline. A 32-view capture of the costumed performer is reconstructed
+  into a compressed sequence of per-frame Gaussian models for volumetric playback. A second
+  capture of the same performer in training attire is used to train a parameter-driven
+  Gaussian avatar and to construct a motion library. At run time, speech recognition,
+  knowledge-grounded response generation, speech synthesis, and motion selection drive the
+  avatar in Unity.}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{Volumetric performance branch}
+\label{sec:branch-volumetric}
+
+The professional performer was recorded in full stage costume performing an excerpt of
+\emph{The Female Consort Prince} in a 32-view capture studio. The synchronized image sets were
+reconstructed into a Gaussian representation with DualGS \cite{4}, which processes each frame
+independently and is designed for human-centric volumetric video under occlusion and fast
+motion. The reconstruction was exported as a sequence of per-frame models, then passed through
+the compression method supplied with DualGS to reduce model size and run-time rendering
+overhead.
+
+The resulting sequence satisfies R1 directly: because every frame carries the performer's
+appearance and pose as captured, costume dynamics and stage steps are reproduced exactly as
+performed, and a viewer can approach from any direction. It also exposes the cost of R1.
+Because the frames are independent, the sequence occupies storage and memory proportional to
+its length, and it cannot be retimed, reposed, or interrupted by another animation.
+
+\subsection{Avatar branch: body parameters and appearance}
+\label{sec:branch-avatar}
+
+The same performer was recorded a second time in training attire, performing training poses,
+everyday conversational actions, and Huangmei Opera movements. For every segment we retained
+the 32-view images as appearance-training data and extracted per-frame body parameters using
+the SMPL-X representation and its reference implementation \cite{19,20}. The resulting
+parameter sequences were organized into training poses, conversational gestures, and opera
+movements.
+
+The multi-view appearance images and their corresponding pose parameters were used to train an
+animatable Gaussian representation following the pruned-blendshape formulation of mobile
+avatars \cite{5}, together with a custom rendering and animation component in the target
+engine. The essential difference from the volumetric branch is that appearance and pose are
+coupled: a single appearance model is driven by arbitrary SMPL-X parameter sequences, so the
+avatar is no longer tied to the frames that were captured. This satisfies R2 and makes the
+identity of R3 tractable, since both branches originate from the same performer.
+
+Splitting the capture by clothing state is a deliberate consequence of R3 and R1. The
+volumetric branch requires the stage costume, because the costume is part of the performance
+being documented. The avatar branch uses training attire, because a parametric body model
+fitted to a person in a voluminous costume is unstable, and because the avatar performs a
+different role in the system. Preserving identity across the two branches therefore rests on
+the performer's face and body rather than on a single continuous capture.
+
+\subsection{Movement library construction}
+\label{sec:motion}
+
+To avoid a static talking head, we recorded a movement library with the same performer. It
+contains everyday conversational actions for greeting, listening, and expressing emotion, as
+well as basic Huangmei Opera hand shapes, stage steps, and movements corresponding to specific
+lyrics. Table~\ref{tab:motion} lists the categories. Each entry is stored as an SMPL-X
+parameter sequence, so that the same representation used to train the avatar also indexes the
+library; retrieval and playback therefore operate on a single parameter space and require no
+additional conversion.
+
+\begin{table}[H]
+  \caption{Movement library for the interactive Gaussian avatar. Every entry is stored as an
+  SMPL-X parameter sequence; 13 of the 41 recorded sequences were used for avatar training and
+  the remaining 28 form the retrievable library.}
+  \label{tab:motion}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.32\textwidth} >{\raggedright\arraybackslash}X}
+    \toprule
+    Action category & Action content \\
+    \midrule
+    Everyday conversational actions & Neutral pose; greeting; opera-style salutation;
+    chin-touching; temple-smoothing; nodding; head-shaking; thoughtful frown; anger;
+    surprise. \\
+    Opera movements: basic hand gestures & Orchid fingers; open palms; cloud-hand movements
+    (forward and reverse); praise gesture; opening a door; picking a flower; grooming. \\
+    Opera movements: basic stage steps & Cloud step; quick small steps; yuanchang (circular
+    gliding walk); qingyi-style gait. \\
+    Plot-specific movements & Five selected excerpts combining choreographed movements with
+    their corresponding sung lines. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The library is what allows R4 to be satisfied by a technical rather than a manual mechanism.
+Because opera hand shapes and stage steps are named cultural units rather than arbitrary
+gestures, they can be labelled, and a label can be produced as part of the answer itself. The
+label space is therefore part of the generation output rather than a separately configured
+mapping, and it can be extended by recording new segments without retraining the appearance
+model.
+
+\subsection{Run-time interaction stack}
+\label{sec:runtime}
+
+At run time, the loop proceeds as follows. Automatic speech recognition transcribes the
+user's spoken question \cite{22,23}. The recognized text and a curated knowledge base are
+supplied to the language model, which produces a grounded answer together with a motion label
+derived from the semantics of the answer and the conversational context \cite{21,24}. Speech
+synthesis and motion retrieval then proceed in parallel: the answer text is converted to
+speech approximating the performer's vocal characteristics \cite{25}, while the label
+selects a matching parameter sequence from the library. The engine loads the trained Gaussian
+avatar, drives it with the selected parameters, and synchronizes the synthesized speech with
+the retrieved action, which may be an everyday communicative gesture or an opera movement
+demonstration.
+
+Two design properties are worth stating explicitly. First, the motion label is generated
+together with the answer, so that the gesture and the explanation are produced from the same
+semantic content rather than from a rule table; an explanation of a stage step can therefore
+be accompanied by the corresponding stage step without a separate annotation pass. Second, the
+movement library is a separate artifact from the appearance model, so that adding
+opera-specific material does not require retraining, which keeps R4 and R5 compatible.
+
+% ===========================================================================
+\section{Implementation}
+\label{sec:impl}
+
+\subsection{Runtime and hardware}
+\label{sec:impl-runtime}
+
+The prototype was implemented in Unity 2022.3.62f3c1 and ran on a tethered Meta Quest 3
+connected to a workstation with an NVIDIA RTX A5000 GPU with 24~GB of video memory. A planar
+video channel was implemented as a comparison baseline, playing a 720p video at 24~fps on the
+stage screen through the engine's video player.
+
+The dynamic Gaussian volumetric sequence contained 2,218 frames played at 22~fps and was
+streamed and rendered through a dedicated Unity integration for dynamic Gaussian splatting.
+% TODO(VERIFY): 补上 DynGSplat-Unity 的仓库地址、作者与版本；官方模板脚注里只有裸名字，
+%              目前无可引用的正式出处，投稿前必须补齐或改写为匿名描述。
+
+\subsection{Data volumes}
+\label{sec:impl-volumes}
+
+The volumetric branch produced 2,218 per-frame Gaussian models, each exported as a PLY file
+and compressed before streaming. The avatar branch consumed 41 recorded motion sequences: 13
+were used to train the appearance model and the remaining 28 formed the retrievable library.
+A personalised speech model was trained from voice samples recorded with the performer's
+authorisation, so that the synthesised voice approximates her vocal characteristics.
+
+% TODO(VERIFY): 以下三组数字必须由你补齐 —— 这是技术论文最关键的一组数据：
+%   1) 压缩前后每个 Gaussian 模型的文件体积，以及总体积；
+%   2) 每帧的 Gaussian 数量、压缩后的点/参数数量；
+%   3) Quest 3 端的实际渲染帧率（稳定值）与延迟；
+%   4) 若有，重建精度指标（PSNR / SSIM / LPIPS）与训练/推理耗时。
+%   没有这些数字，评审无法判断"工程可行性"，技术论文会退化成系统介绍。
+
+\subsection{Communication architecture}
+\label{sec:impl-comms}
+
+The engine communicates with the cloud backend over WebSocket. Speech recognition runs on
+the backend; the knowledge base and the language model are likewise backend services; the
+synthesised audio and the selected motion label are returned to the client, which performs
+avatar loading, parameter playback, and audio synchronisation locally. This split keeps the
+per-frame rendering load, which is the dominant cost in the volumetric branch, on the
+workstation GPU and inside the rendering loop, while the generative components are free to
+scale independently.
+
+% ===========================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Why two representations rather than one}
+\label{sec:disc-dual}
+
+The obvious alternative to the dual-branch design is a single animatable avatar trained on the
+costumed capture, used for both the performance and the interaction. We did not adopt it for
+two reasons. First, a parametric body model fitted to a performer in stage costume is
+ill-conditioned: the water sleeves and headdress move non-rigidly and carry no reliable
+correspondence to the body parameters, which degrades both the pose extraction and the
+appearance training. Second, even where fitting succeeds, an animatable avatar reconstructs
+\emph{an approximation of} the performance rather than the performance itself, whereas the
+independent per-frame reconstruction reproduces what was enacted. For a heritage form whose
+whole value lies in how the performance was executed, that distinction is not negotiable.
+
+The cost of the dual branch is that the two representations are produced from different
+captures and therefore agree only up to the performer's identity, not up to a shared
+underlying model. R3 is satisfied by construction discipline: one performer, one facial and
+body appearance, two clothing states, and a costume that is never present in the parametric
+branch.
+
+\subsection{The movement library as a semantic interface}
+\label{sec:disc-motion}
+
+The movement library is the component that makes the combination opera-specific rather than
+generic. Its labels correspond to named cultural units, so the language model can emit a
+label as part of its output and the system can act on it. This has a practical consequence
+that general-purpose avatar systems do not face: the label vocabulary is part of the cultural
+description of the performance, so extending it is an editorial act performed together with
+the performer, not an engineering one. We regard this as a feature rather than a limitation,
+because it prevents the system from illustrating a stage step with an arbitrary gesture that
+happens to look plausible.
+
+\subsection{Engineering trade-offs}
+\label{sec:disc-tradeoff}
+
+Three trade-offs recur. The first is storage against fidelity in the volumetric branch: the
+compressed per-frame sequence still grows with duration, and a full-length performance would
+require either more aggressive compression, which is visible at the silhouette where the
+costume matters most, or a transition model between keyframes, which reintroduces the
+independence assumption we are trying to avoid. The second is latency against specificity in
+the interaction branch: the full loop of recognition, retrieval, generation, synthesis, and
+motion selection is dominated by the generative stages, and the motion label must arrive
+before the corresponding audio segment begins. The third is fidelity against reusability in
+the avatar branch: the appearance model is tied to the capture session, so a new costume or a
+new recording state requires a new training pass even though the parameter sequences remain
+valid.
+
+% ===========================================================================
+\section{Limitations and Future Work}
+\label{sec:limits}
+
+The system currently reconstructs a single excerpt of a single performer. Extending it to a
+complete repertoire requires solving the storage problem described above for hours rather than
+minutes of content, and requires a movement library whose breadth matches the repertoire. The
+knowledge base is curated and versioned with the authors, so coverage is bounded by that
+curation effort rather than by the language model. The reported reconstruction is a single
+capture session; repeated captures of the same performer, and captures of multiple performers
+in the same role, would be needed to characterise the variance of the pipeline.
+
+% TODO(VERIFY): 若你能提供重复拍摄的一致性数据或重建精度指标，请加一小节
+%              "Reconstruction quality"，这对技术论文的说服力提升很大。
+
+% ===========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have described VolOpera, a capture-to-interaction pipeline for reconstructing a digital
+human of a traditional Chinese opera performer. Its central idea is to combine two Gaussian
+representations that are usually treated as alternatives: an independently reconstructed,
+compressed per-frame sequence that reproduces a staged performance faithfully, and a
+parametrically driven animatable avatar that can respond to a user. The two are joined not by
+a unified scene representation but by a shared performer, a shared parameter space, and a
+movement library whose labels carry opera semantics and can be emitted as part of a generated
+answer. The resulting system satisfies the five requirements that motivated it and runs in
+real time on tethered VR hardware. We believe the pattern generalises to other performance
+traditions in which the body carries the cultural content, and we regard the movement library
+as the component that decides whether such a system is a reconstruction or merely an
+avatar.
+
+% ===========================================================================
+\section*{Acknowledgements}
+% TODO: 致谢独立成节，紧接参考文献之前；不要放在标题页脚注。
+[Thank the performers, the opera troupe, the heritage site, and the reviewers who provided
+language and writing support. Remove this section if it is not applicable.]
+
+\InterestConflict{The authors declare that they have no conflict of interest.}
+
+\AuthorContributions{\textbf{[Given Name Family]:} Conceptualization, Methodology, Software,
+Validation, Writing – original draft. \textbf{[Given Name Family]:} Data curation, Formal
+analysis, Visualization, Writing – review and editing.}
+
+\section*{Funding}
+% TODO: 按实际情况改写；若确实没有资助，写 "This research received no specific grant
+%       from any funding agency." 即可。
+[Funding agency and grant number, or: This research received no specific grant from any
+funding agency in the public, commercial, or not-for-profit sectors.]
+
+\section*{Declaration of generative AI use}
+% TODO: 按实际情况改写。期刊要求投稿时必须声明；未使用也要写明。
+[Example: During the preparation of this manuscript the author(s) used [tool] in order to
+[purpose]. After using this tool, the author(s) reviewed and edited the content as needed and
+take(s) full responsibility for the content of the publication. / No generative AI tools were
+used in the preparation of this work.]
+
+\section*{Data availability}
+% TODO: 若代码/数据已开源，写仓库 + DOI；否则写明不公开的理由。
+[Repository and DOI if released, or a statement explaining why the assets are not publicly
+available. The performer image data and the voice model are subject to the performer's
+authorisation and are not publicly redistributable.]
+
+% ===========================================================================
+% 参考文献：顺序编码制，由 make_bibitems.py 从 references.bib 生成后内联
+% ===========================================================================
+\begin{thebibliography}{100}
+
+\bibitem{1}UNESCO. convention for the safeguarding of the intangible cultural heritage. 2003.\\
+\url{https://ich.unesco.org/en/convention}
+
+\bibitem{2}China Intangible Cultural Heritage Network, China Intangible Cultural Heritage Digital Museum. Huangmei Opera. 2006.\\
+\url{https://www.ihchina.cn/project_details/13280.html}
+
+\bibitem{3}Kerbl B, Kopanas G, Leimk\"uhler T, et al. 3D Gaussian Splatting for real-time radiance field rendering. ACM Transactions on Graphics, 2023, 42(4): 1--14.\\
+\url{DOI: 10.1145/3592433}
+
+\bibitem{4}Jiang Y, Shen Z, Hong Y, et al. DualGS: robust dual Gaussian Splatting for immersive human-centric volumetric videos. ACM Transactions on Graphics, 2024, 43(6): 1--15.\\
+\url{DOI: 10.1145/3687926}
+
+\bibitem{5}Zhan Y, Wang H, Shao T, et al. high-fidelity mobile avatars with pruned local blendshapes. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2026, 32345--32356. IEEE.
+
+\bibitem{6}Huangshan Municipal People's Government. ancient Opera stages in xin'an town, qimen county. 2023.\\
+\url{https://www.huangshan.gov.cn/zwgk/public/6615714/11221464.html}
+
+\bibitem{7}Tian F, Lu Y, Tu M, et al. digital heritage integration of Kunqu Opera and Suzhou classical gardens. npj Heritage Science, 2026, 14(1).\\
+\url{DOI: 10.1038/s40494-026-02353-6}
+
+\bibitem{8}Pag\'es R, Amplianitis K, Monaghan D, et al. affordable content creation for free-viewpoint video and VR/AR applications. Journal of Visual Communication and Image Representation, 2018, 53: 192--201.\\
+\url{DOI: 10.1016/j.jvcir.2018.03.012}
+
+\bibitem{9}Schreer O, Feldmann I, Renault S, et al. capture and 3D video processing of volumetric video. In: 2019 IEEE International Conference on Image Processing, 2019, 4310--4314. IEEE.\\
+\url{DOI: 10.1109/ICIP.2019.8803576}
+
+\bibitem{10}Smolic A, Amplianitis K, Moynihan M, et al. volumetric video content creation for immersive XR experiences. London Imaging Meeting, 2022, 3(1): 54--59.\\
+\url{DOI: 10.2352/lim.2022.1.1.13}
+
+\bibitem{11}Young G W, O'Dwyer N, Smolic A. volumetric video as a novel medium for creative storytelling. In: Immersive Video Technologies, 2023, 591--607. Elsevier.\\
+\url{DOI: 10.1016/B978-0-32-391755-1.00027-4}
+
+\bibitem{12}O'Dwyer N, Zerman E, Young G W, et al. volumetric video in augmented reality applications for museological narratives: A user study for the long room in the library of Trinity College Dublin. Journal on Computing and Cultural Heritage, 2021, 14(2): 1--20.\\
+\url{DOI: 10.1145/3425400}
+
+\bibitem{13}Cho S, Kim S, Lee J, et al. effects of volumetric capture avatars on social presence in immersive virtual environments. In: 2020 IEEE Conference on Virtual Reality and 3D User Interfaces, 2020, 26--34. IEEE.\\
+\url{DOI: 10.1109/VR46266.2020.00020}
+
+\bibitem{14}Zou S, Li B, Wang D, et al. bridging past and present: rejuvenating Cantonese Opera through overlapping immersive experience in virtual reality. In: Proceedings of the International Symposium on Electronic/Emerging Art: 2025, 2025, 178--185. Art Center Nabi and Institute for Culture and Arts.
+
+\bibitem{15}Yu J, Wang Z, Cao Y, et al. centennial drama reimagined: an immersive experience of intangible cultural heritage through contextual storytelling in virtual reality. Journal on Computing and Cultural Heritage, 2025, 18(1): 1--22.\\
+\url{DOI: 10.1145/3705613}
+
+\bibitem{16}Hu L, Zhang H, Zhang Y, et al. GaussianAvatar: towards realistic human avatar modeling from a single video via animatable 3D Gaussians. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2024, 634--644. IEEE.\\
+\url{DOI: 10.1109/CVPR52733.2024.00067}
+
+\bibitem{17}Shao Z, Wang Z, Li Z, et al. SplattingAvatar: realistic real-time human avatars with mesh-embedded Gaussian Splatting. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2024, 1606--1616. IEEE.\\
+\url{DOI: 10.1109/CVPR52733.2024.00159}
+
+\bibitem{18}Shao Z, Wang D, Tian Q, et al. DEGAS: detailed expressions on full-body Gaussian avatars. In: 2025 International Conference on 3D Vision, 2025, 1529--1540. IEEE.\\
+\url{DOI: 10.1109/3DV66043.2025.00143}
+
+\bibitem{19}Pavlakos G, Choutas V, Ghorbani N, et al. expressive body capture: 3D hands, face, and body from a single image. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2019, 10975--10985. IEEE.\\
+\url{DOI: 10.1109/CVPR.2019.01123}
+
+\bibitem{20}Choutas V, Pavlakos G, Black M J. SMPL-X: expressive body capture software. GitHub repository.\\
+\url{https://github.com/vchoutas/smplx}
+
+\bibitem{21}Lewis P, Perez E, Piktus A, et al. retrieval-augmented generation for knowledge-intensive NLP tasks. In: Advances in Neural Information Processing Systems, 2020.
+
+\bibitem{22}Gao Z, Li Z, Wang J, et al. FunASR: A fundamental end-to-end speech recognition toolkit. In: Interspeech 2023, 2023, 1593--1597.\\
+\url{DOI: 10.21437/Interspeech.2023-1428}
+
+\bibitem{23}ModelScope. FunASR: A fundamental end-to-end speech recognition toolkit. GitHub repository.\\
+\url{https://github.com/modelscope/FunASR}
+
+\bibitem{24}Qwen Team. Qwen3.7. 2026.\\
+\url{https://www.alibabacloud.com/help/en/model-studio/newly-released-models}
+
+\bibitem{25}Hu H, Zhu X, He T, et al. Qwen3-TTS technical report. 2026.\\
+\url{https://arxiv.org/abs/2601.15621}
+
+\bibitem{26}Zhu Z, Yu A, Tong X, et al. exploring llm-powered role and action-switching pedagogical agents for history education in virtual reality. In: Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems, 2025, 1--19. ACM.\\
+\url{DOI: 10.1145/3706598.3713109}
+
+\end{thebibliography}
+
+\end{document}

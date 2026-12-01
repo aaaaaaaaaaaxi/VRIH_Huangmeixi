@@ -1,0 +1,7 @@
+Highlights
+
+• Dual Gaussian pipeline fuses dynamic reconstruction with an animatable avatar
+• One performer yields both volumetric playback and a re-drivable digital human
+• Opera motions are addressed by cultural meaning, not generic gesture labels
+• The language model emits answer and motion label from a single generation
+• Runs in real time on tethered VR hardware with commodity GPU memory
