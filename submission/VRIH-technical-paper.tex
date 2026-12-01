@@ -37,13 +37,16 @@
 \ensubject{Computer Graphics Techniques}
 \ArticleType{Article}
 
-\title{VolOpera: A Dual Gaussian Splatting Pipeline for Volumetric and Interactive Digital Human Reconstruction of Huangmei Opera}
-{[VolOpera: A dual Gaussian splatting pipeline for Huangmei opera digital humans]}
+\title{VolOpera: Preserving and Communicating the Embodied Characteristics of Huangmei Opera through
+Gaussian Digital Human Reconstruction}
+{[VolOpera: Embodied Huangmei Opera through Gaussian digital
+humans]}
+% 中文直译：VolOpera：通过高斯数字人重建保留与传达黄梅戏的具身特点。短标题：VolOpera：通过高斯数字人呈现具身黄梅戏。
 
 \author[1]{[Given Name Family]}{[corresponding.author@example.edu.cn]}
 \runhead{\textit{Virtual Reality \& Intelligent Hardware}}
 
-\AuthorCitation{[Family G N, Family G N. VolOpera: A dual Gaussian splatting pipeline]}
+\AuthorCitation{[Family G N, Family G N. VolOpera: Preserving embodied Huangmei Opera]}
 
 \address[1]{[Department, School of [X], The Hong Kong University of Science and Technology
 (Guangzhou), [City] [Postcode], China]}
@@ -51,27 +54,26 @@
 % ===========================================================================
 % 摘要（<= 250 词）与关键词（1-7 个）
 % ===========================================================================
-\abstract{{\bf Abstract:} Reconstructing a digital human from a traditional Chinese
-opera performer requires solving two problems at once: faithfully reproducing a staged
-performance with its costume dynamics and stylized stage steps, and producing an animatable
-embodiment that can respond to a user in real time. Existing techniques address these
-separately. Dynamic Gaussian reconstruction captures performance detail but treats every
-frame independently, so the result cannot be reposed. Animatable Gaussian avatars bind
-appearance to a parametric body model, but are typically trained on a single generic subject
-and are not designed for the long-sleeved costumes and highly stylized movement of Chinese
-opera. We present VolOpera, a capture-to-interaction pipeline that combines both in one
-system for Huangmei Opera, a national intangible cultural heritage form. A 32-view studio
-capture of the costumed performer is reconstructed frame by frame with a dual Gaussian
-method and compressed into a streamable per-frame sequence for volumetric playback. A second
-32-view capture in training attire yields per-frame body parameters and appearance images
-that train an animatable Gaussian avatar and a categorized movement library of conversational
-actions, hand shapes, stage steps, and plot-specific excerpts. At run time, speech recognition,
-retrieval-augmented generation over a curated Huangmei knowledge base, a large language model,
-speech synthesis, and semantic motion selection drive the avatar in Unity on tethered VR
-hardware. We describe the pipeline, its engineering choices, and the design rationale that
-makes the combination coherent for opera.}
+\abstract{{\bf Abstract:} Preserving Huangmei Opera requires retaining the embodied characteristics through which gestures,
+footwork, bodily techniques, facial expressions, and costume movement convey cultural meaning.
+Digital human reconstruction must also make these details observable and connect them to movement-
+related knowledge. We present VolOpera, a system that integrates existing Gaussian reconstruction,
+expressive body modelling, and knowledge-grounded interaction techniques around this goal. A 32-view
+recording of a costumed performer is reconstructed with DualGS to retain fine costume appearance and
+motion in a volumetric performance sequence. In a separate 32-view recording, the same performer
+specifically demonstrates Huangmei Opera gestures, footwork, and bodily techniques. Extracted SMPL-X
+sequences jointly record body and hand motion, facial expressions, and mouth configurations,
+providing detailed movement records for a parameter-driven Gaussian avatar. A semantically labelled
+movement library connects these records to explanations generated from a curated Huangmei Opera
+knowledge base. In VR, viewers can observe the costumed performance from different viewpoints and
+request explanations accompanied by recorded movement demonstrations. The contribution is a domain-
+specific integration that links visual performance preservation, detailed parametric movement
+records, and audience access to embodied knowledge. We describe the capture protocol, representation
+choices, and interaction mechanisms that support this approach to digital heritage transmission.}
+% 中文直译：保护黄梅戏需要保留其通过手势、步法、身段、面部表情和戏服运动传达文化意义的具身特点。数字人重建还必须使这些细节可被观察，并将其与动作相关知识联系起来。本文提出VolOpera，围绕这一目标集成现有高斯重建、富表现力的身体建模和知识支撑的交互技术。使用DualGS重建身着戏服的表演者的32视角录像，在体积表演序列中保留精细戏服外观和运动。在另一次32视角录制中，同一表演者专门演示黄梅戏手势、步法和身段。提取的SMPL-X序列联合记录身体与手部动作、面部表情和口型，为参数驱动高斯化身提供详细动作记录。具有语义标签的动作库将这些记录与基于整理后的黄梅戏知识库生成的讲解联系起来。在虚拟现实中，观众可从不同视角观察戏服表演，并请求配有录制动作演示的讲解。本文贡献是一种面向领域的技术集成，将视觉表演保留、精细参数化动作记录以及观众对具身知识的获取相联系。本文介绍支持这一数字遗产传承方案的采集流程、表示选择和交互机制。
 
 \keywords{{\bf Keywords:} 3D Gaussian splatting; volumetric video; digital human; Chinese opera; intangible cultural heritage; virtual reality}
+% 中文直译：关键词：三维高斯泼溅；体积视频；数字人；中国戏曲；非物质文化遗产；虚拟现实。
 
 \maketitle
 
@@ -79,70 +81,77 @@ makes the combination coherent for opera.}
 \section{Introduction}
 \label{sec:intro}
 
-Intangible cultural heritage encompasses traditions, knowledge, and skills that communities
-transmit across generations and continually recreate through practice \cite{1}. Chinese opera
-is a prominent example: it integrates singing, stylized speech, codified bodily technique,
-stage steps, hand gestures, role types, and symbolic spatial movement. Huangmei Opera, a
-regional form centred on the Anhui and Hubei area, was listed among China's first batch of
-national representative intangible cultural heritage projects in 2006 \cite{2}. Because the
-performer's body carries the meaning, digitizing this form is not a matter of recording an
-image but of reconstructing a body in motion, in costume, in space.
+Intangible cultural heritage encompasses traditions, knowledge, and skills transmitted across
+generations and continually recreated through practice \cite{1}. Huangmei Opera, a regional form
+centred on Anhui and Hubei and included in the first national list of representative intangible
+cultural heritage projects in China in 2006 \cite{2}, embodies this transmission through
+performance. Its gestures, footwork, bodily techniques, facial expressions, and vocal delivery
+acquire meaning through their coordinated execution. In this paper, the embodied characteristics of
+Huangmei Opera refer to these coordinated physical forms of expression, including the visible
+relationship between bodily action and costume movement. Preserving them requires retaining how an
+action is performed and making its cultural meaning accessible.
+% 中文直译：非物质文化遗产涵盖代际传承并在实践中不断再创造的传统、知识和技能。黄梅戏是以安徽和湖北为中心的地方剧种，于2006年列入中国首批国家级非物质文化遗产代表性项目名录，通过表演体现这一传承过程。其手势、步法、身段、面部表情和唱念通过协调执行获得意义。本文所称黄梅戏的具身特点，是指这些协调的身体表达形式，包括身体动作与戏服运动之间可见的关系。保留这些特点既需要保留动作如何执行，也需要使其文化含义可被获取。
 
-Two technical requirements follow from this, and they pull in opposite directions. The first is
-\emph{representational fidelity}: a viewer must be able to see the performance as it was
-enacted, including the water-sleeve dynamics of the costume, the codified stage steps, and the
-spatial relation between performer and stage. The second is \emph{interactivity}: the same
-performer must be able to answer questions, demonstrate specific movements, and respond to a
-user's initiative, so that the digital human becomes an interpreter rather than a recording.
+Digital preservation therefore requires both \emph{representational fidelity} and
+\emph{interactivity}. Fidelity makes the execution of a performance observable, from fine hand
+configurations and stage steps to the movement of sleeves and costume folds. Interactivity allows
+viewers to ask about an unfamiliar action and see a corresponding demonstration. Together, these
+capabilities connect perceptual access to movement details with access to movement-related
+knowledge, supporting the communication of embodied heritage.
+% 中文直译：因此，数字化保护既需要再现保真度，也需要交互性。保真度使表演的执行过程可被观察，涵盖精细手型、台步以及衣袖和戏服褶皱的运动。交互性允许观众询问不熟悉的动作，并观看对应演示。这两种能力将对动作细节的感知与对动作相关知识的获取联系起来，支持具身遗产的传达。
 
-Recent Gaussian representations make both requirements reachable, but not simultaneously.
-Dynamic Gaussian methods reconstruct performance directly from multi-view video and achieve
-high visual fidelity at real-time rendering cost \cite{3,4}. Their defining property is that
-every frame is reconstructed independently: the output is a sequence of per-frame models
-rather than a single object with a controllable state, so it cannot be reposed, retimed, or
-driven by an animation. Animatable Gaussian avatars invert the trade-off. They couple a
-parametric body representation with a learned appearance field, so that new motion can drive
-the avatar \cite{16,17,18}, as in pruned blendshape mobile avatars \cite{5}. What they do not
-retain is the specificity of a staged performance: they are designed around a subject in
-ordinary clothing and ordinary movement.
+Existing techniques provide complementary resources for this task. Dynamic Gaussian reconstruction
+supports detailed visual reproduction of captured performances \cite{3,4}. Animatable Gaussian
+avatars link learned appearance to controllable pose parameters \cite{16,17,18}, including through
+pruned blendshapes for mobile avatars \cite{5}. Their integration becomes useful for Huangmei Opera
+when each representation has a distinct preservation role: retaining costumed performance detail in
+one branch and retaining expressive, reusable movement parameters in the other. A further
+interaction mechanism is needed to connect these records to explanations that viewers can request.
+% 中文直译：现有技术为这一任务提供互补资源。动态高斯重建支持对采集表演进行精细视觉再现。可动画高斯化身将学习得到的外观与可控姿态参数相联系，其中包括面向移动化身的剪枝混合形状方案。当两种表示分别承担明确的保护职责时，其集成可用于黄梅戏：一个分支保留戏服表演细节，另一个分支保留富表现力且可复用的动作参数。还需要进一步的交互机制，将这些记录与观众可请求的讲解相联系。
 
-Chinese opera makes this gap concrete. The water sleeves and headdress of the costume generate
-large non-rigid motion at the silhouette boundary, which is exactly where independent per-frame
-reconstruction degrades. The stage steps are highly stylized and carry codified meaning, so a
-generic motion source cannot substitute for them. And the identity of the performer is
-themselves a cultural object: a digital human that changes face, costume, or body between the
-performance and the interaction phase breaks the continuity that makes the reconstruction
-trustworthy in the first place.
+The reconstruction target is the coordinated execution of opera movements. Water sleeves and costume
+folds reveal how bodily action extends into visible cloth motion. Finger configurations, foot
+placement, torso movement, facial expressions, and mouth configurations provide complementary
+details of that execution. Recording only coarse limb trajectories would omit part of this
+expressive structure. Equally, a visually detailed recording without movement-related explanation
+would leave viewers to infer the meaning of unfamiliar actions on their own.
+% 中文直译：重建对象是戏曲动作的协调执行过程。水袖和戏服褶皱展现了身体动作如何延伸为可见的布料运动。手指形态、落脚位置、躯干运动、面部表情和口型提供该执行过程的互补细节。仅记录粗略的四肢轨迹会遗漏这一表达结构的一部分。同样，缺少动作相关讲解的精细视觉记录，会使观众只能自行推断陌生动作的含义。
 
-We present VolOpera, a capture-to-interaction pipeline that combines dynamic and animatable
-Gaussian representations in a single system for Huangmei Opera. The design is driven by five
-requirements stated in Section~\ref{sec:requirements}: faithful reconstruction of the staged
-performance; an animatable embodiment with the same identity; a motion repertoire that carries
-opera semantics rather than generic gestures; a knowledge-grounded conversational layer; and
-real-time operation on commodity VR hardware. The central design decision is to capture the same
-performer twice under different conditions and to reconstruct those two sessions with two
-complementary techniques, then to join them at run time through a shared motion vocabulary
-rather than through a single unified representation.
+We present VolOpera, a digital human reconstruction system that combines current techniques to
+preserve and communicate the embodied characteristics of Huangmei Opera. Its design follows the
+requirements in Section~\ref{sec:requirements}. DualGS reconstructs a 32-view costumed performance
+to retain detailed costume appearance and movement. A separate 32-view session records the same
+performer specifically demonstrating gestures, footwork, and bodily techniques, with SMPL-X
+parameters retaining body and hand motion, facial expressions, and mouth configurations. A
+parameter-driven Gaussian avatar reuses these movement records, while knowledge-grounded dialogue
+pairs explanations with semantically selected demonstrations. The contribution lies in coordinating
+capture, representation, and interaction around the preservation and communication of embodied opera
+knowledge.
+% 中文直译：本文提出VolOpera，一个组合现有技术以保留和传达黄梅戏具身特点的数字人重建系统。其设计遵循需求小节中的要求。DualGS重建32视角戏服表演，以保留精细戏服外观和运动。另一次32视角采集专门录制同一表演者演示手势、步法和身段，并通过SMPL-X参数保留身体与手部动作、面部表情和口型。参数驱动高斯化身复用这些动作记录，知识支撑的对话则将讲解与按语义选择的演示配对。本文贡献在于围绕具身戏曲知识的保留和传达，协调采集、表示与交互。
 
-This paper is a technical report on that pipeline and the engineering decisions behind it. The
-system's evaluation with human participants forms a separate study, which is cited where it is
-referenced below; this paper concentrates on the reconstruction and interaction techniques
-themselves. Our contributions are:
+This paper develops a technical integration for embodied heritage transmission. It describes how
+performance appearance, expressive movement parameters, and movement-related explanations are
+connected within one system. Audience learning and long-term transmission outcomes require empirical
+evaluation beyond the technical account presented here. The contributions are as follows:
+% 中文直译：本文提出面向具身遗产传承的技术集成，介绍如何在一个系统中连接表演外观、富表现力的动作参数和动作相关讲解。观众学习和长期传承效果需要超出本文技术说明范围的实证评估。本文贡献如下：
 
 \begin{enumerate}
-\item A \emph{dual-representation} capture-to-interaction pipeline for a cultural performing
-form, in which one performer yields both a streamable per-frame Gaussian sequence for
-faithful performance playback and a parametrically driven Gaussian avatar for real-time
-interaction, sharing a single identity (Section~\ref{sec:pipeline}).
-\item A motion library that represents opera-specific movement, including codified hand shapes
-and stage steps, as body-parameter sequences that can be retrieved by semantic label, and the
-runtime mechanism that produces those labels from an answer's meaning (Section~\ref{sec:motion}).
-\item A knowledge-grounded interaction stack that connects speech recognition, retrieval over a
-curated cultural knowledge base, language-model generation, speech synthesis, and motion
-selection into a single run-time loop deployed in a VR engine (Section~\ref{sec:runtime}).
-\item An engineering account of the combination on Huangmei Opera, including the capture
-configuration, the reconstruction and compression stages, the data volumes involved, and the
-failure modes observed for opera-specific motion and costume (Sections~\ref{sec:impl}--\ref{sec:discussion}).
+\item A \emph{dual-representation} integration that uses DualGS to retain detailed costumed
+performance and a parameter-driven Gaussian avatar to present recorded Huangmei Opera movements,
+connecting visual preservation with interactive access (Section~\ref{sec:pipeline}).
+% 中文直译：一种双表示集成，使用DualGS保留精细戏服表演，并使用参数驱动高斯化身呈现录制的黄梅戏动作，将视觉保留与交互获取联系起来。
+\item A dedicated 32-view movement recording protocol and a semantic library covering gestures,
+footwork, and bodily techniques, with SMPL-X sequences jointly recording body motion, hand
+articulation, facial expressions, and mouth configurations (Section~\ref{sec:motion}).
+% 中文直译：一套专门的32视角动作录制流程和涵盖手势、步法及身段的语义动作库，通过SMPL-X序列联合记录身体动作、手部关节运动、面部表情和口型。
+\item A knowledge-grounded interaction mechanism that pairs explanations with recorded movement
+demonstrations, enabling viewers to connect observable actions with Huangmei Opera knowledge
+(Section~\ref{sec:runtime}).
+% 中文直译：一种知识支撑的交互机制，将讲解与录制动作演示配对，使观众能够将可观察的动作与黄梅戏知识联系起来。
+\item An implementation account of this preservation-oriented integration, including capture,
+reconstruction, compression, deployment, and the limits of retaining and presenting embodied
+performance detail (Sections~\ref{sec:impl}--\ref{sec:discussion}).
+% 中文直译：对这一以保护为目标的技术集成的实现说明，包括采集、重建、压缩、部署，以及保留和呈现具身表演细节的局限。
 \end{enumerate}
 
 % ===========================================================================
@@ -152,233 +161,258 @@ failure modes observed for opera-specific motion and costume (Sections~\ref{sec:
 \subsection{Volumetric video: capture, representation, and playback}
 \label{sec:rw-volumetric}
 
-Volumetric video records a subject as temporally varying three-dimensional content, allowing
-viewers to change position and viewing direction with six degrees of freedom
-\cite{8,9,10,11}. Early pipelines relied on textured geometry; a large body of work has since
-addressed content creation for immersive extended reality \cite{10}. In virtual and augmented
-reality, volumetric capture avatars have been shown to support close observation and active
-exploration, at the cost of occlusion problems, reconstruction artifacts under rapid motion, and
-rendering expense \cite{11,13}. These properties make volumetric video well suited to
-performance documentation, where the observer's interest lies in bodily technique rather than in
-a narrative frame.
+Volumetric video represents a subject as time-varying three-dimensional content, allowing viewers to
+change position and viewing direction with six degrees of freedom \cite{8,9,10,11}. Early pipelines
+used textured geometry, and subsequent work has addressed content creation for immersive extended
+reality \cite{10}. In virtual and augmented reality, volumetric avatars support close observation
+and active exploration, although occlusion, rapid-motion artifacts, and rendering costs remain
+challenges \cite{11,13}. These properties make volumetric video suitable for documenting
+performances in which bodily technique is central to the viewing experience. For embodied heritage,
+this viewing freedom offers access to the spatial organisation of gestures and footwork.
+% 中文直译：体积视频将对象表示为随时间变化的三维内容，允许观众以六自由度改变位置和观看方向。早期管线采用带纹理的几何模型，后续研究则探讨了沉浸式扩展现实的内容制作。在虚拟现实和增强现实中，体积化身支持近距离观察和主动探索，但遮挡、快速运动伪影和渲染开销仍是挑战。这些特点使体积视频适合记录以身体技法为观看体验核心的表演。对于具身遗产，这种观看自由度使手势和步法的空间组织可被观察。
 
 \subsection{Dynamic and animatable Gaussian human representations}
 \label{sec:rw-gaussians}
 
-3D Gaussian splatting represents a scene as an explicit set of anisotropic Gaussian primitives
-and renders it in real time \cite{3}. Applied to humans, two families of methods have emerged.
-\emph{Dynamic} methods reconstruct each frame of a performance independently and interpolate
-between them, which gives high fidelity for captured motion; DualGS improves robustness for
-human-centric volumetric video under occlusion and fast movement \cite{4}.
-\emph{Animatable} methods instead bind appearance to a parametric body model, so that the
-appearance can be driven by new motion. GaussianAvatar derives an animatable model from a
-single video \cite{16}, SplattingAvatar embeds Gaussians in a mesh for real-time animation
-\cite{17}, DEGAS combines full-body motion with detailed facial expression \cite{18}, and
-pruned local blendshapes compress mobile avatars for real-time use on headset hardware
-\cite{5}. For expressive-body applications the body parameters are typically taken from a
-parametric model such as SMPL-X, which represents body, hands, and face jointly \cite{19,20}.
+3D Gaussian splatting represents a scene as an explicit set of anisotropic Gaussian primitives and
+supports real-time rendering \cite{3}. Human reconstruction methods broadly follow two approaches.
+\emph{Dynamic} methods model captured motion over time; frame-wise approaches prioritise fidelity to
+individual captured frames, and DualGS improves robustness under occlusion and fast movement in
+human-centric volumetric video \cite{4}. \emph{Animatable} methods bind appearance to a parametric
+body model to support new motion. GaussianAvatar reconstructs an animatable model from a single
+video \cite{16}, SplattingAvatar embeds Gaussians in a mesh for real-time animation \cite{17}, DEGAS
+combines full-body motion with detailed facial expressions \cite{18}, and pruned local blendshapes
+compress mobile avatars for real-time use on headset hardware \cite{5}. Expressive body animation
+commonly uses parameters from models such as SMPL-X, which jointly represents the body, hands, and
+face \cite{19,20}.
+% 中文直译：三维高斯泼溅将场景表示为一组显式的各向异性高斯基元，并支持实时渲染。人体重建方法大体采用两类方案。动态方法对采集动作随时间的变化建模；逐帧方案优先保留单个采集帧的保真度，DualGS则提高了以人为中心的体积视频在遮挡和快速运动条件下的鲁棒性。可动画方法将外观绑定到参数化身体模型，以支持新动作。GaussianAvatar从单段视频重建可动画模型，SplattingAvatar将高斯嵌入网格以实现实时动画，DEGAS结合全身动作与精细面部表情，剪枝局部混合形状则压缩移动化身以支持头显硬件上的实时使用。富有表现力的身体动画通常采用SMPL-X等模型的参数，这类模型联合表示身体、双手和面部。
 
-The two families are complementary but are rarely combined in one system, because they solve
-different halves of the same problem. A dynamic sequence has no parametric handle and cannot
-answer a question; an animatable avatar has no staged performance and cannot show how a
-specific passage was actually enacted.
+These representations preserve different aspects of embodied performance. Frame-wise reconstruction
+retains the visible relation between body movement and deforming costume, whereas a parametric
+avatar makes recorded actions available for targeted demonstration. Their combination therefore
+requires a capture strategy that retains expressive detail and a semantic interface that links
+movement records to cultural explanation. VolOpera organises these components around that
+requirement.
+% 中文直译：这些表示保留具身表演的不同方面。逐帧重建保留身体运动与变形戏服之间的可见关系，参数化化身则使录制动作能够用于有针对性的演示。因此，两者的组合需要能够保留表达细节的采集策略，以及将动作记录与文化讲解联系起来的语义接口。VolOpera围绕这一要求组织这些组件。
 
 \subsection{Digital representation of traditional Chinese opera}
 \label{sec:rw-opera}
 
-Several projects have documented Chinese opera for digital consumption. Kunqu performance has
-been captured as Gaussian volumetric video and compared against planar video and a
-motion-captured mesh character, with the Gaussian performance rated more highly for visual
-experience, immersion, cultural understanding, and engagement motivation \cite{7}. Cantonese
-opera performers have been captured volumetrically and placed in an interactive experience
-in which the user's own singing and gestures drive point-cloud effects \cite{14}. Situated
-narrative has connected opera performance to historical and material context in virtual
-reality \cite{15}. These works establish both the technical feasibility of volumetric opera and
-the cultural motivation for reconstructing it.
+Prior work has explored several approaches to the digital presentation of Chinese opera. A Gaussian
+volumetric reconstruction of Kunqu performance was compared with planar video and a motion-captured
+mesh character, receiving higher ratings for visual experience, immersion, cultural understanding,
+and engagement motivation \cite{7}. Volumetrically captured Cantonese opera performers have also
+been incorporated into an interactive experience in which singing and gestures from users control
+point-cloud effects \cite{14}. Other work has used situated narrative to connect opera performances
+with historical and material contexts in virtual reality \cite{15}. Together, these studies
+demonstrate the feasibility of volumetric opera and motivate its use in cultural presentation.
+Building on these directions, VolOpera focuses on linking detailed costumed performance, explicitly
+recorded expressive movements, and explanations of those movements within one reconstruction system.
+% 中文直译：既有研究探索了中国戏曲数字呈现的多种方案。一项昆曲表演的高斯体积重建与平面视频和采用动作捕捉的网格角色进行了比较，在视觉体验、沉浸感、文化理解和参与动机方面获得更高评分。体积采集的粤剧表演者也被纳入交互体验，由用户的唱腔和手势控制点云效果。其他研究使用情境化叙事，在虚拟现实中将戏曲表演与历史及物质环境相联系。这些研究共同展示了体积戏曲的可行性，并为其用于文化呈现提供了动机。在这些方向的基础上，VolOpera侧重于在一个重建系统中连接精细戏服表演、专门录制的表达动作以及对这些动作的讲解。
 
 \subsection{Conversational virtual humans with grounded knowledge}
 \label{sec:rw-dialogue}
 
-Virtual humans that converse can shift cultural presentation from scripted monologue to
-user-driven inquiry, and large language models allow open-ended responses paired with
-actions matched to the answer \cite{26}. Grounding such responses in curated material is
-usually achieved with retrieval-augmented generation \cite{21}, and the spoken channel can be
-handled by dedicated automatic speech recognition toolkits \cite{22,23} and neural speech
-synthesis \cite{25}. Our system assembles these components into a run-time loop in which the
-same mechanism that generates the answer also selects the movement that accompanies it.
+Conversational virtual humans enable cultural presentation to shift from scripted monologues to
+user-directed inquiry. Large language models support open-ended responses accompanied by
+contextually relevant actions \cite{26}. Retrieval-augmented generation commonly grounds these
+responses in curated material \cite{21}, while dedicated automatic speech recognition toolkits
+\cite{22,23} and neural speech synthesis \cite{25} provide spoken interaction. VolOpera integrates
+these components into a run-time loop in which response generation also produces a label for the
+accompanying movement. This pairing gives recorded actions an explanatory role: viewers can relate a
+verbal description to a visible example performed by the same actor.
+% 中文直译：对话式虚拟人使文化呈现能够从预设独白转向用户主导的问询。大语言模型支持开放式回答，并配合与上下文相关的动作。检索增强生成通常以整理后的资料为回答提供依据，而专用自动语音识别工具包和神经语音合成支持语音交互。VolOpera将这些组件集成为运行时循环，其中回答生成还会产生配套动作的标签。这种配对赋予录制动作以讲解功能：观众能够将语言描述与同一演员执行的可见示例联系起来。
 
 % ===========================================================================
 \section{System Overview and Design Requirements}
 \label{sec:overview}
 
-Fig.~\ref{fig:overview} summarizes the system. A shared immersive environment hosts three
-stages: the reconstruction of the historic Yuqingtang opera stage in Qimen County, Huangshan,
-Anhui Province, a Qing-dynasty ancestral-hall performance space associated with local opera
-and community activity \cite{6}; the presentation of the performance, either as planar video or
-as volumetric Gaussian content; and an interactive Gaussian avatar that answers questions and
-demonstrates movements.
+Fig.~\ref{fig:overview} presents the environment through which viewers encounter the reconstructed
+performer. It combines the historic Yuqingtang opera stage in Qimen County, Huangshan, Anhui
+Province, a Qing-dynasty ancestral-hall performance space associated with local opera and community
+activities \cite{6}; a performance channel supporting planar video or volumetric Gaussian content;
+and an interactive Gaussian avatar. Volumetric viewing exposes the spatial and costume-related
+details of the performance, while the avatar connects questions about movements to explanations and
+demonstrations.
+% 中文直译：概览图展示了观众接触重建表演者的环境。该环境结合安徽省黄山市祁门县历史悠久的余庆堂戏台这一与地方戏曲和社区活动相关的清代祠堂演出空间、支持平面视频或体积高斯内容的表演通道，以及交互式高斯化身。体积观看展示表演的空间细节和戏服相关细节，而化身将关于动作的问题与讲解和演示联系起来。
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{Figure_1.jpg}
-  \caption{Overview of the VolOpera system: a reconstructed historic opera stage, the
-  volumetric presentation of a Huangmei Opera excerpt, and an interactive Gaussian avatar
-  derived from the same professional performer.}
+  \caption{VolOpera links observation of a reconstructed Huangmei Opera performance with interactive movement explanation. The historic stage provides context, volumetric playback retains costumed execution, and a Gaussian avatar of the same performer demonstrates recorded movements.}
+% 中文直译：VolOpera将重建黄梅戏表演的观察与交互式动作讲解联系起来。历史戏台提供语境，体积回放保留戏服表演执行过程，同一表演者的高斯化身演示录制动作。
   \label{fig:overview}
 \end{figure}
 
 \subsection{Design requirements}
 \label{sec:requirements}
 
-The combination reported in this paper follows from five requirements, which we state
-explicitly because each one constrains a different part of the pipeline.
+Five requirements translate the goal of preserving and communicating embodied Huangmei Opera into
+concrete system design choices.
+% 中文直译：五项要求将保留和传达黄梅戏具身特点的目标转化为具体系统设计选择。
 
 \begin{description}
-\item[R1, Performance fidelity.] The staged performance must be reproduced as captured, with
-costume dynamics and stage steps visible from free viewpoints.
-\item[R2, Animatable embodiment.] The performer must also exist in a form that can be driven by
-new motion parameters, so that the system can respond rather than only replay.
-\item[R3, Identity continuity.] Both representations must be recognizably the same performer.
-Splitting the pipeline across two unrelated subjects would undermine the cultural claim.
-\item[R4, Opera-specific motion.] The motion repertoire must include codified hand shapes and
-stage steps and must be addressable by meaning, so that an explanation can be accompanied by
-the movement it describes.
-\item[R5, Deployability.] The complete loop must run in real time on hardware available to
-cultural institutions, not only on a research workstation.
+\item[R1, Performance fidelity.] Reconstruction must retain the visible details of costume and
+movement so that viewers can inspect how bodily action is expressed in a staged performance.
+% 中文直译：R1，表演保真度。重建必须保留戏服与动作的可见细节，使观众能够观察身体动作如何在舞台表演中表达。
+\item[R2, Expressive movement preservation.] Movement records must jointly retain body and hand
+motion, facial expressions, and mouth configurations and support parameter-driven demonstration.
+% 中文直译：R2，表达动作保留。动作记录必须联合保留身体与手部动作、面部表情和口型，并支持参数驱动的演示。
+\item[R3, Performer continuity.] Performance playback and interactive demonstration must depict
+the same performer, maintaining a connection between situated execution and movement explanation.
+% 中文直译：R3，表演者连续性。表演回放与交互演示必须描绘同一表演者，维持情境化执行与动作讲解之间的联系。
+\item[R4, Access to embodied knowledge.] Gestures, footwork, and bodily techniques must be
+retrievable by meaning and paired with relevant explanations so that viewers can connect what
+they observe with movement-related knowledge.
+% 中文直译：R4，具身知识获取。手势、步法和身段必须可按含义检索，并配以相关讲解，使观众能够将所见内容与动作相关知识联系起来。
+\item[R5, Deployability.] Performance viewing and interactive demonstration must be supported
+within a VR system that can be deployed on hardware accessible to cultural institutions.
+% 中文直译：R5，可部署性。表演观看与交互演示必须由能够部署在文化机构可获得硬件上的虚拟现实系统支持。
 \end{description}
 
-R1 and R2 are the pair that motivates the central design decision, and they pull in opposite
-directions: a representation faithful to one specific performance is by construction
-non-reposable, whereas a parametrically controllable representation is by construction
-generic. R3 is what forces the solution to be a single performer rather than two assets, and
-R4 is what rules out a generic gesture library. R5 constrains the data formats that the
-reconstruction and interaction stages are allowed to produce.
+R1 motivates detailed visual reconstruction with DualGS, and R2 motivates dedicated expressive
+movement capture with SMPL-X. R3 connects the two branches through the same performer. R4 makes
+semantic retrieval and knowledge-grounded explanation part of the preservation design, rather than
+an optional conversational feature. R5 constrains how these records are compressed, rendered, and
+presented in VR.
+% 中文直译：R1促使采用DualGS进行精细视觉重建，R2促使采用SMPL-X开展专门的表达动作采集。R3通过同一表演者连接两个分支。R4将语义检索与知识支撑的讲解纳入保护设计，而非可有可无的对话功能。R5约束这些记录在虚拟现实中的压缩、渲染和呈现方式。
 
 % ===========================================================================
 \section{Technical Pipeline}
 \label{sec:pipeline}
 
-Fig.~\ref{fig:pipeline} shows the pipeline. It has three parts: a volumetric performance
-branch that turns a costumed multi-view capture into a streamable Gaussian sequence; an
-avatar branch that turns a second multi-view capture into a parametrically driven Gaussian
-avatar together with a categorized movement library; and a run-time branch that joins speech,
-knowledge, language, and motion into a live interaction loop.
+Fig.~\ref{fig:pipeline} shows how three branches support this goal. The volumetric branch preserves
+the costumed execution of a performance using DualGS. The avatar branch records opera-specific
+gestures, footwork, and bodily techniques as expressive SMPL-X sequences and trains a
+parameter-driven Gaussian performer. The interaction branch links movement-related knowledge to the
+recorded sequences, giving viewers access to both an explanation and its embodied example.
+% 中文直译：管线图展示了三个分支如何支持这一目标。体积分支使用DualGS保留身着戏服的表演执行过程。化身分支将戏曲专用手势、步法和身段记录为富表现力的SMPL-X序列，并训练参数驱动高斯表演者。交互分支将动作相关知识与录制序列联系起来，使观众能够同时获取讲解及其具身示例。
 
 \begin{figure}[!t]
   \centering
   \includegraphics[width=\textwidth]{Figure_2.png}
-  \caption{The VolOpera pipeline. A 32-view capture of the costumed performer is reconstructed
-  into a compressed sequence of per-frame Gaussian models for volumetric playback. A second
-  capture of the same performer in training attire is used to train a parameter-driven
-  Gaussian avatar and to construct a motion library. At run time, speech recognition,
-  knowledge-grounded response generation, speech synthesis, and motion selection drive the
-  avatar in Unity.}
+  \caption{Preserving and communicating embodied Huangmei Opera through complementary technologies. DualGS reconstructs a 32-view costumed performance. Dedicated 32-view recordings of gestures, footwork, and bodily techniques provide expressive SMPL-X sequences for the Gaussian avatar and movement library. Knowledge-grounded interaction connects explanations with recorded demonstrations in Unity.}
+% 中文直译：通过互补技术保留与传达具身黄梅戏。DualGS重建32视角戏服表演。专门录制的手势、步法和身段32视角录像为高斯化身和动作库提供富表现力的SMPL-X序列。知识支撑的交互在Unity中连接讲解与录制演示。
   \label{fig:pipeline}
 \end{figure}
 
 \subsection{Volumetric performance branch}
 \label{sec:branch-volumetric}
 
-The professional performer was recorded in full stage costume performing an excerpt of
-\emph{The Female Consort Prince} in a 32-view capture studio. The synchronized image sets were
-reconstructed into a Gaussian representation with DualGS \cite{4}, which processes each frame
-independently and is designed for human-centric volumetric video under occlusion and fast
-motion. The reconstruction was exported as a sequence of per-frame models, then passed through
-the compression method supplied with DualGS to reduce model size and run-time rendering
-overhead.
+A professional performer was recorded in full stage costume performing an excerpt from \emph{The
+Female Consort Prince} in a 32-view studio. DualGS \cite{4} was used to reconstruct the synchronised
+images as per-frame Gaussian models, with the purpose of faithfully retaining fine costume
+appearance, sleeve contours, folds, and their motion during performance. These details form part of
+the visible expression of bodily technique and are therefore reconstruction targets in their own
+right. The models were compressed using the method supplied with DualGS for volumetric streaming and
+playback.
+% 中文直译：在32视角工作室中，录制了专业表演者身着全套戏服演出《女驸马》选段。使用DualGS将同步图像重建为逐帧高斯模型，目标是忠实保留精细戏服外观、衣袖轮廓、褶皱及其在表演中的运动。这些细节构成身体技法可见表达的一部分，因此本身就是重建目标。使用DualGS附带的方法压缩模型，用于体积流式传输和回放。
 
-The resulting sequence satisfies R1 directly: because every frame carries the performer's
-appearance and pose as captured, costume dynamics and stage steps are reproduced exactly as
-performed, and a viewer can approach from any direction. It also exposes the cost of R1.
-Because the frames are independent, the sequence occupies storage and memory proportional to
-its length, and it cannot be retimed, reposed, or interrupted by another animation.
+The volumetric sequence makes the relation between movement and costume observable from different
+viewpoints. Viewers can inspect how a gesture changes the sleeve silhouette and how footwork and
+bodily movement organise the performance in space. This branch retains the visual context of the
+enacted movement under R1, while the avatar branch provides access to its separately recorded
+parametric demonstration. Frame-wise storage grows with sequence duration, and the performance
+sequence does not directly provide parametric pose control.
+% 中文直译：体积序列使动作与戏服之间的关系可从不同视角观察。观众能够观察手势如何改变衣袖轮廓，以及步法和身体运动如何在空间中组织表演。该分支根据R1保留动作执行的视觉语境，化身分支则提供对单独录制的参数化演示的获取途径。逐帧存储随序列时长增长，且表演序列不直接提供参数化姿态控制。
 
-\subsection{Avatar branch: body parameters and appearance}
+\subsection{Avatar branch: expressive movement capture and reconstruction}
 \label{sec:branch-avatar}
 
-The same performer was recorded a second time in training attire, performing training poses,
-everyday conversational actions, and Huangmei Opera movements. For every segment we retained
-the 32-view images as appearance-training data and extracted per-frame body parameters using
-the SMPL-X representation and its reference implementation \cite{19,20}. The resulting
-parameter sequences were organized into training poses, conversational gestures, and opera
-movements.
+The same performer took part in a dedicated second 32-view recording session in training attire.
+Alongside training poses and conversational actions, the performer specifically demonstrated
+Huangmei Opera gestures, footwork, and bodily techniques. The synchronised multi-view images were
+retained for appearance training, and per-frame SMPL-X parameters were extracted using the reference
+implementation \cite{19,20}. The extracted records include body pose, articulated hand pose, facial
+expression parameters, and jaw pose for mouth configurations. These components jointly record
+expressive movement beyond limb trajectories, retaining the coordination of body, hands, and face
+within each sequence.
+% 中文直译：同一表演者身着训练服参加了第二次专门的32视角录制。除训练姿态和对话动作外，表演者专门演示了黄梅戏手势、步法和身段。保留同步多视角图像用于外观训练，并使用参考实现提取逐帧SMPL-X参数。提取记录包括身体姿态、手部关节姿态、面部表情参数以及表示口型的下颌姿态。这些分量共同记录超出四肢轨迹的表达动作，保留各序列中身体、双手和面部的协调关系。
 
-The multi-view appearance images and their corresponding pose parameters were used to train an
-animatable Gaussian representation following the pruned-blendshape formulation of mobile
-avatars \cite{5}, together with a custom rendering and animation component in the target
-engine. The essential difference from the volumetric branch is that appearance and pose are
-coupled: a single appearance model is driven by arbitrary SMPL-X parameter sequences, so the
-avatar is no longer tied to the frames that were captured. This satisfies R2 and makes the
-identity of R3 tractable, since both branches originate from the same performer.
+The images and corresponding expressive parameters were used to train an animatable Gaussian
+representation following the pruned-blendshape formulation for mobile avatars \cite{5}. A custom
+engine component renders the avatar and drives it with the selected parameter sequences. This makes
+the recorded opera movements reusable as targeted demonstrations while retaining the appearance of
+the same performer. The expressive records provide a common basis for training and playback; their
+role is to preserve the detailed recorded execution, rather than substitute generic gestures for
+opera-specific techniques.
+% 中文直译：使用图像及对应表达参数，按照面向移动化身的剪枝混合形状方案训练可动画高斯表示。自定义引擎组件渲染化身，并通过选定参数序列驱动化身。这使录制的戏曲动作可复用于有针对性的演示，同时保留同一表演者的外观。表达记录为训练和回放提供共同基础；其作用是保留精细的录制执行过程，而非用通用手势代替戏曲专用技法。
 
-Splitting the capture by clothing state is a deliberate consequence of R3 and R1. The
-volumetric branch requires the stage costume, because the costume is part of the performance
-being documented. The avatar branch uses training attire, because a parametric body model
-fitted to a person in a voluminous costume is unstable, and because the avatar performs a
-different role in the system. Preserving identity across the two branches therefore rests on
-the performer's face and body rather than on a single continuous capture.
+The two capture conditions preserve complementary evidence of embodied performance. Stage costume is
+retained in the volumetric branch because its appearance and deformation contribute to the visible
+action. Training attire in the avatar branch reduces obstruction of the body during movement
+recording and parametric fitting. The resulting records therefore serve different purposes: one
+retains performance in costume, and the other makes detailed gestures, footwork, and bodily
+techniques available for explanation through animation. Both originate from the same performer.
+% 中文直译：两种采集条件保留具身表演的互补证据。体积分支保留戏服，因为其外观和变形共同构成可见动作。化身分支中的训练服减少动作录制和参数拟合期间对身体的遮挡。因此，所得记录承担不同用途：一类保留戏服表演，另一类使精细手势、步法和身段可通过动画用于讲解。两者均源自同一表演者。
 
-\subsection{Movement library construction}
+\subsection{Preserving gestures, footwork, and bodily techniques}
 \label{sec:motion}
 
-To avoid a static talking head, we recorded a movement library with the same performer. It
-contains everyday conversational actions for greeting, listening, and expressing emotion, as
-well as basic Huangmei Opera hand shapes, stage steps, and movements corresponding to specific
-lyrics. Table~\ref{tab:motion} lists the categories. Each entry is stored as an SMPL-X
-parameter sequence, so that the same representation used to train the avatar also indexes the
-library; retrieval and playback therefore operate on a single parameter space and require no
-additional conversion.
+The movement library organises the dedicated recordings into culturally meaningful units. It
+includes conversational actions, Huangmei Opera hand shapes and gestures, footwork, and bodily
+techniques expressed in plot-specific excerpts. Table~\ref{tab:motion} lists the recorded
+categories. Each entry retains a time sequence of SMPL-X body, hand, expression, and jaw parameters,
+preserving the coordinated execution of the recorded action within the expressive model. Because the
+avatar uses the same parameter representation, retrieved demonstrations can be played without
+conversion to a different motion format.
+% 中文直译：动作库将专门录制的内容组织为具有文化意义的单元。其内容包括对话动作、黄梅戏手型和手势、步法，以及在剧情选段中表达的身段。动作表列出录制类别。每个条目保留SMPL-X身体、手部、表情和下颌参数的时间序列，在表达模型范围内保留录制动作的协调执行过程。由于化身使用相同参数表示，检索到的演示无需转换为其他动作格式即可播放。
 
 \begin{table}[H]
-  \caption{Movement library for the interactive Gaussian avatar. Every entry is stored as an
-  SMPL-X parameter sequence; 13 of the 41 recorded sequences were used for avatar training and
-  the remaining 28 form the retrievable library.}
+  \caption{Recorded movement library for the interactive Gaussian avatar. Entries retain SMPL-X body, hand, expression, and jaw parameters. Of the 41 recorded sequences, 13 were used for avatar training and 28 form the retrievable library.}
+% 中文直译：交互式高斯化身的录制动作库。条目保留SMPL-X身体、手部、表情和下颌参数。41条录制序列中，13条用于化身训练，28条构成可检索动作库。
   \label{tab:motion}
   \small
   \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.32\textwidth} >{\raggedright\arraybackslash}X}
     \toprule
     Action category & Action content \\
+% 中文直译：动作类别；动作内容。
     \midrule
     Everyday conversational actions & Neutral pose; greeting; opera-style salutation;
     chin-touching; temple-smoothing; nodding; head-shaking; thoughtful frown; anger;
     surprise. \\
+% 中文直译：日常对话动作：中立姿态；问候；戏曲式行礼；摸下巴；整理鬓角；点头；摇头；思考时皱眉；愤怒；惊讶。
     Opera movements: basic hand gestures & Orchid fingers; open palms; cloud-hand movements
     (forward and reverse); praise gesture; opening a door; picking a flower; grooming. \\
+% 中文直译：戏曲动作之基本手势：兰花指；张掌；正反云手；赞许手势；开门；采花；梳妆。
     Opera movements: basic stage steps & Cloud step; quick small steps; yuanchang (circular
     gliding walk); qingyi-style gait. \\
-    Plot-specific movements & Five selected excerpts combining choreographed movements with
+% 中文直译：戏曲动作之基本台步：云步；快速小碎步；圆场步；青衣步态。
+    Plot-specific movements & Five selected excerpts combining bodily techniques and choreographed movements with
     their corresponding sung lines. \\
+% 中文直译：剧情专用动作：五个将身段及编排动作与对应唱词结合的选段。
     \bottomrule
   \end{tabularx}
 \end{table}
 
-The library is what allows R4 to be satisfied by a technical rather than a manual mechanism.
-Because opera hand shapes and stage steps are named cultural units rather than arbitrary
-gestures, they can be labelled, and a label can be produced as part of the answer itself. The
-label space is therefore part of the generation output rather than a separately configured
-mapping, and it can be extended by recording new segments without retraining the appearance
-model.
+Semantic labels link these movement records to the knowledge used for explanation. A question about
+a named gesture or step can be associated with a recorded example, and the corresponding label can
+be generated alongside the answer. R4 is therefore addressed through a direct connection between
+verbal explanation and visible execution. New recorded segments can extend the library without
+retraining the appearance model, although each label must remain consistent with the movement it
+identifies.
+% 中文直译：语义标签将这些动作记录与讲解所用知识联系起来。关于某个具名手势或台步的问题可以关联到录制示例，对应标签可与回答共同生成。因此，通过语言讲解与可见执行之间的直接联系来回应R4。新增录制片段可在不重新训练外观模型的情况下扩展动作库，但每个标签必须与所标识动作保持一致。
 
-\subsection{Run-time interaction stack}
+\subsection{Connecting movement demonstration with knowledge}
 \label{sec:runtime}
 
-At run time, the loop proceeds as follows. Automatic speech recognition transcribes the
-user's spoken question \cite{22,23}. The recognized text and a curated knowledge base are
-supplied to the language model, which produces a grounded answer together with a motion label
-derived from the semantics of the answer and the conversational context \cite{21,24}. Speech
-synthesis and motion retrieval then proceed in parallel: the answer text is converted to
-speech approximating the performer's vocal characteristics \cite{25}, while the label
-selects a matching parameter sequence from the library. The engine loads the trained Gaussian
-avatar, drives it with the selected parameters, and synchronizes the synthesized speech with
-the retrieved action, which may be an everyday communicative gesture or an opera movement
-demonstration.
+At run time, automatic speech recognition transcribes a spoken question \cite{22,23}. Retrieval from
+the curated Huangmei Opera knowledge base supports generation of an explanation and a motion label
+matched to the question and response \cite{21,24}. Speech synthesis produces the spoken explanation
+using a voice approximating the vocal characteristics of the performer \cite{25}, while the label
+retrieves the corresponding recorded SMPL-X sequence. The engine drives the Gaussian avatar with
+that sequence and coordinates audio and action playback. For movement-related questions, this loop
+pairs knowledge with a visible example of the gesture, step, or bodily technique being discussed.
+% 中文直译：在运行时，自动语音识别转写口头问题。从整理后的黄梅戏知识库检索内容，支持生成讲解以及与问题和回答匹配的动作标签。语音合成使用近似表演者声音特征的声音生成口头讲解，同时标签检索对应的录制SMPL-X序列。引擎使用该序列驱动高斯化身，并协调音频和动作回放。对于动作相关问题，该循环将知识与所讨论手势、台步或身段的可见示例配对。
 
-Two design properties are worth stating explicitly. First, the motion label is generated
-together with the answer, so that the gesture and the explanation are produced from the same
-semantic content rather than from a rule table; an explanation of a stage step can therefore
-be accompanied by the corresponding stage step without a separate annotation pass. Second, the
-movement library is a separate artifact from the appearance model, so that adding
-opera-specific material does not require retraining, which keeps R4 and R5 compatible.
+The intended audience experience connects observation, inquiry, and demonstration. Volumetric
+viewing allows inspection of the costumed performance in space; dialogue provides access to the
+terminology and context of an action; and avatar animation presents a recorded example associated
+with that explanation. Generating the answer and motion label together links these channels
+semantically. This design offers a route for perceiving embodied characteristics and accessing
+movement-related knowledge, while the extent of audience understanding remains a question for
+evaluation.
+% 中文直译：预期观众体验连接观察、问询和演示。体积观看允许在空间中观察戏服表演；对话提供动作术语和语境的获取途径；化身动画呈现与该讲解关联的录制示例。共同生成回答与动作标签，在语义上连接这些通道。该设计提供感知具身特点和获取动作相关知识的途径，而观众理解的程度仍需评估。
 
 % ===========================================================================
 \section{Implementation}
@@ -387,24 +421,27 @@ opera-specific material does not require retraining, which keeps R4 and R5 compa
 \subsection{Runtime and hardware}
 \label{sec:impl-runtime}
 
-The prototype was implemented in Unity 2022.3.62f3c1 and ran on a tethered Meta Quest 3
-connected to a workstation with an NVIDIA RTX A5000 GPU with 24~GB of video memory. A planar
-video channel was implemented as a comparison baseline, playing a 720p video at 24~fps on the
-stage screen through the engine's video player.
+The prototype was implemented in Unity 2022.3.62f3c1 and deployed on a tethered Meta Quest 3
+connected to a workstation equipped with an NVIDIA RTX A5000 GPU and 24~GB of video memory. A planar
+video channel served as a comparison baseline, displaying 720p video at 24~fps on the stage screen
+using the engine video player.
+% 中文直译：原型使用Unity 2022.3.62f3c1实现，并部署于连接工作站的有线Meta Quest 3。该工作站配备NVIDIA RTX A5000显卡和24 GB显存。平面视频通道作为比较基线，使用引擎视频播放器在舞台屏幕上以每秒24帧播放720p视频。
 
-The dynamic Gaussian volumetric sequence contained 2,218 frames played at 22~fps and was
-streamed and rendered through a dedicated Unity integration for dynamic Gaussian splatting.
+The dynamic Gaussian sequence comprised 2,218 frames and was played at 22~fps. Streaming and rendering were handled by a dedicated Unity integration for dynamic Gaussian splatting.
+% 中文直译：动态高斯序列包含2,218帧，以每秒22帧播放。流式传输和渲染由专门的动态高斯泼溅Unity集成组件处理。
 % TODO(VERIFY): 补上 DynGSplat-Unity 的仓库地址、作者与版本；官方模板脚注里只有裸名字，
 %              目前无可引用的正式出处，投稿前必须补齐或改写为匿名描述。
 
 \subsection{Data volumes}
 \label{sec:impl-volumes}
 
-The volumetric branch produced 2,218 per-frame Gaussian models, each exported as a PLY file
-and compressed before streaming. The avatar branch consumed 41 recorded motion sequences: 13
-were used to train the appearance model and the remaining 28 formed the retrievable library.
-A personalised speech model was trained from voice samples recorded with the performer's
-authorisation, so that the synthesised voice approximates her vocal characteristics.
+The volumetric branch produced 2,218 per-frame Gaussian models, exported as PLY files and compressed
+before streaming. The dedicated avatar recording comprised 41 motion sequences: 13 for
+appearance-model training and 28 for the retrievable library. Each movement record retains the
+extracted body, hand, facial expression, and jaw parameters rather than only coarse body motion. A
+personalised speech model was trained using authorised voice samples from the performer to maintain
+vocal continuity during explanation.
+% 中文直译：体积分支生成2,218个逐帧高斯模型，导出为PLY文件并在流式传输前压缩。专门的化身录制包含41条动作序列：13条用于外观模型训练，28条用于可检索动作库。每个动作记录保留提取的身体、手部、面部表情和下颌参数，而非仅保留粗略身体运动。使用表演者授权的声音样本训练个性化语音模型，以维持讲解期间的声音连续性。
 
 % TODO(VERIFY): 以下三组数字必须由你补齐 —— 这是技术论文最关键的一组数据：
 %   1) 压缩前后每个 Gaussian 模型的文件体积，以及总体积；
@@ -416,75 +453,75 @@ authorisation, so that the synthesised voice approximates her vocal characterist
 \subsection{Communication architecture}
 \label{sec:impl-comms}
 
-The engine communicates with the cloud backend over WebSocket. Speech recognition runs on
-the backend; the knowledge base and the language model are likewise backend services; the
-synthesised audio and the selected motion label are returned to the client, which performs
-avatar loading, parameter playback, and audio synchronisation locally. This split keeps the
-per-frame rendering load, which is the dominant cost in the volumetric branch, on the
-workstation GPU and inside the rendering loop, while the generative components are free to
-scale independently.
+The engine communicates with the cloud backend through WebSocket. Speech recognition, knowledge
+retrieval, language generation, and speech synthesis run on the backend. Synthesized audio and the
+selected motion label are returned to the client, which handles avatar loading, parameter playback,
+and audio synchronisation locally. This architecture keeps per-frame volumetric rendering on the
+workstation GPU while allowing the generative services to scale independently.
+% 中文直译：引擎通过WebSocket与云后端通信。语音识别、知识检索、语言生成和语音合成在后端运行。合成音频和选定动作标签返回客户端，由客户端在本地处理化身加载、参数回放和音频同步。该架构将逐帧体积渲染保留在工作站显卡上，同时允许生成服务独立扩展。
 
 % ===========================================================================
 \section{Discussion}
 \label{sec:discussion}
 
-\subsection{Why two representations rather than one}
+\subsection{Combining representations to preserve embodied performance}
 \label{sec:disc-dual}
 
-The obvious alternative to the dual-branch design is a single animatable avatar trained on the
-costumed capture, used for both the performance and the interaction. We did not adopt it for
-two reasons. First, a parametric body model fitted to a performer in stage costume is
-ill-conditioned: the water sleeves and headdress move non-rigidly and carry no reliable
-correspondence to the body parameters, which degrades both the pose extraction and the
-appearance training. Second, even where fitting succeeds, an animatable avatar reconstructs
-\emph{an approximation of} the performance rather than the performance itself, whereas the
-independent per-frame reconstruction reproduces what was enacted. For a heritage form whose
-whole value lies in how the performance was executed, that distinction is not negotiable.
+The integration assigns each technology a preservation role. DualGS retains the appearance and
+deformation of stage costume during a specific performance, while the parameter-driven avatar makes
+expressly recorded movements available for explanation. A single animatable model of the costumed
+performer would still produce \emph{an approximation of} the visible cloth dynamics through its
+animation representation. Separating the branches allows visual costume detail and expressive
+movement parameters to be retained in forms suited to their respective purposes. The system
+contribution is the coordinated use of these existing capabilities around embodied Huangmei Opera.
+% 中文直译：该集成为每项技术分配保护职责。DualGS保留特定表演中戏服的外观与变形，参数驱动化身则使专门录制的动作能够用于讲解。身着戏服的表演者的单一可动画模型，仍会通过其动画表示产生可见布料动态的近似结果。分离分支使视觉戏服细节和表达动作参数能够以适合各自用途的形式保留。系统贡献在于围绕具身黄梅戏协调使用这些现有能力。
 
-The cost of the dual branch is that the two representations are produced from different
-captures and therefore agree only up to the performer's identity, not up to a shared
-underlying model. R3 is satisfied by construction discipline: one performer, one facial and
-body appearance, two clothing states, and a costume that is never present in the parametric
-branch.
+The two branches share performer identity but represent different recordings. A demonstration in
+training attire is therefore a separate recorded example of an opera technique, not a parametric
+extraction of the costumed performance. Retaining this distinction clarifies what is preserved: the
+volumetric sequence records the staged event, and the SMPL-X library records the coordinated body,
+hand, and facial execution of specifically demonstrated movements.
+% 中文直译：两个分支共享表演者身份，但表示不同录像。因此，训练服演示是戏曲技法的单独录制示例，并非戏服表演的参数化提取。保留这一区别有助于明确保护内容：体积序列记录舞台事件，SMPL-X动作库记录专门演示动作中身体、双手和面部的协调执行。
 
-\subsection{The movement library as a semantic interface}
+\subsection{Making embodied movement knowledge accessible}
 \label{sec:disc-motion}
 
-The movement library is the component that makes the combination opera-specific rather than
-generic. Its labels correspond to named cultural units, so the language model can emit a
-label as part of its output and the system can act on it. This has a practical consequence
-that general-purpose avatar systems do not face: the label vocabulary is part of the cultural
-description of the performance, so extending it is an editorial act performed together with
-the performer, not an engineering one. We regard this as a feature rather than a limitation,
-because it prevents the system from illustrating a stage step with an arbitrary gesture that
-happens to look plausible.
+The movement library connects preserved execution with audience access to embodied knowledge. Its
+semantic labels allow a verbal explanation to retrieve a specific recorded gesture, step, or bodily
+technique. Viewers can therefore relate a named action to its visible execution rather than rely on
+verbal description alone. The 32-view recordings and expressive SMPL-X parameters preserve the
+material for these demonstrations, while knowledge-grounded retrieval determines when each example
+is relevant. This establishes a technical pathway for communicating embodied characteristics; it
+does not by itself establish learning gains or successful intergenerational transmission.
+% 中文直译：动作库将保留的执行过程与观众对具身知识的获取相联系。其语义标签使语言讲解能够检索特定录制手势、台步或身段。因此，观众可以将具名动作与其可见执行过程联系起来，而不必仅依赖语言描述。32视角录像和富表现力的SMPL-X参数保留演示素材，知识支撑的检索则确定各示例何时相关。这建立了传达具身特点的技术途径，但本身并不证明学习收益或成功的代际传承。
 
 \subsection{Engineering trade-offs}
 \label{sec:disc-tradeoff}
 
-Three trade-offs recur. The first is storage against fidelity in the volumetric branch: the
-compressed per-frame sequence still grows with duration, and a full-length performance would
-require either more aggressive compression, which is visible at the silhouette where the
-costume matters most, or a transition model between keyframes, which reintroduces the
-independence assumption we are trying to avoid. The second is latency against specificity in
-the interaction branch: the full loop of recognition, retrieval, generation, synthesis, and
-motion selection is dominated by the generative stages, and the motion label must arrive
-before the corresponding audio segment begins. The third is fidelity against reusability in
-the avatar branch: the appearance model is tied to the capture session, so a new costume or a
-new recording state requires a new training pass even though the parameter sequences remain
-valid.
+The engineering trade-offs concern the details that the system seeks to preserve. Stronger
+volumetric compression reduces storage but may remove costume contours or folds that communicate
+movement. Parametric fitting makes demonstrations reusable but may smooth fine finger articulation,
+expression, or mouth configurations. Interaction latency may separate an explanation from the
+movement it refers to. These factors link compression, parameter estimation, and playback
+coordination directly to the preservation goal, and motivate evaluating detail retention alongside
+rendering performance.
+% 中文直译：工程权衡涉及系统试图保留的细节。更强的体积压缩减少存储，但可能移除传达动作的戏服轮廓或褶皱。参数拟合使演示可复用，但可能平滑精细手指关节运动、表情或口型。交互延迟可能使讲解与其所指动作脱节。这些因素将压缩、参数估计和回放协调直接联系到保护目标，并促使在渲染性能之外评估细节保留情况。
 
 % ===========================================================================
 \section{Limitations and Future Work}
 \label{sec:limits}
 
-The system currently reconstructs a single excerpt of a single performer. Extending it to a
-complete repertoire requires solving the storage problem described above for hours rather than
-minutes of content, and requires a movement library whose breadth matches the repertoire. The
-knowledge base is curated and versioned with the authors, so coverage is bounded by that
-curation effort rather than by the language model. The reported reconstruction is a single
-capture session; repeated captures of the same performer, and captures of multiple performers
-in the same role, would be needed to characterise the variance of the pipeline.
+The current reconstruction covers one performer and one staged excerpt, with a dedicated movement
+library of limited scope. SMPL-X jointly records body, hands, and face, but its representational
+capacity and fitting accuracy do not guarantee lossless preservation of every expressive detail.
+Recorded mouth configurations describe the captured action; they do not establish accurate lip
+synchronisation for arbitrary generated speech. Further evaluation should assess costume detail
+after compression, hand and facial fitting accuracy, and the consistency of explanations with
+selected movements. Audience studies are also needed to determine whether viewers perceive the
+intended embodied characteristics, understand movement-related knowledge, and retain that knowledge
+over time. Broader repertoire coverage and repeated captures would be needed to assess
+generalisation across performers and roles.
+% 中文直译：当前重建涵盖一位表演者和一个舞台选段，专门动作库的范围也有限。SMPL-X联合记录身体、双手和面部，但其表示能力与拟合精度并不保证每项表达细节均得到无损保留。录制口型描述采集动作，并不证明任意生成语音具有准确的口型同步。后续评估应考察压缩后的戏服细节、手部和面部拟合精度，以及讲解与所选动作的一致性。还需要观众研究，以确定观众是否感知到预期具身特点、理解动作相关知识并长期保留这些知识。需要更广的剧目覆盖和重复采集，以评估对不同表演者和行当的泛化能力。
 
 % TODO(VERIFY): 若你能提供重复拍摄的一致性数据或重建精度指标，请加一小节
 %              "Reconstruction quality"，这对技术论文的说服力提升很大。
@@ -493,36 +530,39 @@ in the same role, would be needed to characterise the variance of the pipeline.
 \section{Conclusion}
 \label{sec:conclusion}
 
-We have described VolOpera, a capture-to-interaction pipeline for reconstructing a digital
-human of a traditional Chinese opera performer. Its central idea is to combine two Gaussian
-representations that are usually treated as alternatives: an independently reconstructed,
-compressed per-frame sequence that reproduces a staged performance faithfully, and a
-parametrically driven animatable avatar that can respond to a user. The two are joined not by
-a unified scene representation but by a shared performer, a shared parameter space, and a
-movement library whose labels carry opera semantics and can be emitted as part of a generated
-answer. The resulting system satisfies the five requirements that motivated it and runs in
-real time on tethered VR hardware. We believe the pattern generalises to other performance
-traditions in which the body carries the cultural content, and we regard the movement library
-as the component that decides whether such a system is a reconstruction or merely an
-avatar.
+VolOpera combines existing reconstruction and interaction technologies to preserve and communicate
+the embodied characteristics of Huangmei Opera through a digital human. DualGS retains detailed
+costumed performance, while dedicated 32-view recordings and expressive SMPL-X sequences jointly
+record gestures, footwork, bodily techniques, hand articulation, facial expressions, and mouth
+configurations for a parameter-driven Gaussian avatar. Knowledge-grounded dialogue links these
+movement records to explanations, giving viewers complementary access through spatial observation
+and targeted demonstration. The resulting contribution is an integrated technical approach to
+embodied heritage transmission that connects what is preserved with how audiences can encounter and
+inquire about it. Establishing its effects on understanding and long-term transmission requires
+further evaluation.
+% 中文直译：VolOpera通过数字人组合现有重建和交互技术，以保留与传达黄梅戏的具身特点。DualGS保留精细戏服表演，专门的32视角录像和富表现力的SMPL-X序列则联合记录手势、步法、身段、手部关节运动、面部表情和口型，用于参数驱动高斯化身。知识支撑的对话将这些动作记录与讲解联系起来，通过空间观察和有针对性的演示，为观众提供互补的获取途径。由此形成的贡献是一种面向具身遗产传承的集成技术方案，将保留的内容与观众接触和问询这些内容的方式相联系。其对理解和长期传承的影响仍需进一步评估。
 
 % ===========================================================================
 \section*{Acknowledgements}
 % TODO: 致谢独立成节，紧接参考文献之前；不要放在标题页脚注。
 [Thank the performers, the opera troupe, the heritage site, and the reviewers who provided
 language and writing support. Remove this section if it is not applicable.]
+% 中文直译：［感谢表演者、剧团、遗产场所以及提供语言和写作支持的审稿人。如不适用，请删除本节。］
 
 \InterestConflict{The authors declare that they have no conflict of interest.}
+% 中文直译：作者声明不存在利益冲突。
 
 \AuthorContributions{\textbf{[Given Name Family]:} Conceptualization, Methodology, Software,
 Validation, Writing – original draft. \textbf{[Given Name Family]:} Data curation, Formal
 analysis, Visualization, Writing – review and editing.}
+% 中文直译：［姓名］：概念构思、方法设计、软件、验证、初稿撰写。［姓名］：数据整理、形式分析、可视化、审阅与编辑。
 
 \section*{Funding}
 % TODO: 按实际情况改写；若确实没有资助，写 "This research received no specific grant
 %       from any funding agency." 即可。
 [Funding agency and grant number, or: This research received no specific grant from any
 funding agency in the public, commercial, or not-for-profit sectors.]
+% 中文直译：［资助机构及项目编号，或：本研究未获得公共、商业或非营利部门任何资助机构的专项资助。］
 
 \section*{Declaration of generative AI use}
 % TODO: 按实际情况改写。期刊要求投稿时必须声明；未使用也要写明。
@@ -530,12 +570,13 @@ funding agency in the public, commercial, or not-for-profit sectors.]
 [purpose]. After using this tool, the author(s) reviewed and edited the content as needed and
 take(s) full responsibility for the content of the publication. / No generative AI tools were
 used in the preparation of this work.]
+% 中文直译：［示例：在本稿准备过程中，作者使用［工具］进行［用途］。使用该工具后，作者按需审阅和编辑内容，并对出版物内容承担全部责任。／本研究准备过程中未使用生成式人工智能工具。］
 
 \section*{Data availability}
 % TODO: 若代码/数据已开源，写仓库 + DOI；否则写明不公开的理由。
 [Repository and DOI if released, or a statement explaining why the assets are not publicly
-available. The performer image data and the voice model are subject to the performer's
-authorisation and are not publicly redistributable.]
+available. The performer image data and the voice model are subject to authorisation from the performer and are not publicly redistributable.]
+% 中文直译：［如已发布，请提供仓库和数字对象标识符；否则，请说明资产不公开的原因。表演者影像数据和语音模型受表演者授权约束，不可公开再分发。］
 
 % ===========================================================================
 % 参考文献：顺序编码制，由 make_bibitems.py 从 references.bib 生成后内联
