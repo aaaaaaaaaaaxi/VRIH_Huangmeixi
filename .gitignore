@@ -27,3 +27,6 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# 本地投稿上传指南
+上传指南.txt

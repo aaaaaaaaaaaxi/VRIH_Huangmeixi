@@ -443,12 +443,127 @@ personalised speech model was trained using authorised voice samples from the pe
 vocal continuity during explanation.
 % 中文直译：体积分支生成2,218个逐帧高斯模型，导出为PLY文件并在流式传输前压缩。专门的化身录制包含41条动作序列：13条用于外观模型训练，28条用于可检索动作库。每个动作记录保留提取的身体、手部、面部表情和下颌参数，而非仅保留粗略身体运动。使用表演者授权的声音样本训练个性化语音模型，以维持讲解期间的声音连续性。
 
-% TODO(VERIFY): 以下三组数字必须由你补齐 —— 这是技术论文最关键的一组数据：
-%   1) 压缩前后每个 Gaussian 模型的文件体积，以及总体积；
-%   2) 每帧的 Gaussian 数量、压缩后的点/参数数量；
-%   3) Quest 3 端的实际渲染帧率（稳定值）与延迟；
-%   4) 若有，重建精度指标（PSNR / SSIM / LPIPS）与训练/推理耗时。
-%   没有这些数字，评审无法判断"工程可行性"，技术论文会退化成系统介绍。
+For a reconstruction-quality comparison, we evaluated three DualGS batches of
+\texttt{Video\_20260728\_344\_lilang\_new}, using segment lengths of 100, 5, and 1 frame.
+All three batches cover frames 110--2218 inclusive, yielding 2,109 aligned frames. This
+comparison therefore evaluates a subset of the 2,218-frame sequence described above.
+The rendering camera, ground-truth images, image resolution, and metric implementation were
+identical across batches, allowing direct comparison of the reported metrics.
+% 中文直译：为比较重建质量，我们评估了数据集Video\_20260728\_344\_lilang\_new的三批DualGS重建，分段长度分别为100帧、5帧和1帧。三批均覆盖第110至2218帧，包含首尾，共2,109个对齐帧。因此，该比较评估的是前述2,218帧序列的一个子集。各批使用相同的渲染相机、真值图像、图像分辨率和指标实现，因此所报告指标可直接比较。
+
+Table~\ref{tab:quality} reports the per-frame quality statistics. The 1-frame batch achieves
+the highest mean PSNR and SSIM and the lowest mean LPIPS. Its minimum PSNR is also higher:
+31.55~dB, compared with 24.29~dB for the 5-frame batch and 21.50~dB for the 100-frame batch.
+These results indicate better average reconstruction quality and a higher worst-frame PSNR
+for independent per-frame reconstruction in this comparison.
+% 中文直译：质量表报告逐帧质量统计。1帧批次取得最高的平均PSNR和SSIM，以及最低的平均LPIPS。其最低PSNR也更高，达到31.55 dB，而5帧批次和100帧批次分别为24.29 dB和21.50 dB。这些结果表明，在本次比较中，独立逐帧重建具有更好的平均重建质量和更高的最差帧PSNR。
+
+\begin{table}[H]
+  \centering
+  \caption{Reconstruction quality over 2,109 aligned frames. PSNR is reported in dB;
+  SSIM and LPIPS are per-frame means. Higher PSNR and SSIM and lower LPIPS indicate better quality.}
+  % 中文直译：2,109个对齐帧的重建质量。PSNR单位为分贝；SSIM和LPIPS为逐帧均值。PSNR和SSIM越高、LPIPS越低表示质量越好。
+  \label{tab:quality}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{Xrrrrrrr}
+    \toprule
+    Batch & Segment & Frames & \multicolumn{3}{c}{PSNR (dB)} & SSIM & LPIPS \\
+    \cmidrule(lr){4-6}
+          & (frames) & & Mean & Median & Min. & & \\
+    \midrule
+    100-frame & 100 & 2109 & 31.2387 & 32.0107 & 21.50 & 0.9698 & 0.0349 \\
+    5-frame   & 5   & 2109 & 33.1965 & 33.3032 & 24.29 & 0.9783 & 0.0237 \\
+    1-frame   & 1   & 2109 & 34.1498 & 34.0447 & 31.55 & 0.9824 & 0.0188 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Table~\ref{tab:paired} compares aligned frames, with each difference defined as the second
+batch minus the first. The 1-frame batch improves PSNR over the 100-frame batch on 2,063
+frames (97.8\%) and over the 5-frame batch on 1,827 frames (86.6\%). The corresponding mean
+PSNR gains are 2.9111 and 0.9534~dB. Shortening the segment from 100 to 5 frames yields a mean
+gain of 1.9577~dB, with higher PSNR on 1,935 frames (91.7\%). The paired SSIM and LPIPS
+differences follow the same direction of improvement.
+% 中文直译：配对表比较对齐帧，每项差值定义为第二批减第一批。1帧批次相对100帧批次在2,063帧上提高PSNR，占97.8\%；相对5帧批次在1,827帧上提高PSNR，占86.6\%。对应平均PSNR增益分别为2.9111 dB和0.9534 dB。将分段从100帧缩短至5帧，平均提升1.9577 dB，在1,935帧上取得更高PSNR，占91.7\%。配对SSIM和LPIPS差值也体现相同的改善方向。
+
+\begin{table}[H]
+  \centering
+  \caption{Paired differences over 2,109 aligned frames, defined as after minus before.
+  Wins count frames with higher PSNR after the change. Positive PSNR/SSIM differences and
+  negative LPIPS differences indicate improvement.}
+  % 中文直译：2,109个对齐帧的配对差值，定义为变化后减变化前。胜出帧数指变化后PSNR更高的帧数。PSNR和SSIM正差值以及LPIPS负差值表示改善。
+  \label{tab:paired}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{Xrrrrrr}
+    \toprule
+    Segment change & \multicolumn{2}{c}{$\Delta$PSNR (dB)} & Wins & Fraction & $\Delta$SSIM & $\Delta$LPIPS \\
+    \cmidrule(lr){2-3}
+    (before $\rightarrow$ after) & Mean & Median & & & Mean & Mean \\
+    \midrule
+    100 $\rightarrow$ 1 & +2.9111 & +2.4739 & 2063 & 97.8\% & +0.0126 & -0.0162 \\
+    5 $\rightarrow$ 1   & +0.9534 & +0.7194 & 1827 & 86.6\% & +0.0041 & -0.0050 \\
+    100 $\rightarrow$ 5 & +1.9577 & +1.4993 & 1935 & 91.7\% & +0.0085 & -0.0112 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Table~\ref{tab:cost} reports reconstruction costs. Cluster GPU-hours are calculated from
+\texttt{sacct} elapsed time multiplied by the number of allocated GPUs, including cancelled
+and failed jobs. They measure allocated resources rather than active GPU computation alone.
+The reported single-GPU minutes per frame are a separate timing measure and should not be
+interpreted as a direct conversion of cluster GPU-hours per frame. Wall-clock spans are
+also affected by scheduling, concurrency, and the coverage of the recorded training window.
+% 中文直译：开销表报告重建开销。集群GPU小时由sacct记录的经过时间乘以分配GPU数量计算，包含取消和失败任务。这衡量分配资源，而非仅衡量GPU实际计算量。所报告的单GPU每帧分钟数是独立计时指标，不应理解为集群每帧GPU小时的直接换算。墙钟时间跨度还受到调度、并行度以及所记录训练窗口覆盖范围的影响。
+
+\begin{table}[H]
+  \centering
+  \caption{Reconstruction costs for the three batches. GPU-hours include allocated resources
+  for cancelled and failed jobs. Single-GPU timing and wall-clock span are reported separately.}
+  % 中文直译：三批重建的开销。GPU小时包括取消和失败任务的分配资源。单GPU计时与墙钟时间跨度分别报告。
+  \label{tab:cost}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{Xrrrrr}
+    \toprule
+    Batch & Segments & Cluster & GPU-hours & Single-GPU & Wall-clock \\
+          &          & GPU-hours & per frame & min/frame & span (h) \\
+    \midrule
+    100-frame & 22   & 514.3  & 0.244 & 15.6 & 66.9 \\
+    5-frame   & 422  & 1895.1 & 0.899 & 16.0 & 31.9\textsuperscript{$\dagger$} \\
+    1-frame   & 2109 & 306.3  & 0.145 & 9.2  & 37.3 \\
+    \bottomrule
+  \end{tabularx}
+
+  \begin{minipage}{0.96\linewidth}
+    \footnotesize
+    \textsuperscript{$\dagger$}The 5-frame wall-clock span covers only the initial training
+    window, from 2026-11-09 15:29 to 2026-11-10 23:25. A further 157 segments were subsequently
+    rerun with whole-node allocations of eight GPUs. These reruns contribute to the 1895.1
+    allocated GPU-hours but fall outside the reported wall-clock span. An elapsed hour under
+    an eight-GPU allocation contributes eight GPU-hours, irrespective of actual utilisation;
+    the allocated-resource total is therefore not directly comparable to single-GPU timing.
+    % 中文直译：5帧批次的墙钟时间跨度仅覆盖2026年11月9日15:29至11月10日23:25的首个训练窗口。随后另有157个分段采用整节点八GPU分配重新运行。这些重运行计入1895.1个分配GPU小时，但不包含在所报告墙钟时间跨度中。八GPU分配下经过一小时即计为八GPU小时，与实际利用率无关；因此，分配资源总量不能与单GPU计时直接比较。
+  \end{minipage}
+\end{table}
+
+Across the tested batches, shorter segments are associated with better reconstruction metrics.
+Independent 1-frame reconstruction attains both the highest mean PSNR and the highest minimum
+PSNR, making it relevant to playback in which each reconstructed frame contributes directly
+to the visible performance. Reduced within-segment temporal drift is a possible explanation,
+but these aggregate metrics do not isolate its causal contribution or measure costume-detail
+retention directly. The 1-frame batch also uses fewer allocated GPU-hours than the 100-frame
+batch: 306.3 versus 514.3, or approximately 0.60 times the total allocation. Its reported
+per-frame allocation is likewise lower, 0.145 versus 0.244 GPU-hours. These measurements do
+not establish an additional computational penalty from reinitialising every frame, although
+per-segment scheduling and loading overheads remain relevant to deployment.
+% 中文直译：在所测试批次中，较短分段与更好的重建指标相关。独立1帧重建同时取得最高平均PSNR与最高最低PSNR，因此适用于每个重建帧直接构成可见表演的回放。分段内时间漂移减少是一种可能解释，但这些汇总指标既不能分离其因果贡献，也不直接衡量戏服细节保留。1帧批次使用的分配GPU小时也少于100帧批次，分别为306.3和514.3，总分配量约为其0.60倍。其所报告每帧分配量同样较低，分别为0.145和0.244 GPU小时。这些测量并未证明每帧重新初始化带来额外计算代价，但逐分段调度和加载开销仍与部署相关。
+
+% TODO(VERIFY): 仍需补充压缩前后模型体积、总体积、每帧Gaussian数量、压缩后参数数量，
+%              以及Quest 3端实际渲染帧率与交互延迟。
+% TODO(VERIFY): 补充质量评估的实际分辨率、评估相机编号及其是否为留出视角、
+%              指标实现版本、GPU型号，以及单GPU每帧计时的测量范围。
 
 \subsection{Communication architecture}
 \label{sec:impl-comms}
