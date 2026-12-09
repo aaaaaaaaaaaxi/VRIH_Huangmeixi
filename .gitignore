@@ -1,32 +1,8 @@
-# LaTeX 中间产物
-*.aux
-*.log
-*.out
-*.toc
-*.lof
-*.lot
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-*.synctex
-*.bbl
-*.blg
-*.out
-*~
-
-# LaTeX 临时文件
-*.nav
-*.snm
-*.vrb
-
-# Python 缓存
-__pycache__/
-*.pyc
-
-# 系统文件
-Thumbs.db
-desktop.ini
-.DS_Store
-
-# 本地投稿上传指南
-上传指南.txt
+# Ignore everything except the flat submission files.
+/*
+!/.gitignore
+!/Figure_1.jpg
+!/Figure_2.png
+!/VRIH-technical-paper.tex
+!/VRIH2026.cls
+!/highlights.txt
