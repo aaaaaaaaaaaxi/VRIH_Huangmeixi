@@ -178,14 +178,18 @@ this viewing freedom offers access to the spatial organisation of gestures and f
 supports real-time rendering \cite{3}. Human reconstruction methods broadly follow two approaches.
 \emph{Dynamic} methods model captured motion over time; frame-wise approaches prioritise fidelity to
 individual captured frames, and DualGS improves robustness under occlusion and fast movement in
-human-centric volumetric video \cite{4}. \emph{Animatable} methods bind appearance to a parametric
+human-centric volumetric video \cite{4}. 
+
+\emph{Animatable} methods bind appearance to a parametric
 body model to support new motion. GaussianAvatar reconstructs an animatable model from a single
 video \cite{16}, SplattingAvatar embeds Gaussians in a mesh for real-time animation \cite{17}, DEGAS
 combines full-body motion with detailed facial expressions \cite{18}, and pruned local blendshapes
 compress mobile avatars for real-time use on headset hardware \cite{5}. Expressive body animation
 commonly uses parameters from models such as SMPL-X, which jointly represents the body, hands, and
 face \cite{19,20}.
-% 中文直译：三维高斯泼溅将场景表示为一组显式的各向异性高斯基元，并支持实时渲染。人体重建方法大体采用两类方案。动态方法对采集动作随时间的变化建模；逐帧方案优先保留单个采集帧的保真度，DualGS则提高了以人为中心的体积视频在遮挡和快速运动条件下的鲁棒性。可动画方法将外观绑定到参数化身体模型，以支持新动作。GaussianAvatar从单段视频重建可动画模型，SplattingAvatar将高斯嵌入网格以实现实时动画，DEGAS结合全身动作与精细面部表情，剪枝局部混合形状则压缩移动化身以支持头显硬件上的实时使用。富有表现力的身体动画通常采用SMPL-X等模型的参数，这类模型联合表示身体、双手和面部。
+% 中文直译：三维高斯泼溅将场景表示为一组显式的各向异性高斯基元，并支持实时渲染。人体重建方法大体采用两类方案。动态方法对采集动作随时间的变化建模；逐帧方案优先保留单个采集帧的保真度，DualGS则提高了以人为中心的体积视频在遮挡和快速运动条件下的鲁棒性。 TaoGS，一种新颖的拓扑感知动态高斯表示方法，通过解耦运动与外观，同时支持长距离跟踪与拓扑适应。
+
+% 另一方面，可动画方法将外观绑定到参数化身体模型，以支持新动作。GaussianAvatar从单段视频重建可动画模型，SplattingAvatar将高斯嵌入网格以实现实时动画，DEGAS结合全身动作与精细面部表情，剪枝局部混合形状则压缩移动化身以支持头显硬件上的实时使用。富有表现力的身体动画通常采用SMPL-X等模型的参数，这类模型联合表示身体、双手和面部。
 
 These representations preserve different aspects of embodied performance. Frame-wise reconstruction
 retains the visible relation between body movement and deforming costume, whereas a parametric
@@ -208,7 +212,7 @@ with historical and material contexts in virtual reality \cite{15}. Together, th
 demonstrate the feasibility of volumetric opera and motivate its use in cultural presentation.
 Building on these directions, VolOpera focuses on linking detailed costumed performance, explicitly
 recorded expressive movements, and explanations of those movements within one reconstruction system.
-% 中文直译：既有研究探索了中国戏曲数字呈现的多种方案。一项昆曲表演的高斯体积重建与平面视频和采用动作捕捉的网格角色进行了比较，在视觉体验、沉浸感、文化理解和参与动机方面获得更高评分。体积采集的粤剧表演者也被纳入交互体验，由用户的唱腔和手势控制点云效果。其他研究使用情境化叙事，在虚拟现实中将戏曲表演与历史及物质环境相联系。这些研究共同展示了体积戏曲的可行性，并为其用于文化呈现提供了动机。在这些方向的基础上，VolOpera侧重于在一个重建系统中连接精细戏服表演、专门录制的表达动作以及对这些动作的讲解。
+% 中文直译：既有研究探索了中国戏曲数字呈现的多种方案。一项昆曲表演的高斯体积重建与平面视频和采用动作捕捉的网格角色进行了比较，在视觉体验、沉浸感、文化理解和参与动机方面获得更高评分。体积采集的粤剧表演者也被纳入交互体验，由用户的唱腔和手势控制点云效果。其他研究使用情境化叙事，在虚拟现实中将戏曲表演与历史及物质环境相联系。这些研究共同展示了体积戏曲的可行性，并为其用于文化呈现提供了动机。在这些方向的基础上，VolOpera侧重于在一个重建系统中连接精细戏服表演、专门录制的表达动作以及融入在对话中的动作讲解。
 
 \subsection{Conversational virtual humans with grounded knowledge}
 \label{sec:rw-dialogue}
@@ -278,8 +282,8 @@ presented in VR.
 % 中文直译：R1促使采用DualGS进行精细视觉重建，R2促使采用SMPL-X开展专门的表达动作采集。R3通过同一表演者连接两个分支。R4将语义检索与知识支撑的讲解纳入保护设计，而非可有可无的对话功能。R5约束这些记录在虚拟现实中的压缩、渲染和呈现方式。
 
 % ===========================================================================
-\section{Technical Pipeline}
-\label{sec:pipeline}
+\section{Method}
+\label{sec:method}
 
 Fig.~\ref{fig:pipeline} shows how three branches support this goal. The volumetric branch preserves
 the costumed execution of a performance using DualGS. The avatar branch records opera-specific
@@ -422,10 +426,8 @@ evaluation.
 \label{sec:impl-runtime}
 
 The prototype was implemented in Unity 2022.3.62f3c1 and deployed on a tethered Meta Quest 3
-connected to a workstation equipped with an NVIDIA RTX A5000 GPU and 24~GB of video memory. A planar
-video channel served as a comparison baseline, displaying 720p video at 24~fps on the stage screen
-using the engine video player.
-% 中文直译：原型使用Unity 2022.3.62f3c1实现，并部署于连接工作站的有线Meta Quest 3。该工作站配备NVIDIA RTX A5000显卡和24 GB显存。平面视频通道作为比较基线，使用引擎视频播放器在舞台屏幕上以每秒24帧播放720p视频。
+connected to a workstation equipped with an NVIDIA RTX A5000 GPU and 24~GB of video memory. 
+% 中文直译：原型使用Unity 2022.3.62f3c1实现，并部署于连接工作站的有线Meta Quest 3。该工作站配备NVIDIA RTX A5000显卡和24 GB显存。
 
 The dynamic Gaussian sequence comprised 2,218 frames and was played at 22~fps. Streaming and rendering were handled by a dedicated Unity integration for dynamic Gaussian splatting.
 % 中文直译：动态高斯序列包含2,218帧，以每秒22帧播放。流式传输和渲染由专门的动态高斯泼溅Unity集成组件处理。
