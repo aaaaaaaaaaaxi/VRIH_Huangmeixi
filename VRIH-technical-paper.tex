@@ -53,29 +53,23 @@ the Embodied Characteristics of Huangmei Opera}
 % ===========================================================================
 % 摘要（<= 250 词）与关键词（1-7 个）
 % ===========================================================================
-\abstract{{\bf Abstract:} In Huangmei Opera, cultural meaning is conveyed through the coordinated
-movement of the body, hands, face, and costume. Digitally preserving these embodied characteristics
-requires recording the performance as it unfolds on stage and providing a way to demonstrate
-individual movements and explain their cultural significance. Volumetric video can reproduce intricate costume
-dynamics but offers limited support for demonstrating individual gestures or steps on demand. Animatable
-digital humans provide such flexibility, yet struggle to reproduce the complex deformation of
-loose stage costumes. We present VolOpera, a system that addresses these complementary requirements
-through two Gaussian representations of the same performer. A 4D Gaussian reconstruction captures
-the costumed performance from 32 camera views, preserving the visible interplay between bodily
-movement and costume dynamics. In a separate recording session, the same performer wears
-training attire and demonstrates gestures, footwork, and stylised body movements. We extract
-SMPL-X motion sequences from synchronised images captured from 32 viewpoints and use these
-sequences together with the corresponding images to reconstruct an animatable Gaussian avatar.
-To answer viewers' questions about Huangmei Opera, the Qwen3.7
-large language model generates explanations using information retrieved from a curated Huangmei
-Opera knowledge base. When an explanation calls for a movement demonstration, the system retrieves
-the relevant sequence from a library of 28 semantically labelled motion recordings and uses it
-to animate the Gaussian avatar. VolOpera thus combines immersive viewing of the staged performance
-with interactive explanations and demonstrations of individual movements. By preserving both the staged performance and separate demonstrations by
-the same performer, VolOpera enables future viewers to examine how the performer coordinates
-gestures, footwork, and body movements and to explore the cultural significance of these movements
-in Huangmei Opera.}
-% 中文直译：在黄梅戏中，演员通过身体、双手、面部与戏服的协调运动传达文化含义。为保护这些具身特点，数字化系统既要记录舞台表演的动态过程，也要能够示范具体动作并阐释其文化意涵。体积视频能够再现复杂的戏服动态，但难以按需单独示范特定手势或步法。可驱动数字人具备这种灵活性，却难以再现宽松戏服的复杂形变。本文提出VolOpera，通过同一位表演者的两种高斯表示满足这两项互补需求。系统通过32视角采集和四维高斯重建记录戏服表演，保留身体动作与戏服动态之间的可见关系。在另一次独立采集中，同一位表演者身着训练服，示范手势、步法与身段。我们从 32 个视角同步采集的图像中提取 SMPL-X 动作序列，并结合这些序列及其对应的多视角图像重建可驱动的高斯化身。针对观众提出的黄梅戏相关问题，大语言模型 Qwen3.7 依据从黄梅戏知识库中检索到的资料生成讲解。需要动作示范时，系统从动作库中检索相应的动作序列，驱动高斯化身进行示范。该动作库收录了 28 条经过语义标注的录制动作序列。由此，VolOpera 将舞台表演的沉浸式观看与具体表演动作的交互式讲解和示范相结合。VolOpera 保存了舞台表演及同一演员单独录制的动作示范，使后来的观众能够考察演员在表演中如何协调手势、步法与身段，并探究这些动作在黄梅戏中的文化意涵。
+\abstract{{\bf Abstract:} In Huangmei Opera, the movement of a sleeve can extend a hand gesture
+beyond the outline of the performer's body. Documenting such embodied expression calls for a
+record of the costumed performance, while explaining a gesture or step calls for a demonstration
+that can be replayed on demand. Volumetric video preserves the visible relationship between body
+and costume, but offers limited control over individual movements. Animatable digital humans
+provide this control, yet modelling the deformation of loose costumes remains challenging.
+We integrate two Gaussian representations of the same performer in an immersive system.
+We reconstruct a costumed performance from 32 synchronised views using DualGS. In a separate
+32-view session, the performer wears training attire and demonstrates gestures, footwork, and
+stylised body movements. We use the multi-view images and corresponding SMPL-X parameters to
+train an animatable Gaussian avatar. The Qwen3.7 large language model answers questions using
+material retrieved from a curated Huangmei Opera knowledge base. When an explanation calls for
+a demonstration, the system selects a sequence from 28 semantically labelled recordings to
+animate the avatar. This design preserves the visual context of a staged performance while
+making the performer's own demonstrations available alongside explanations of how movements
+are performed and what they mean in Huangmei Opera.}
+% 中文直译：在黄梅戏中，水袖的运动可以使手势的表现范围超出演员的身体轮廓。记录这种具身表达需要保留戏服表演的原貌，而讲解某一手势或步法则需要能够按需回放的动作示范。体积视频保留身体与戏服之间可见的动态关系，但对单个动作的控制有限。可驱动数字人提供了这种控制能力，但宽松戏服的形变仍难以建模。本文在沉浸式系统中整合同一位演员的两种高斯表示。我们使用 DualGS 从 32 个同步视角重建戏服表演。在另一次独立的 32 视角采集中，演员身着训练服，示范手势、步法与身段。我们利用多视角图像及对应的 SMPL-X 参数训练可驱动的高斯化身。大语言模型 Qwen3.7 基于从黄梅戏知识库中检索到的资料回答问题。讲解需要动作示范时，系统从 28 条经过语义标注的录制序列中选择相应序列，驱动化身。该设计保留了舞台表演的视觉语境，同时将演员本人的示范与动作执行方式及其在黄梅戏中的文化含义相结合。
 
 \keywords{{\bf Keywords:} 3D Gaussian splatting; volumetric video; digital human; Chinese opera; intangible cultural heritage; virtual reality}
 % 中文直译：关键词：三维高斯泼溅；体积视频；数字人；中国戏曲；非物质文化遗产；虚拟现实。
