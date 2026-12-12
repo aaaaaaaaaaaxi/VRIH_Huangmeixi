@@ -393,37 +393,34 @@ a stored movement, so the backend need not transmit pose parameters for every fr
 \section{Discussion}
 \label{sec:discussion}
 
+\subsection{Technical Challenges in Opera Reconstruction}
+\label{sec:challenges}
+% 戏曲重建中的技术挑战
+
 Reconstructing opera performances raises two practical challenges that are not fully characterised
 by evaluating short dynamic clips: maintaining quality and temporal consistency over long sequences,
 and retaining costume structure under large-amplitude movement. Our Huangmei Opera capture
 illustrates how these challenges affect segmentation, reconstruction, and evaluation.
 % 中文直译：戏曲表演重建提出了两项仅评估短动态片段难以充分体现的实践挑战：在长序列中维持质量和时序一致性，以及在大幅动作下保留戏服结构。我们的黄梅戏采集展示了这些挑战如何影响分段、重建和评估。
 
-\subsection{Long sequences: segmentation and temporal consistency}
+\subsubsection{Exploring segment length in DualGS reconstruction}
+% DualGS 长序列重建中的分段长度探索
 \label{sec:disc-sequences}
 
-Opera excerpts are extended performances rather than isolated movements. Even an excerpt lasting
-around one and a half minutes produces thousands of frames, and longer passages can extend to
-several minutes. Our recording of the Huangmei Opera passage commonly known by its opening line,
-``Wei jiu Li Lang li jia yuan,'' lasts more than one minute and contains 2,109 frames. The
-volumetric branch exports a Gaussian model for each frame as a PLY file and compresses the sequence
-for playback. Sustaining reconstruction quality throughout such a sequence is a different practical
-problem from obtaining a visually accurate result over a short clip.
-% 中文直译：戏曲选段是持续展开的表演，而非孤立动作。即使约一分半钟的选段也会产生数千帧，更长的唱段则可能持续数分钟。我们录制的黄梅戏唱段通常以起句“为救李郎离家园”为人所知，时长超过一分钟，包含2,109帧。体积分支将每帧高斯模型导出为PLY文件，并压缩序列用于回放。在整个序列中持续维持重建质量，与在短片段中获得视觉精确的结果是不同的实践问题。
+When reconstructing the 2,109-frame excerpt from \emph{Emperor's Female Son-in-Law},
+we needed to divide the recording into segments for parallel processing. During playback
+we noticed that parts of the reconstructed performer could lose structure towards the end
+of a long segment. We therefore investigated whether reducing the segment length improved
+the fidelity of individual frames and inspected the resulting sequences for visible flicker.
+% 中文直译：使用 DualGS 重建《女驸马》的 2,109 帧选段时，我们需要对录像分段以并行处理。回放时发现，较长分段接近末尾时，演员的部分重建结构可能出现缺失。因此，我们考察缩短分段能否提高单帧保真度，并通过回放观察重建序列是否存在可见闪烁。
 
-For practical reconstruction, we partitioned the recording into temporal segments that could be
-processed in parallel. Segmentation makes a long capture manageable, but its length also changes the
-balance between reconstruction continuity and the independence of individual processing units. We
-compared segment lengths of 100, 5, and 1 frame to examine their effect on frame-wise reconstruction
-quality.
-% 中文直译：在实际重建中，我们将录像划分为可并行处理的时间分段。分段使长采集数据更易处理，但分段长度也会改变重建连续性与各处理单元独立性之间的平衡。我们比较100帧、5帧和1帧的分段长度，以考察其对逐帧重建质量的影响。
-
-For a reconstruction-quality comparison, we evaluated three DualGS batches of
-\texttt{Video\_20260728\_344\_lilang\_new}, using segment lengths of 100, 5, and 1 frame.
-All three batches cover the same 2,109 captured frames.
-The rendering camera, ground-truth images, image resolution, and metric implementation were
-identical across batches, allowing direct comparison of the reported metrics.
-% 中文直译：为比较重建质量，我们评估了数据集三批DualGS重建，分段长度分别为100帧、5帧和1帧。三批均覆盖采集的相同2,109帧。各批使用相同的渲染相机、真值图像、图像分辨率和指标实现，因此所报告指标可直接比较。
+We ran DualGS three times on the same recording
+(\texttt{Video\_20260728\_344\_lilang\_new}), processing 100 frames, 5 frames, or
+one frame per segment. The last setting reconstructs every frame independently.
+All three runs used the same rendering camera, reference images, image resolution,
+and metric implementation. We compared PSNR, SSIM, and LPIPS at matching frame indices
+so that each comparison covered the same instant of the performance.
+% 中文直译：我们对同一录像分别采用每段 100 帧、5 帧和 1 帧的设置运行 DualGS，最后一种设置逐帧独立重建。三次重建使用相同的渲染相机、参考图像、图像分辨率和指标实现。我们按帧号对齐 PSNR、SSIM 和 LPIPS，保证每次比较对应相同的表演时刻。
 
 Table~\ref{tab:quality} reports the per-frame quality statistics. The 1-frame batch achieves
 the highest mean PSNR and SSIM and the lowest mean LPIPS. Its minimum PSNR is also higher:
@@ -508,7 +505,8 @@ rather than temporal stability.
 % TODO(VERIFY): 补充质量评估的实际分辨率、评估相机编号及其是否为留出视角、
 %              指标实现版本及评估所用GPU型号。
 
-\subsection{Large-amplitude movement and costume topology}
+\subsubsection{Large-amplitude movement and costume topology}
+% 大幅度动作与戏服拓扑变化
 \label{sec:disc-topology}
 
 A second challenge arises from the scale and complexity of costume motion. In a water-sleeve
@@ -596,10 +594,8 @@ over time. Broader repertoire coverage and repeated captures would be needed to 
 generalisation across performers and roles.
 % 中文直译：当前重建涵盖一位表演者和一个舞台选段，专门动作库的范围也有限。SMPL-X联合记录身体、双手和面部，但其表示能力与拟合精度并不保证每项表达细节均得到无损保留。录制口型描述采集动作，并不证明任意生成语音具有准确的口型同步。后续评估应考察压缩后的戏服细节、分段边界的时序稳定性、手部和面部拟合精度，以及讲解与所选动作的一致性。还需要观众研究，以确定观众是否感知到预期具身特点、理解动作相关知识并长期保留这些知识。需要更广的剧目覆盖和重复采集，以评估对不同表演者和行当的泛化能力。
 
-% TODO(VERIFY): 若你能提供重复拍摄的一致性数据或重建精度指标，请加一小节
-%              "Reconstruction quality"，这对技术论文的说服力提升很大。
-
 % ===========================================================================
+
 \section{Conclusion}
 \label{sec:conclusion}
 
