@@ -84,73 +84,43 @@ Intangible cultural heritage encompasses traditions, knowledge, and skills trans
 generations and continually recreated through practice \cite{1}. Huangmei Opera, a regional form
 centred on Anhui and Hubei and included in the first national list of representative intangible
 cultural heritage projects in China in 2006 \cite{2}, embodies this transmission through
-performance. Its gestures, footwork, bodily techniques, facial expressions, and vocal delivery
+performance. Its gestures, footwork, stylised body movements, facial expressions, and vocal delivery
 acquire meaning through their coordinated execution. In this paper, the embodied characteristics of
 Huangmei Opera refer to these coordinated physical forms of expression, including the visible
 relationship between bodily action and costume movement. Preserving them requires retaining how an
 action is performed and making its cultural meaning accessible.
 % 中文直译：非物质文化遗产涵盖代际传承并在实践中不断再创造的传统、知识和技能。黄梅戏是以安徽和湖北为中心的地方剧种，于2006年列入中国首批国家级非物质文化遗产代表性项目名录，通过表演体现这一传承过程。其手势、步法、身段、面部表情和唱念通过协调执行获得意义。本文所称黄梅戏的具身特点，是指这些协调的身体表达形式，包括身体动作与戏服运动之间可见的关系。保留这些特点既需要保留动作如何执行，也需要使其文化含义可被获取。
 
-Digital preservation therefore requires both representational fidelity and
-interactivity. Fidelity makes the execution of a performance observable, from fine hand
-configurations and stage steps to the movement of sleeves and costume folds. Interactivity allows
-viewers to ask about an unfamiliar action and see a corresponding demonstration. Together, these
-capabilities connect perceptual access to movement details with access to movement-related
-knowledge, supporting the communication of embodied heritage.
-% 中文直译：因此，数字化保护既需要再现保真度，也需要交互性。保真度使表演的执行过程可被观察，涵盖精细手型、台步以及衣袖和戏服褶皱的运动。交互性允许观众询问不熟悉的动作，并观看对应演示。这两种能力将对动作细节的感知与对动作相关知识的获取联系起来，支持具身遗产的传达。
+A water sleeve illustrates the problem. A small change in arm position can send the fabric
+beyond the body silhouette. A viewer may want to follow the sleeve from another angle, then
+ask how the performer shapes the hand. The first task depends on the appearance of the cloth
+throughout the scene. The second requires an example that can be selected independently of
+the scene and explained in the vocabulary of Huangmei Opera.
+% 中文直译：水袖可以说明这一问题。手臂位置的细微变化就可能使衣袖甩出身体轮廓。观众可能希望从另一角度观察水袖的轨迹，进而询问演员如何做出相应手型。前者依赖于场景中布料外观的连续记录，后者则需要能够独立调用的示范，并以黄梅戏术语加以讲解。
 
-Existing techniques provide complementary resources for this task. Dynamic Gaussian reconstruction
-supports detailed visual reproduction of captured performances \cite{3,4}. Animatable Gaussian
-avatars link learned appearance to controllable pose parameters \cite{16,17,18}, including through
-pruned blendshapes for mobile avatars \cite{5}. Their integration becomes useful for Huangmei Opera
-when each representation has a distinct preservation role: retaining costumed performance detail in
-one branch and retaining expressive, reusable movement parameters in the other. A further
-interaction mechanism is needed to connect these records to explanations that viewers can request.
-% 中文直译：现有技术为这一任务提供互补资源。动态高斯重建支持对采集表演进行精细视觉再现。可动画高斯化身将学习得到的外观与可控姿态参数相联系，其中包括面向移动化身的剪枝混合形状方案。当两种表示分别承担明确的保护职责时，其集成可用于黄梅戏：一个分支保留戏服表演细节，另一个分支保留富表现力且可复用的动作参数。还需要进一步的交互机制，将这些记录与观众可请求的讲解相联系。
+Dynamic Gaussian reconstruction represents a captured performance over time \cite{3,4}.
+Animatable Gaussian avatars expose pose parameters for replaying individual movements
+\cite{5,16,17,18}. A pose sequence alone cannot specify every fold of a moving sleeve,
+and a volumetric sequence alone does not identify which gesture to replay in response to a
+question. Our research question is \emph{How can complementary digital human representations be
+integrated to preserve and communicate the embodied characteristics of Huangmei Opera?}
+% 中文直译：动态高斯重建记录表演随时间的变化，可驱动高斯化身则通过姿态参数复现单个动作。仅凭姿态序列难以确定运动中水袖的每一处褶皱，单靠体积视频也无法根据问题确定应当回放的手势。因此，本文探讨如何整合互补的数字人表示，以保护与传达黄梅戏的具身特点。
 
-The reconstruction target is the coordinated execution of opera movements. Water sleeves and costume
-folds reveal how bodily action extends into visible cloth motion. Finger configurations, foot
-placement, torso movement, facial expressions, and mouth configurations provide complementary
-details of that execution. Recording only coarse limb trajectories would omit part of this
-expressive structure. Equally, a visually detailed recording without movement-related explanation
-would leave viewers to infer the meaning of unfamiliar actions on their own.
-% 中文直译：重建对象是戏曲动作的协调执行过程。水袖和戏服褶皱展现了身体动作如何延伸为可见的布料运动。手指形态、落脚位置、躯干运动、面部表情和口型提供该执行过程的互补细节。仅记录粗略的四肢轨迹会遗漏这一表达结构的一部分。同样，缺少动作相关讲解的精细视觉记录，会使观众只能自行推断陌生动作的含义。
-
-We present VolOpera, a digital human reconstruction system that combines current techniques to
-preserve and communicate the embodied characteristics of Huangmei Opera. The integrated pipeline is described in
-Section~\ref{sec:method}. DualGS reconstructs a 32-view costumed performance
-to retain detailed costume appearance and movement. A separate 32-view session records the same
-performer specifically demonstrating gestures, footwork, and bodily techniques, with SMPL-X
-parameters retaining body and hand motion, facial expressions, and mouth configurations. A
-parameter-driven Gaussian avatar reuses these movement records, while knowledge-grounded dialogue
-pairs explanations with semantically selected demonstrations. The contribution lies in coordinating
-capture, representation, and interaction around the preservation and communication of embodied opera
-knowledge.
-% 中文直译：本文提出VolOpera，一个组合现有技术以保留和传达黄梅戏具身特点的数字人重建系统。方法部分介绍该集成管线。DualGS重建32视角戏服表演，以保留精细戏服外观和运动。另一次32视角采集专门录制同一表演者演示手势、步法和身段，并通过SMPL-X参数保留身体与手部动作、面部表情和口型。参数驱动高斯化身复用这些动作记录，知识支撑的对话则将讲解与按语义选择的演示配对。本文贡献在于围绕具身戏曲知识的保留和传达，协调采集、表示与交互。
-
-This paper develops a technical integration for embodied heritage transmission. It describes how
-performance appearance, expressive movement parameters, and movement-related explanations are
-connected within one system. Audience learning and long-term transmission outcomes require empirical
-evaluation beyond the technical account presented here. The contributions are as follows:
-% 中文直译：本文提出面向具身遗产传承的技术集成，介绍如何在一个系统中连接表演外观、富表现力的动作参数和动作相关讲解。观众学习和长期传承效果需要超出本文技术说明范围的实证评估。本文贡献如下：
+We record one performer under two conditions and connect the resulting representations
+through a spoken interface. The system design and implementation make three contributions.
+% 中文直译：我们在两种条件下采集同一位演员的表演，并通过语音交互将两种表示联系起来。本文在系统设计与实现方面有三项贡献。
 
 \begin{enumerate}
-\item A dual-representation integration that uses DualGS to retain detailed costumed
-performance and a parameter-driven Gaussian avatar to present recorded Huangmei Opera movements,
-connecting visual preservation with interactive access (Section~\ref{sec:method}).
-% 中文直译：一种双表示集成，使用DualGS保留精细戏服表演，并使用参数驱动高斯化身呈现录制的黄梅戏动作，将视觉保留与交互获取联系起来。
-\item A dedicated 32-view movement recording protocol and a semantic library covering gestures,
-footwork, and bodily techniques, with SMPL-X sequences jointly recording body motion, hand
-articulation, facial expressions, and mouth configurations (Section~\ref{sec:motion}).
-% 中文直译：一套专门的32视角动作录制流程和涵盖手势、步法及身段的语义动作库，通过SMPL-X序列联合记录身体动作、手部关节运动、面部表情和口型。
-\item A knowledge-grounded interaction mechanism that pairs explanations with recorded movement
-demonstrations, enabling viewers to connect observable actions with Huangmei Opera knowledge
-(Section~\ref{sec:runtime}).
-% 中文直译：一种知识支撑的交互机制，将讲解与录制动作演示配对，使观众能够将可观察的动作与黄梅戏知识联系起来。
-\item An implementation account of this preservation-oriented integration, including capture,
-reconstruction, compression, deployment, and the limits of retaining and presenting embodied
-performance detail (Sections~\ref{sec:impl}--\ref{sec:discussion}).
-% 中文直译：对这一以保护为目标的技术集成的实现说明，包括采集、重建、压缩、部署，以及保留和呈现具身表演细节的局限。
+\item A dual-representation design pairs a volumetric record of a costumed performance
+with an animatable Gaussian avatar of the same performer (Section~\ref{sec:method}).
+% 中文直译：双表示设计将戏服表演的体积记录与同一位演员的可驱动高斯化身相结合。
+\item A dedicated multi-view capture workflow records coordinated body, hand, and facial
+movements as reusable SMPL-X sequences (Sections~\ref{sec:branch-avatar} and~\ref{sec:motion}).
+% 中文直译：专门的多视角采集流程将身体、双手与面部的协调运动记录为可复用的 SMPL-X 序列。
+\item A knowledge-grounded dialogue mechanism links explanations to semantically labelled
+recordings when a question calls for a demonstration (Section~\ref{sec:runtime}).
+% 中文直译：基于知识库的对话机制在问题需要动作示范时，将讲解与经过语义标注的动作记录关联起来。
+
 \end{enumerate}
 
 % ===========================================================================
