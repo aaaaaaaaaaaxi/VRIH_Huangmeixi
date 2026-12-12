@@ -393,6 +393,19 @@ a stored movement, so the backend need not transmit pose parameters for every fr
 \section{Discussion}
 \label{sec:discussion}
 
+\subsection{Complementary representations for embodied performance}
+\label{sec:disc-dual}
+% 具身表演的互补表示
+
+The choice of recording conditions determines which aspects of a movement remain visible.
+A sleeve that gives a gesture its distinctive outline can also conceal the wrist.
+The costumed sequence records how the fabric responds during the staged event.
+Training attire exposes more of the body for pose estimation, but the resulting
+demonstration records a separate execution. A viewer can compare how the same performer
+presents an action in these settings without assuming that the demonstration recovers
+the precise wrist trajectory hidden under the original sleeve.
+% 中文直译：采集条件决定了动作的哪些方面可见。赋予手势独特轮廓的水袖也可能遮住手腕。戏服序列记录了舞台表演时布料如何随动作变化。训练服让更多身体部位可见，便于姿态估计，但由此获得的示范记录的是另一次动作执行。观众可以比较同一演员在两种条件下的动作表现，同时应区分独立示范与原演出中被水袖遮住的精确手腕轨迹。
+
 \subsection{Technical Challenges in Opera Reconstruction}
 \label{sec:challenges}
 % 戏曲重建中的技术挑战
@@ -528,71 +541,44 @@ targeted inspection of sleeve silhouettes and occlusion transitions, offer direc
 reconstruction under these conditions.
 % 中文直译：这些困难与具身保护相关，因为衣袖轮廓和布料运动共同构成手势表达。我们使用32视角采集和DualGS重建戏服表演，另一次训练服录制则支持可动画化身的表达SMPL-X拟合。这一分工在体积分支中保留戏服动态，无需要求身体模型解释宽松布料变形，但并不消除所有戏服伪影。TaoGS等拓扑感知方案，以及针对衣袖轮廓和遮挡转换的观察，为改善这些条件下的重建提供了方向。
 
-\subsection{Combining representations to preserve embodied performance}
-\label{sec:disc-dual}
+\subsubsection{Compression and playback}
+% 压缩与回放
+Frame-wise storage grows with the duration of the excerpt. Compression reduces
+the volume of data to stream, but fine sleeve contours and folds can be vulnerable
+to simplification. A practical check for a compressed sequence is whether these
+details remain visible through a complete gesture, particularly when the sleeve
+crosses the torso or changes direction.
+% 中文直译：逐帧存储的数据量随选段时长增长。压缩可以减少流式传输的数据量，但精细的水袖轮廓和褶皱可能因简化而受损。检查压缩序列时，可观察这些细节在完整手势过程中是否持续可见，尤其要关注水袖掠过躯干或改变方向的时刻。
 
-The integration assigns each technology a preservation role. DualGS retains the appearance and
-deformation of stage costume during a specific performance, while the parameter-driven avatar makes
-expressly recorded movements available for explanation. A single animatable model of the costumed
-performer would still produce an approximation of the visible cloth dynamics through its
-animation representation. Separating the branches allows visual costume detail and expressive
-movement parameters to be retained in forms suited to their respective purposes. The system
-contribution is the coordinated use of these existing capabilities around embodied Huangmei Opera.
-% 中文直译：该集成为每项技术分配保护职责。DualGS保留特定表演中戏服的外观与变形，参数驱动化身则使专门录制的动作能够用于讲解。身着戏服的表演者的单一可动画模型，仍会通过其动画表示产生可见布料动态的近似结果。分离分支使视觉戏服细节和表达动作参数能够以适合各自用途的形式保留。系统贡献在于围绕具身黄梅戏协调使用这些现有能力。
-
-The two branches share performer identity but represent different recordings. A demonstration in
-training attire is therefore a separate recorded example of an opera technique, not a parametric
-extraction of the costumed performance. Retaining this distinction clarifies what is preserved: the
-volumetric sequence records the staged event, and the SMPL-X library records the coordinated body,
-hand, and facial execution of specifically demonstrated movements.
-% 中文直译：两个分支共享表演者身份，但表示不同录像。因此，训练服演示是戏曲技法的单独录制示例，并非戏服表演的参数化提取。保留这一区别有助于明确保护内容：体积序列记录舞台事件，SMPL-X动作库记录专门演示动作中身体、双手和面部的协调执行。
-
-The dedicated avatar recording comprised 41 motion sequences: 13 for appearance-model training and
-28 for the retrievable library. Each movement record retains body, hand, facial expression, and jaw
-parameters. A personalised speech model was trained using authorised voice samples from the
-performer to maintain vocal continuity during explanation.
-% 中文直译：专门的化身录制包含41条动作序列：13条用于外观模型训练，28条用于可检索动作库。每个动作记录保留身体、手部、面部表情和下颌参数。使用表演者授权的声音样本训练个性化语音模型，以维持讲解期间的声音连续性。
-
-\subsection{Making embodied movement knowledge accessible}
+\subsection{Connecting recorded movements with cultural knowledge}
 \label{sec:disc-motion}
+% 录制动作与文化知识的关联
 
-The movement library connects preserved execution with audience access to embodied knowledge. Its
-semantic labels allow a verbal explanation to retrieve a specific recorded gesture, step, or bodily
-technique. Viewers can therefore relate a named action to its visible execution rather than rely on
-verbal description alone. The 32-view recordings and expressive SMPL-X parameters preserve the
-material for these demonstrations, while knowledge-grounded retrieval determines when each example
-is relevant. This establishes a technical pathway for communicating embodied characteristics; it
-does not by itself establish learning gains or successful intergenerational transmission.
-% 中文直译：动作库将保留的执行过程与观众对具身知识的获取相联系。其语义标签使语言讲解能够检索特定录制手势、台步或身段。因此，观众可以将具名动作与其可见执行过程联系起来，而不必仅依赖语言描述。32视角录像和富表现力的SMPL-X参数保留演示素材，知识支撑的检索则确定各示例何时相关。这建立了传达具身特点的技术途径，但本身并不证明学习收益或成功的代际传承。
+A term such as \emph{yuanchang} gives the dialogue and animation components a common
+reference. The explanation can describe the role of the step in a scene, while the
+recording shows how the performer coordinates successive foot placements. This link
+depends on the specificity of the label. A general label for walking would lose the
+distinction between \emph{yuanchang} and the \emph{qingyi}-style gait listed in
+Table~\ref{tab:motion}. Extending the library therefore requires checking the relationship
+between each new label, the recorded example, and the terminology used in explanations.
+% 中文直译：“圆场步”等术语为对话和动画模块提供了共同指称。讲解可说明步法在情境中的作用，录制示范则呈现演员如何协调连续的落脚动作。这一关联取决于标签的具体程度。笼统的“行走”标签会掩盖动作库中圆场步与青衣步态的区别。因此，扩展动作库时需要核对每个新标签、录制示例和讲解术语之间的对应关系。
 
-\subsection{Engineering trade-offs}
-\label{sec:disc-tradeoff}
-
-The engineering trade-offs concern the details that the system seeks to preserve. Stronger
-volumetric compression reduces storage but may remove costume contours or folds that communicate
-movement. Parametric fitting makes demonstrations reusable but may smooth fine finger articulation,
-expression, or mouth configurations. Interaction latency may separate an explanation from the
-movement it refers to. These factors link compression, parameter estimation, and playback
-coordination directly to the preservation goal, and motivate evaluating detail retention alongside
-rendering performance.
-% 中文直译：工程权衡涉及系统试图保留的细节。更强的体积压缩减少存储，但可能移除传达动作的戏服轮廓或褶皱。参数拟合使演示可复用，但可能平滑精细手指关节运动、表情或口型。交互延迟可能使讲解与其所指动作脱节。这些因素将压缩、参数估计和回放协调直接联系到保护目标，并促使在渲染性能之外评估细节保留情况。
-
-% ===========================================================================
-\section{Limitations and Future Work}
+\subsection{Limitations and future work}
+% 局限与未来工作
 \label{sec:limits}
 
-The current reconstruction covers one performer and one staged excerpt, with a dedicated movement
-library of limited scope. SMPL-X jointly records body, hands, and face, but its representational
-capacity and fitting accuracy do not guarantee lossless preservation of every expressive detail.
-Recorded mouth configurations describe the captured action; they do not establish accurate lip
-synchronisation for arbitrary generated speech. Further evaluation should assess costume detail
-after compression, temporal stability across segment boundaries, hand and facial fitting accuracy,
-and the consistency of explanations with
-selected movements. Audience studies are also needed to determine whether viewers perceive the
-intended embodied characteristics, understand movement-related knowledge, and retain that knowledge
-over time. Broader repertoire coverage and repeated captures would be needed to assess
-generalisation across performers and roles.
-% 中文直译：当前重建涵盖一位表演者和一个舞台选段，专门动作库的范围也有限。SMPL-X联合记录身体、双手和面部，但其表示能力与拟合精度并不保证每项表达细节均得到无损保留。录制口型描述采集动作，并不证明任意生成语音具有准确的口型同步。后续评估应考察压缩后的戏服细节、分段边界的时序稳定性、手部和面部拟合精度，以及讲解与所选动作的一致性。还需要观众研究，以确定观众是否感知到预期具身特点、理解动作相关知识并长期保留这些知识。需要更广的剧目覆盖和重复采集，以评估对不同表演者和行当的泛化能力。
+The current implementation covers one performer, one costumed excerpt, and a finite
+set of demonstrations. Additional performers and roles would require new recordings
+and checks on the movement vocabulary. SMPL-X fitting may smooth finger motion or facial
+expression. In particular, the jaw parameters follow the recorded movement, so synchronising
+the start of audio and animation cannot guarantee lip synchronisation with newly generated speech.
+% 中文直译：当前实现涵盖一位演员、一个戏服选段和有限的动作示范。扩展到其他演员与行当需要新增采集并核对动作术语。SMPL-X 拟合可能平滑手指运动或面部表情。尤其是下颌参数来自原始录制动作，因此同步启动音频与动画无法保证口型与新生成的语音一致。
+
+The DualGS comparison concerns frame-wise reconstruction of this excerpt. Temporal stability,
+the accuracy of motion selection, and delays between speech and demonstration require separate
+measurements. The system provides access to explanations and recorded examples. Its effects
+on audience understanding and retention fall outside the scope of this paper.
+% 中文直译：DualGS 对比考察的是该选段的逐帧重建质量。时间稳定性、动作选择准确性以及讲解与示范间的延迟仍需分别测量。系统提供讲解和实录示例，观众理解与记忆效果超出本文范围。
 
 % ===========================================================================
 
