@@ -371,30 +371,25 @@ have different sources. The recording provides a visible example of the action
 described in the spoken explanation.
 % 中文直译：语音合成使用基于演员授权语音样本训练的个性化语音模型。生成语音与选定动作的来源不同，录制动作给口头讲解提供可见的示例。
 
-\subsection{Runtime and hardware}
-
+\subsection{Runtime integration and deployment}
 \label{sec:impl-runtime}
+% 运行时集成与部署
+We implemented the client in Unity 2022.3.62f3c1 on a workstation with an NVIDIA RTX A5000
+GPU (24~GB) connected to a tethered Meta Quest 3. For volumetric viewing, DynGSplat-Unity
+streams and renders the compressed DualGS sequence on the workstation \cite{4}. The recorded
+excerpt plays at 22~fps. This value describes the playback rate of the source sequence.
+% 中文直译：客户端采用 Unity 2022.3.62f3c1 实现，运行于配备 NVIDIA RTX A5000（24 GB 显存）的工作站，通过有线连接使用 Meta Quest 3。体积观看时，DynGSplat-Unity 在工作站上流式加载并渲染压缩后的 DualGS 序列。选段以每秒 22 帧回放，该数值指源序列的播放速率。
 
-The prototype was implemented in Unity 2022.3.62f3c1 and deployed on a tethered Meta Quest 3
-connected to a workstation equipped with an NVIDIA RTX A5000 GPU and 24~GB of video memory. 
-% 中文直译：原型使用Unity 2022.3.62f3c1实现，并部署于连接工作站的有线Meta Quest 3。该工作站配备NVIDIA RTX A5000显卡和24 GB显存。
-
-The dynamic Gaussian sequence comprised 2,109 frames and was played at 22~fps. Streaming and
-rendering were handled by DynGSplat-Unity, the companion Unity implementation provided with
-DualGS \cite{4}.
-% 中文直译：动态高斯序列包含2,109帧，以每秒22帧播放。流式传输和渲染由DualGS配套的Unity实现DynGSplat-Unity处理。
-
-\subsection{Communication architecture}
-\label{sec:impl-comms}
-
-The engine communicates with the cloud backend through WebSocket. Speech recognition, knowledge
-retrieval, language generation, and speech synthesis run on the backend. Synthesized audio and the
-selected motion label are returned to the client, which handles avatar loading, parameter playback,
-and audio synchronisation locally. This architecture keeps per-frame volumetric rendering on the
-workstation GPU while allowing the generative services to scale independently.
-% 中文直译：引擎通过WebSocket与云后端通信。语音识别、知识检索、语言生成和语音合成在后端运行。合成音频和选定动作标签返回客户端，由客户端在本地处理化身加载、参数回放和音频同步。该架构将逐帧体积渲染保留在工作站显卡上，同时允许生成服务独立扩展。
+The Unity client communicates with the cloud backend over WebSocket. The backend handles
+speech recognition, knowledge retrieval, response generation, and speech synthesis.
+It returns the synthesised audio and, when applicable, a motion label. The client resolves
+the label against the local movement library, loads the corresponding SMPL-X sequence,
+and coordinates avatar animation with audio playback. Only the label is needed to select
+a stored movement, so the backend need not transmit pose parameters for every frame.
+% 中文直译：Unity 客户端通过 WebSocket 与云端后端通信。后端负责语音识别、知识检索、回答生成和语音合成，返回合成音频，并在需要时附上动作标签。客户端根据标签查询本地动作库，加载对应的 SMPL-X 序列，协调化身动画与音频播放。选取已存储的动作只需传递标签，因此后端无需逐帧传输姿态参数。
 
 % ===========================================================================
+
 \section{Discussion}
 \label{sec:discussion}
 
