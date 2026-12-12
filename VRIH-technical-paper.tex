@@ -7,7 +7,8 @@
 %          VRIH-technical-paper.tex   -> item type = Manuscript
 %          VRIH2026.cls               -> item type = Manuscript（编译必需）
 %          Figure_1.jpg               -> item type = Figure
-%          Figure_2.png               -> item type = Figure
+%          Figure_2.pdf               -> item type = Figure
+%        Figma 论文插图默认从原始画板直接导出 PDF，保留矢量图形与文字。
 %        .tex 中的图名与上传名必须完全一致，EM 才能编译定位。
 % ===========================================================================
 \documentclass{VRIH2026}
@@ -261,7 +262,7 @@ a motion label links the generated explanation to an existing recording.
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\textwidth]{Figure_2.png}
+  \includegraphics[width=\textwidth]{Figure_2.pdf}
   \caption{Preserving and communicating embodied Huangmei Opera through complementary technologies. DualGS reconstructs a 32-view costumed performance. Dedicated 32-view recordings of gestures, footwork, and stylised body movements provide expressive SMPL-X sequences for the Gaussian avatar and movement library. Knowledge-grounded interaction connects explanations with recorded demonstrations in Unity.}
 % 中文直译：通过互补技术保留与传达具身黄梅戏。DualGS重建32视角戏服表演。专门录制的手势、步法和身段32视角录像为高斯化身和动作库提供富表现力的SMPL-X序列。知识支撑的交互在Unity中连接讲解与录制演示。
   \label{fig:pipeline}
