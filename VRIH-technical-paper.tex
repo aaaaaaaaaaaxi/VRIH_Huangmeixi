@@ -353,13 +353,14 @@ Body and hand poses describe the coordination of a step with a gesture. Facial e
 and jaw parameters record concurrent changes in expression and mouth configuration.
 % 中文直译：我们从第二次采集的数据中逐帧估计 SMPL-X 参数。身体与手部姿态描述步法与手势的配合，面部表情和下颌参数记录同期的表情和口型变化。
 
-Of the 41 sequences recorded in this session, 13 supply the multi-view images and
-corresponding SMPL-X parameters used to train the Gaussian avatar with pruned local
-blendshapes \cite{5}. The remaining 28 supply motions for retrieval. A custom Unity
+We train the Gaussian avatar with pruned local blendshapes \cite{5} using multi-view
+images and corresponding SMPL-X parameters from all 41 sequences recorded in this
+session. We also assign semantic labels to 28 of these sequences and include them
+in the movement library for retrieval during interaction. A custom Unity
 component applies the selected parameter sequence to the trained avatar and renders
 the resulting movement. A new sequence in the same parameter format can therefore
 be added without retraining the appearance model.
-% 中文直译：此次录制的 41 条序列中，13 条提供多视角图像及对应的 SMPL-X 参数，用于采用剪枝局部混合形状方法训练高斯化身。其余 28 条用于动作检索。自定义 Unity 组件将选定的参数序列应用于训练好的化身并渲染动作。因此，新增同一参数格式的序列时无需重新训练外观模型。
+% 中文直译：我们使用此次录制的全部 41 条序列的多视角图像及对应的 SMPL-X 参数，采用剪枝局部混合形状方法训练高斯化身。我们还对其中 28 条序列进行语义标注，并将其纳入动作库，供交互时检索。自定义 Unity 组件将选定的参数序列应用于训练好的化身并渲染动作。因此，新增同一参数格式的序列时无需重新训练外观模型。
 
 \subsection{Semantic movement library}
 \label{sec:motion}
@@ -373,8 +374,8 @@ The 28 entries include conversational actions as well as opera demonstrations.
 
 \begin{table}[H]
   \centering
-  \caption{Recorded movement library for the interactive Gaussian avatar. Entries retain SMPL-X body, hand, expression, and jaw parameters. Of the 41 recorded sequences, 13 were used for avatar training and 28 form the retrievable library.}
-% 中文直译：交互式高斯化身的录制动作库。条目保留SMPL-X身体、手部、表情和下颌参数。41条录制序列中，13条用于化身训练，28条构成可检索动作库。
+  \caption{Movement library for the interactive Gaussian avatar. All 41 recorded sequences were used for avatar training. Of these, 28 also form the retrievable movement library. Each entry retains SMPL-X body, hand, expression, and jaw parameters.}
+% 中文直译：交互式高斯化身的动作库。全部 41 条录制序列均用于化身训练，其中 28 条还用于构建可检索的动作库。每条记录保留 SMPL-X 身体姿态、手部姿态、面部表情及下颌姿态参数。
   \label{tab:motion}
   \par\vspace{8pt}
   \small
