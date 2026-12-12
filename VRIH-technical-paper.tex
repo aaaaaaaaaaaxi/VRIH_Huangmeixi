@@ -127,47 +127,6 @@ recordings when a question calls for a demonstration (Section~\ref{sec:runtime})
 \section{Related Work}
 \label{sec:related}
 
-\subsection{Volumetric video: capture, representation, and playback}
-\label{sec:rw-volumetric}
-
-Volumetric video represents a subject as time-varying three-dimensional content, allowing viewers to
-change position and viewing direction with six degrees of freedom \cite{8,9,10,11}. Early pipelines
-used textured geometry, and subsequent work has addressed content creation for immersive extended
-reality \cite{10}. In virtual and augmented reality, volumetric avatars support close observation
-and active exploration, although occlusion, rapid-motion artifacts, and rendering costs remain
-challenges \cite{11,13}. These properties make volumetric video suitable for documenting
-performances in which bodily technique is central to the viewing experience. For embodied heritage,
-this viewing freedom offers access to the spatial organisation of gestures and footwork.
-% 中文直译：体积视频将对象表示为随时间变化的三维内容，允许观众以六自由度改变位置和观看方向。早期管线采用带纹理的几何模型，后续研究则探讨了沉浸式扩展现实的内容制作。在虚拟现实和增强现实中，体积化身支持近距离观察和主动探索，但遮挡、快速运动伪影和渲染开销仍是挑战。这些特点使体积视频适合记录以身体技法为观看体验核心的表演。对于具身遗产，这种观看自由度使手势和步法的空间组织可被观察。
-
-\subsection{Dynamic and animatable Gaussian human representations}
-\label{sec:rw-gaussians}
-
-3D Gaussian splatting represents a scene as an explicit set of anisotropic Gaussian primitives and
-supports real-time rendering \cite{3}. Human reconstruction methods broadly follow two approaches.
-Dynamic methods model captured motion over time; frame-wise approaches prioritise fidelity to
-individual captured frames, and DualGS improves robustness under occlusion and fast movement in
-human-centric volumetric video \cite{4}. TaoGS introduces a topology-aware dynamic Gaussian
-representation that separates motion from appearance to support long-range tracking and adaptation
-to topological changes \cite{27}.
-% 中文直译：三维高斯泼溅将场景表示为一组显式的各向异性高斯基元，并支持实时渲染。人体重建方法大体采用两类方案。动态方法对采集动作随时间的变化建模；逐帧方案优先保留单个采集帧的保真度，DualGS则提高了以人为中心的体积视频在遮挡和快速运动条件下的鲁棒性。TaoGS提出一种拓扑感知动态高斯表示，通过分离运动与外观，支持长距离跟踪及对拓扑变化的适应。
-
-Animatable methods, in contrast, bind appearance to a parametric body model to support new
-motion. GaussianAvatar reconstructs an animatable model from a single video \cite{16}, SplattingAvatar
-embeds Gaussians in a mesh for real-time animation \cite{17}, DEGAS combines full-body motion with
-detailed facial expressions \cite{18}, and pruned local blendshapes compress mobile avatars for
-real-time use on headset hardware \cite{5}. Expressive body animation commonly uses parameters from
-models such as SMPL-X, which jointly represents the body, hands, and face \cite{19,20}.
-% 中文直译：另一方面，可动画方法将外观绑定到参数化身体模型，以支持新动作。GaussianAvatar从单段视频重建可动画模型，SplattingAvatar将高斯嵌入网格以实现实时动画，DEGAS结合全身动作与精细面部表情，剪枝局部混合形状则压缩移动化身以支持头显硬件上的实时使用。富有表现力的身体动画通常采用SMPL-X等模型的参数，这类模型联合表示身体、双手和面部。
-
-These representations preserve different aspects of embodied performance. Frame-wise reconstruction
-retains the visible relation between body movement and deforming costume, whereas a parametric
-avatar makes recorded actions available for targeted demonstration. Their combination therefore
-requires a capture strategy that retains expressive detail and a semantic interface that links
-movement records to cultural explanation. VolOpera organises these components around that
-requirement.
-% 中文直译：这些表示保留具身表演的不同方面。逐帧重建保留身体运动与变形戏服之间的可见关系，参数化化身则使录制动作能够用于有针对性的演示。因此，两者的组合需要能够保留表达细节的采集策略，以及将动作记录与文化讲解联系起来的语义接口。VolOpera围绕这一要求组织这些组件。
-
 \subsection{Digital representation of traditional Chinese opera}
 \label{sec:rw-opera}
 
@@ -179,10 +138,48 @@ been incorporated into an interactive experience in which singing and gestures f
 point-cloud effects \cite{14}. Other work has used situated narrative to connect opera performances
 with historical and material contexts in virtual reality \cite{15}. Together, these studies
 demonstrate the feasibility of volumetric opera and motivate its use in cultural presentation.
-Building on these directions, VolOpera focuses on linking detailed costumed performance, explicitly
-recorded expressive movements, and movement explanations embedded in dialogue within one
-reconstruction system.
-% 中文直译：既有研究探索了中国戏曲数字呈现的多种方案。一项昆曲表演的高斯体积重建与平面视频和采用动作捕捉的网格角色进行了比较，在视觉体验、沉浸感、文化理解和参与动机方面获得更高评分。体积采集的粤剧表演者也被纳入交互体验，由用户的唱腔和手势控制点云效果。其他研究使用情境化叙事，在虚拟现实中将戏曲表演与历史及物质环境相联系。这些研究共同展示了体积戏曲的可行性，并为其用于文化呈现提供了动机。在这些方向的基础上，VolOpera侧重于在一个重建系统中连接精细戏服表演、专门录制的表达动作以及融入在对话中的动作讲解。
+Our design takes up a related question. How can a viewer request a demonstration of a
+named action by the performer whose staged appearance they have just seen?
+% 中文直译：已有研究以昆曲高斯体积重建、粤剧演员点云交互和情境叙事等方式呈现中国戏曲。其中，昆曲研究比较了体积重建、平面视频与动作捕捉驱动的网格角色，体积重建在视觉体验、沉浸感、文化理解和参与动机方面获得了更高评分。粤剧项目利用用户的演唱和手势控制点云效果，另有研究将表演置于历史与物质文化语境中。这些工作展示了体积戏曲的可行性。本文进一步探讨观众如何按动作名称调用刚才所见舞台演员的示范。
+
+\subsection{Volumetric video and dynamic Gaussian reconstruction}
+\label{sec:rw-volumetric}
+
+Volumetric video represents a subject as time-varying three-dimensional content, allowing viewers to
+change position and viewing direction with six degrees of freedom \cite{8,9,10,11}. Early pipelines
+used textured geometry, and subsequent work has addressed content creation for immersive extended
+reality \cite{10}. In virtual and augmented reality, volumetric avatars support close observation
+and active exploration, although occlusion, rapid-motion artifacts, and rendering costs remain
+challenges \cite{11,13}. Volumetric capture has also supported museum narratives \cite{12}. For opera, viewpoint
+control lets viewers inspect how a sleeve crosses the body or how a step changes the
+performer's position on stage.
+% 中文直译：体积视频将主体表示为随时间变化的三维内容，支持六自由度观察。早期流程采用带纹理的几何模型，后续研究拓展至沉浸式扩展现实内容制作。在虚拟和增强现实中，体积化身支持近距离观察与主动探索，同时面临遮挡、快速运动伪影和渲染开销等问题。体积采集也用于博物馆叙事。在戏曲中，观众可通过切换视角观察衣袖如何掠过身体，或台步如何改变演员在舞台上的位置。
+\label{sec:rw-gaussians}
+
+3D Gaussian splatting represents a scene as an explicit set of anisotropic Gaussian primitives and
+supports real-time rendering \cite{3}. Human reconstruction methods broadly follow two approaches.
+Dynamic methods model captured motion over time; frame-wise approaches prioritise fidelity to
+individual captured frames, and DualGS improves robustness under occlusion and fast movement in
+human-centric volumetric video \cite{4}. TaoGS introduces a topology-aware dynamic Gaussian
+representation that separates motion from appearance to support long-range tracking and adaptation
+to topological changes \cite{27}.
+% 中文直译：三维高斯泼溅将场景表示为一组显式的各向异性高斯基元，并支持实时渲染。人体重建方法大体采用两类方案。动态方法对采集动作随时间的变化建模；逐帧方案优先保留单个采集帧的保真度，DualGS则提高了以人为中心的体积视频在遮挡和快速运动条件下的鲁棒性。TaoGS提出一种拓扑感知动态高斯表示，通过分离运动与外观，支持长距离跟踪及对拓扑变化的适应。
+
+\subsection{Animatable Gaussian digital humans}
+\label{sec:rw-avatar}
+
+Animatable methods bind appearance to a parametric body model to support new
+motion. GaussianAvatar reconstructs an animatable model from a single video \cite{16}, SplattingAvatar
+embeds Gaussians in a mesh for real-time animation \cite{17}, DEGAS combines full-body motion with
+detailed facial expressions \cite{18}, and pruned local blendshapes compress mobile avatars for
+real-time use on headset hardware \cite{5}. Expressive body animation commonly uses parameters from
+models such as SMPL-X, which jointly represents the body, hands, and face \cite{19,20}.
+% 中文直译：另一方面，可动画方法将外观绑定到参数化身体模型，以支持新动作。GaussianAvatar从单段视频重建可动画模型，SplattingAvatar将高斯嵌入网格以实现实时动画，DEGAS结合全身动作与精细面部表情，剪枝局部混合形状则压缩移动化身以支持头显硬件上的实时使用。富有表现力的身体动画通常采用SMPL-X等模型的参数，这类模型联合表示身体、双手和面部。
+
+For a demonstration library, the useful distinction is between a performer's learned
+appearance and the motion parameters supplied at playback. A single appearance model can
+present multiple recorded movements, each selected by name.
+% 中文直译：对于动作示范库，关键在于区分学习得到的演员外观和回放时输入的运动参数。一个外观模型可呈现多个能按名称调用的录制动作。
 
 \subsection{Conversational virtual humans with grounded knowledge}
 \label{sec:rw-dialogue}
@@ -191,13 +188,12 @@ Conversational virtual humans enable cultural presentation to shift from scripte
 user-directed inquiry. Large language models support open-ended responses accompanied by
 contextually relevant actions \cite{26}. Retrieval-augmented generation commonly grounds these
 responses in curated material \cite{21}, while dedicated automatic speech recognition toolkits
-\cite{22,23} and neural speech synthesis \cite{25} provide spoken interaction. VolOpera integrates
-these components into a run-time loop in which response generation also produces a label for the
-accompanying movement. This pairing gives recorded actions an explanatory role: viewers can relate a
-verbal description to a visible example performed by the same actor.
-% 中文直译：对话式虚拟人使文化呈现能够从预设独白转向用户主导的问询。大语言模型支持开放式回答，并配合与上下文相关的动作。检索增强生成通常以整理后的资料为回答提供依据，而专用自动语音识别工具包和神经语音合成支持语音交互。VolOpera将这些组件集成为运行时循环，其中回答生成还会产生配套动作的标签。这种配对赋予录制动作以讲解功能：观众能够将语言描述与同一演员执行的可见示例联系起来。
+\cite{22,23} and neural speech synthesis \cite{25} provide spoken interaction. In the present system, a movement name must also identify a particular recording.
+For example, a request for a circular gliding walk requires a different sequence from
+a request for a hand gesture. This makes the correspondence between terms and recordings
+a design concern shared by the dialogue and animation components.
+% 中文直译：对话式虚拟人支持观众主动提问。大语言模型可生成开放式回答并配合相关动作，检索增强生成提供资料依据，语音识别和合成支持口语交互。在本系统中，动作名称还须指向特定记录。例如，圆场步与手势需要调用不同序列。因此，术语与记录之间的对应关系是对话和动画模块共同面对的设计问题。
 
-% ===========================================================================
 \section{Method}
 \label{sec:method}
 
