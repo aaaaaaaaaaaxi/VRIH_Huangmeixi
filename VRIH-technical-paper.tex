@@ -269,55 +269,45 @@ a motion label links the generated explanation to an existing recording.
 \label{sec:impl}
 % 系统实现
 
-\subsection{Volumetric performance branch}
+\subsection{Multi-view performance capture}
+\label{sec:capture}
+% 多视角表演采集
+A professional Huangmei Opera performer took part in two 32-view recording sessions.
+For the first session, the performer wore full stage costume and performed the passage
+known by its opening line, \emph{Wei jiu Li Lang li jia yuan}, from
+\emph{Emperor's Female Son-in-Law}. The synchronised views record the actor and costume
+together throughout the excerpt. In the second session, the performer wore training attire
+to reduce occlusion of the body during pose estimation. We recorded training poses,
+conversational actions, individual opera movements, and short dramatic excerpts.
+% 中文直译：一位黄梅戏专业演员参加了两次 32 视角采集。第一次，演员身着全套戏服，表演《女驸马》中以“为救李郎离家园”开头的选段。同步视角记录了整个选段中演员与戏服的共同运动。第二次，演员身着训练服，以减少姿态估计时的身体遮挡。采集内容包括训练姿态、日常对话动作、单项戏曲动作和剧情片段。
+
+\subsection{Volumetric performance reconstruction}
 \label{sec:branch-volumetric}
+% 舞台表演的体积重建
+We reconstruct the 2,109 frames of the costumed excerpt with DualGS \cite{4}. We divide
+the sequence into temporal segments for parallel processing and export one Gaussian model
+per frame in PLY format. The DualGS compression pipeline prepares these models for streaming.
+During playback, the viewer can change viewpoint while the sequence follows the timing of
+the original performance. This retains a visual record of features such as sleeve contours
+and folds without fitting the cloth to a body model.
+% 中文直译：我们采用 DualGS 重建戏服选段的 2,109 帧。序列按时间分段并行处理，每帧导出一个 PLY 格式的高斯模型，再使用 DualGS 提供的压缩流程处理模型以供流式传输。回放时，观众可在保持原始表演时序的同时切换视角。该流程无需将布料拟合到人体模型即可记录水袖轮廓和褶皱等视觉特征。
 
-A professional performer was recorded in full stage costume performing an excerpt from
-\emph{Emperor's Female Son-in-Law} in a 32-view studio. DualGS \cite{4} was used to reconstruct the synchronised
-images as per-frame Gaussian models, with the purpose of faithfully retaining fine costume
-appearance, sleeve contours, folds, and their motion during performance. These details form part of
-the visible expression of bodily technique and are therefore reconstruction targets in their own
-right. The models were compressed using the method supplied with DualGS for volumetric streaming and
-playback.
-% 中文直译：在32视角工作室中，录制了专业表演者身着全套戏服演出《女驸马》选段。使用DualGS将同步图像重建为逐帧高斯模型，目标是忠实保留精细戏服外观、衣袖轮廓、褶皱及其在表演中的运动。这些细节构成身体技法可见表达的一部分，因此本身就是重建目标。使用DualGS附带的方法压缩模型，用于体积流式传输和回放。
-
-The volumetric sequence makes the relation between movement and costume observable from different
-viewpoints. Viewers can inspect how a gesture changes the sleeve silhouette and how footwork and
-bodily movement organise the performance in space. This branch retains the visual context of the
-enacted movement, while the avatar branch provides access to its separately recorded
-parametric demonstration. Frame-wise storage grows with sequence duration, and the performance
-sequence does not directly provide parametric pose control.
-% 中文直译：体积序列使动作与戏服之间的关系可从不同视角观察。观众能够观察手势如何改变衣袖轮廓，以及步法和身体运动如何在空间中组织表演。该分支保留动作执行的视觉语境，化身分支则提供对单独录制的参数化演示的获取途径。逐帧存储随序列时长增长，且表演序列不直接提供参数化姿态控制。
-
-\subsection{Avatar branch: expressive movement capture and reconstruction}
+\subsection{Expressive motion capture and Gaussian avatar reconstruction}
 \label{sec:branch-avatar}
+% 表达性动作采集与高斯化身重建
+From the second session we estimate SMPL-X parameters for each frame \cite{19,20}.
+Body and hand poses describe the coordination of a step with a gesture. Facial expression
+and jaw parameters record concurrent changes in expression and mouth configuration.
+Keeping these parameters on a common timeline allows the avatar to replay their relative timing.
+% 中文直译：我们从第二次采集的数据中逐帧估计 SMPL-X 参数。身体与手部姿态描述步法与手势的配合，面部表情和下颌参数记录同期的表情和口型变化。这些参数共用一条时间轴，使化身能够复现各部分运动的相对时序。
 
-The same performer took part in a dedicated second 32-view recording session in training attire.
-Alongside training poses and conversational actions, the performer specifically demonstrated
-Huangmei Opera gestures, footwork, and bodily techniques. The synchronised multi-view images were
-retained for appearance training, and per-frame SMPL-X parameters were extracted using the reference
-implementation \cite{19,20}. The extracted records include body pose, articulated hand pose, facial
-expression parameters, and jaw pose for mouth configurations. These components jointly record
-expressive movement beyond limb trajectories, retaining the coordination of body, hands, and face
-within each sequence.
-% 中文直译：同一表演者身着训练服参加了第二次专门的32视角录制。除训练姿态和对话动作外，表演者专门演示了黄梅戏手势、步法和身段。保留同步多视角图像用于外观训练，并使用参考实现提取逐帧SMPL-X参数。提取记录包括身体姿态、手部关节姿态、面部表情参数以及表示口型的下颌姿态。这些分量共同记录超出四肢轨迹的表达动作，保留各序列中身体、双手和面部的协调关系。
-
-The images and corresponding expressive parameters were used to train an animatable Gaussian
-representation following the pruned-blendshape formulation for mobile avatars \cite{5}. A custom
-engine component renders the avatar and drives it with the selected parameter sequences. This makes
-the recorded opera movements reusable as targeted demonstrations while retaining the appearance of
-the same performer. The expressive records provide a common basis for training and playback; their
-role is to preserve the detailed recorded execution, rather than substitute generic gestures for
-opera-specific techniques.
-% 中文直译：使用图像及对应表达参数，按照面向移动化身的剪枝混合形状方案训练可动画高斯表示。自定义引擎组件渲染化身，并通过选定参数序列驱动化身。这使录制的戏曲动作可复用于有针对性的演示，同时保留同一表演者的外观。表达记录为训练和回放提供共同基础；其作用是保留精细的录制执行过程，而非用通用手势代替戏曲专用技法。
-
-The two capture conditions preserve complementary evidence of embodied performance. Stage costume is
-retained in the volumetric branch because its appearance and deformation contribute to the visible
-action. Training attire in the avatar branch reduces obstruction of the body during movement
-recording and parametric fitting. The resulting records therefore serve different purposes: one
-retains performance in costume, and the other makes detailed gestures, footwork, and bodily
-techniques available for explanation through animation. Both originate from the same performer.
-% 中文直译：两种采集条件保留具身表演的互补证据。体积分支保留戏服，因为其外观和变形共同构成可见动作。化身分支中的训练服减少动作录制和参数拟合期间对身体的遮挡。因此，所得记录承担不同用途：一类保留戏服表演，另一类使精细手势、步法和身段可通过动画用于讲解。两者均源自同一表演者。
+Of the 41 sequences recorded in this session, 13 supply the multi-view images and
+corresponding SMPL-X parameters used to train the Gaussian avatar with pruned local
+blendshapes \cite{5}. The remaining 28 supply motions for retrieval. A custom Unity
+component applies the selected parameter sequence to the trained avatar and renders
+the resulting movement. A new sequence in the same parameter format can therefore
+be added without retraining the appearance model.
+% 中文直译：此次录制的 41 条序列中，13 条提供多视角图像及对应的 SMPL-X 参数，用于采用剪枝局部混合形状方法训练高斯化身。其余 28 条用于动作检索。自定义 Unity 组件将选定的参数序列应用于训练好的化身并渲染动作。因此，新增同一参数格式的序列时无需重新训练外观模型。
 
 \subsection{Preserving gestures, footwork, and bodily techniques}
 \label{sec:motion}
