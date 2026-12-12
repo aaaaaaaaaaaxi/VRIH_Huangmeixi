@@ -403,23 +403,27 @@ The 28 entries include conversational actions as well as opera demonstrations.
 \subsection{Knowledge-grounded dialogue and motion retrieval}
 \label{sec:runtime}
 % 基于知识库的对话与动作检索
-The system performs two distinct retrieval operations. First, speech recognition
-transcribes the spoken question \cite{22,23}. The backend retrieves relevant material
-from a curated Huangmei Opera knowledge base \cite{21} and passes it to Qwen3.7
-\cite{24} to generate an explanation.
-% 中文直译：系统包含两种不同的检索操作。首先，语音识别模块将口头问题转写为文本。后端从整理后的黄梅戏知识库中检索相关资料，并将其提供给 Qwen3.7 以生成讲解。
+The system retrieves two types of content. The first is background information
+for the explanation. After the speech recognition module transcribes the viewer's
+question \cite{22,23}, the backend uses the transcript to retrieve relevant
+material from a curated Huangmei Opera knowledge base \cite{21}. Qwen3.7
+\cite{24} then uses this material to generate an answer.
+% 中文直译：系统检索两类内容。第一类是用于生成讲解的背景资料。语音识别模块将观众的口头提问转写为文本后，后端依据转写文本从整理好的黄梅戏知识库中检索相关资料。随后，Qwen3.7 根据检索结果生成回答。
 
-The second operation retrieves a recorded movement. We also use Qwen3.7 for
-motion selection because it can relate natural-language descriptions of movements
-to the meaning of a question and its answer. The prompt pairs each movement
-identifier with a description and instructs the model to return the corresponding
-identifier alongside its answer when a demonstration is appropriate. We will
-include the full prompt in the supplementary material. For example, when asked
-about \emph{yuanchang}, the model can return the identifier for the circular
-gliding walk listed in Table~\ref{tab:motion}. The system uses this identifier
-to retrieve the SMPL-X sequence. The performer's recorded parameters determine
-how the feet, hands, and face move during playback.
-% 中文直译：第二种操作是动作检索。我们认为目前大语言模型的能力已经足以理解动作语义信息，因此动作选择的工作也一并让llm完成，我们在prompt里说明了动作编号和动作说明，让大语言模型输出回复的同时也指定了，我们的具体prompt 会在 补充资料中附上。一个例子是，关于圆场步的问题可对应到表中录制的圆场步序列。标签决定播放哪条序列，演员的实录参数决定回放时脚步、双手与面部如何运动。
+The second type is a recorded motion sequence. We use Qwen3.7 for motion selection
+as well as answer generation so that the model can match action descriptions to
+the question and the explanation it generates. The prompt lists each movement
+identifier alongside a natural-language description of the action. It instructs
+the model to return the selected identifier with its answer when a demonstration
+is appropriate. We will include the full prompt in the supplementary material.
+% 中文直译：第二类是录制的动作序列。我们利用 Qwen3.7 的语义理解能力，让模型在生成回答的同时，根据观众的提问和讲解内容选择相应动作。提示词列出了动作库中各动作的编号及其自然语言描述，并要求模型在需要示范时随回答一并返回所选动作的编号。完整提示词将附于补充材料中。
+
+For example, when a viewer asks about \emph{yuanchang}, Qwen3.7 can return the
+identifier for the circular gliding walk listed in Table~\ref{tab:motion}.
+The system uses this identifier to retrieve the corresponding SMPL-X sequence
+from the movement library. During playback, the performer's recorded parameters
+drive the avatar's footwork, hand movements, and facial expressions.
+% 中文直译：例如，当观众询问圆场步时，Qwen3.7 可返回表中圆场步对应的动作编号。系统根据该编号从动作库中检索相应的 SMPL-X 序列。回放时，演员的实录参数驱动化身的步法、手部动作和面部表情。
 
 Speech synthesis uses a personalised voice model trained on authorised samples
 from the performer \cite{25}. The generated speech and the selected movement
