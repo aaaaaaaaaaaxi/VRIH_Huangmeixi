@@ -309,17 +309,15 @@ the resulting movement. A new sequence in the same parameter format can therefor
 be added without retraining the appearance model.
 % 中文直译：此次录制的 41 条序列中，13 条提供多视角图像及对应的 SMPL-X 参数，用于采用剪枝局部混合形状方法训练高斯化身。其余 28 条用于动作检索。自定义 Unity 组件将选定的参数序列应用于训练好的化身并渲染动作。因此，新增同一参数格式的序列时无需重新训练外观模型。
 
-\subsection{Preserving gestures, footwork, and bodily techniques}
+\subsection{Semantic movement library}
 \label{sec:motion}
-
-The movement library organises the dedicated recordings into culturally meaningful units. It
-includes conversational actions, Huangmei Opera hand shapes and gestures, footwork, and bodily
-techniques expressed in plot-specific excerpts. Table~\ref{tab:motion} lists the recorded
-categories. Each entry retains a time sequence of SMPL-X body, hand, expression, and jaw parameters,
-preserving the coordinated execution of the recorded action within the expressive model. Because the
-avatar uses the same parameter representation, retrieved demonstrations can be played without
-conversion to a different motion format.
-% 中文直译：动作库将专门录制的内容组织为具有文化意义的单元。其内容包括对话动作、黄梅戏手型和手势、步法，以及在剧情选段中表达的身段。动作表列出录制类别。每个条目保留SMPL-X身体、手部、表情和下颌参数的时间序列，在表达模型范围内保留录制动作的协调执行过程。由于化身使用相同参数表示，检索到的演示无需转换为其他动作格式即可播放。
+% 语义动作库
+The library groups 28 recordings by their role in conversation or performance
+(Table~\ref{tab:motion}). A label identifies a complete SMPL-X sequence, including
+body pose, hand articulation, facial expression, and jaw pose. The unit of retrieval
+can therefore be a single gesture or a short passage combining several movements.
+The 28 entries include conversational actions as well as opera demonstrations.
+% 中文直译：动作库按照录制内容在对话或表演中的作用对 28 条记录分类（见表）。每个标签指向一条完整的 SMPL-X 序列，包含身体姿态、手部关节运动、面部表情和下颌姿态。检索单元可以是一个手势，也可以是组合多个动作的短选段。28 条记录既包括日常对话动作，也包括戏曲动作示范。
 
 \begin{table}[H]
   \centering
@@ -343,43 +341,36 @@ conversion to a different motion format.
     Opera movements: basic stage steps & Cloud step; quick small steps; yuanchang (circular
     gliding walk); qingyi-style gait. \\
 % 中文直译：戏曲动作之基本台步：云步；快速小碎步；圆场步；青衣步态。
-    Plot-specific movements & Five selected excerpts combining bodily techniques and choreographed movements with
+    Plot-specific movements & Five selected excerpts combining stylised body movements and choreographed movements with
     their corresponding sung lines. \\
 % 中文直译：剧情专用动作：五个将身段及编排动作与对应唱词结合的选段。
     \bottomrule
   \end{tabular}
 \end{table}
 
-Semantic labels link these movement records to the knowledge used for explanation. A question about
-a named gesture or step can be associated with a recorded example, and the corresponding label can
-be generated alongside the answer. This directly connects verbal explanation with visible
-execution. New recorded segments can extend the library without
-retraining the appearance model, although each label must remain consistent with the movement it
-identifies.
-% 中文直译：语义标签将这些动作记录与讲解所用知识联系起来。关于某个具名手势或台步的问题可以关联到录制示例，对应标签可与回答共同生成。这将语言讲解与可见执行直接联系起来。新增录制片段可在不重新训练外观模型的情况下扩展动作库，但每个标签必须与所标识动作保持一致。
-
-\subsection{Connecting movement demonstration with knowledge}
+\subsection{Knowledge-grounded dialogue and motion retrieval}
 \label{sec:runtime}
+% 基于知识库的对话与动作检索
+The system performs two distinct retrieval operations. First, speech recognition
+transcribes the spoken question \cite{22,23}. The backend retrieves relevant material
+from a curated Huangmei Opera knowledge base \cite{21} and passes it to Qwen3.7
+\cite{24} to generate an explanation. A general question about the opera can be
+answered in speech alone.
+% 中文直译：系统包含两种不同的检索操作。首先，语音识别模块将口头问题转写为文本。后端从整理后的黄梅戏知识库中检索相关资料，并将其提供给 Qwen3.7 以生成讲解。黄梅戏的一般性问题可以仅通过语音回答。
 
-At run time, automatic speech recognition transcribes a spoken question \cite{22,23}. Retrieval from
-the curated Huangmei Opera knowledge base supports generation of an explanation and a motion label
-matched to the question and response \cite{21,24}. Speech synthesis produces the spoken explanation
-using a voice approximating the vocal characteristics of the performer \cite{25}, while the label
-retrieves the corresponding recorded SMPL-X sequence. The engine drives the Gaussian avatar with
-that sequence and coordinates audio and action playback. For movement-related questions, this loop
-pairs knowledge with a visible example of the gesture, step, or bodily technique being discussed.
-% 中文直译：在运行时，自动语音识别转写口头问题。从整理后的黄梅戏知识库检索内容，支持生成讲解以及与问题和回答匹配的动作标签。语音合成使用近似表演者声音特征的声音生成口头讲解，同时标签检索对应的录制SMPL-X序列。引擎使用该序列驱动高斯化身，并协调音频和动作回放。对于动作相关问题，该循环将知识与所讨论手势、台步或身段的可见示例配对。
+The second operation retrieves motion. When a demonstration is appropriate, the
+model returns a motion label alongside the explanation. For example, a question
+about \emph{yuanchang} can select the recorded circular gliding walk listed in
+Table~\ref{tab:motion}. The label determines which sequence to play. The performer's
+recorded parameters determine how the feet, hands, and face move during playback.
+% 中文直译：第二种操作是动作检索。需要示范时，模型随讲解一同返回动作标签。例如，关于圆场步的问题可对应到表中录制的圆场步序列。标签决定播放哪条序列，演员的实录参数决定回放时脚步、双手与面部如何运动。
 
-The intended audience experience connects observation, inquiry, and demonstration. Volumetric
-viewing allows inspection of the costumed performance in space; dialogue provides access to the
-terminology and context of an action; and avatar animation presents a recorded example associated
-with that explanation. Generating the answer and motion label together links these channels
-semantically. This design offers a route for perceiving embodied characteristics and accessing
-movement-related knowledge, while the extent of audience understanding remains a question for
-evaluation.
-% 中文直译：预期观众体验连接观察、问询和演示。体积观看允许在空间中观察戏服表演；对话提供动作术语和语境的获取途径；化身动画呈现与该讲解关联的录制示例。共同生成回答与动作标签，在语义上连接这些通道。该设计提供感知具身特点和获取动作相关知识的途径，而观众理解的程度仍需评估。
+Speech synthesis uses a personalised voice model trained on authorised samples
+from the performer \cite{25}. The generated speech and the selected movement
+have different sources. The recording provides a visible example of the action
+described in the spoken explanation.
+% 中文直译：语音合成使用基于演员授权语音样本训练的个性化语音模型。生成语音与选定动作的来源不同，录制动作给口头讲解提供可见的示例。
 
-% ===========================================================================
 \subsection{Runtime and hardware}
 
 \label{sec:impl-runtime}
