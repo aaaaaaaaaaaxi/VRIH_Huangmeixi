@@ -585,19 +585,25 @@ on audience understanding and retention fall outside the scope of this paper.
 \section{Conclusion}
 \label{sec:conclusion}
 
-VolOpera combines existing reconstruction and interaction technologies to preserve and communicate
-the embodied characteristics of Huangmei Opera through a digital human. DualGS retains detailed
-costumed performance, while dedicated 32-view recordings and expressive SMPL-X sequences jointly
-record gestures, footwork, bodily techniques, hand articulation, facial expressions, and mouth
-configurations for a parameter-driven Gaussian avatar. Knowledge-grounded dialogue links these
-movement records to explanations, giving viewers complementary access through spatial observation
-and targeted demonstration. The resulting contribution is an integrated technical approach to
-embodied heritage transmission that connects what is preserved with how audiences can encounter and
-inquire about it. Establishing its effects on understanding and long-term transmission requires
-further evaluation.
-% 中文直译：VolOpera通过数字人组合现有重建和交互技术，以保留与传达黄梅戏的具身特点。DualGS保留精细戏服表演，专门的32视角录像和富表现力的SMPL-X序列则联合记录手势、步法、身段、手部关节运动、面部表情和口型，用于参数驱动高斯化身。知识支撑的对话将这些动作记录与讲解联系起来，通过空间观察和有针对性的演示，为观众提供互补的获取途径。由此形成的贡献是一种面向具身遗产传承的集成技术方案，将保留的内容与观众接触和问询这些内容的方式相联系。其对理解和长期传承的影响仍需进一步评估。
+This paper presents a way to document a costumed Huangmei Opera performance and make
+individual movements available for explanation. Two recordings of the same performer
+serve different purposes. The volumetric sequence preserves the visible relationship
+between movement and costume. The avatar uses recorded SMPL-X sequences to demonstrate
+gestures, footwork, and stylised body movements selected through dialogue.
+% 中文直译：本文介绍了记录黄梅戏戏服表演并按讲解需要调用单个动作的方法。同一演员的两次采集各有用途。体积序列保留身体动作与戏服之间可见的动态关系，化身则利用录制的 SMPL-X 序列演示对话中选定的手势、步法与身段。
+
+The DualGS comparison illustrates why a reconstruction decision depends on the intended
+use of the record. Independent reconstruction gave the highest mean frame-wise fidelity
+among the three settings for this excerpt, while playback revealed occasional flicker.
+For immersive viewing, a moving sleeve must be considered across time as well as in each
+frame. For interactive explanation, the corresponding design concern is whether a named
+movement can be traced to a specific demonstration by the performer. Together, these
+considerations connect the choice of digital representation to what viewers can observe,
+ask about, and replay.
+% 中文直译：DualGS 分段对比说明，重建方案的选择取决于记录的用途。对于该选段，在三种设置中逐帧独立重建的平均单帧保真度最高，同时回放中可观察到偶发闪烁。沉浸式观看既要考虑单帧中的水袖形态，也要关注其连续运动。对于交互讲解，关键在于能否将某个动作名称追溯到演员的一次具体示范。这两方面共同说明，数字表示的选择关系到观众能够观察、询问和回放哪些内容。
 
 % ===========================================================================
+
 \section*{Acknowledgements}
 % TODO: 致谢独立成节，紧接参考文献之前；不要放在标题页脚注。
 [Thank the performers, the opera troupe, the heritage site, and the reviewers who provided
