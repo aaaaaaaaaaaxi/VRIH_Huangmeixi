@@ -63,13 +63,14 @@ We integrate two Gaussian representations of the same performer in an immersive 
 We reconstruct a costumed performance from 32 synchronised views using DualGS. In a separate
 32-view session, the performer wears training attire and demonstrates gestures, footwork, and
 stylised body movements. We use the multi-view images and corresponding SMPL-X parameters to
-train an animatable Gaussian avatar. The Qwen3.7 large language model answers questions using
+train an animatable Gaussian avatar. Viewers first watch the volumetric performance.
+Once playback ends, they can ask the avatar questions. Qwen3.7 generates answers using
 material retrieved from a curated Huangmei Opera knowledge base. When an explanation calls for
 a demonstration, the system selects a sequence from 28 semantically labelled recordings to
 animate the avatar. This design preserves the visual context of a staged performance while
 making the performer's own demonstrations available alongside explanations of how movements
 are performed and what they mean in Huangmei Opera.}
-% 中文直译：在黄梅戏中，水袖的运动可以使手势的表现范围超出演员的身体轮廓。记录这种具身表达需要保留戏服表演的原貌，而讲解某一手势或步法则需要能够按需回放的动作示范。体积视频保留身体与戏服之间可见的动态关系，但对单个动作的控制有限。可驱动数字人提供了这种控制能力，但宽松戏服的形变仍难以建模。本文在沉浸式系统中整合同一位演员的两种高斯表示。我们使用 DualGS 从 32 个同步视角重建戏服表演。在另一次独立的 32 视角采集中，演员身着训练服，示范手势、步法与身段。我们利用多视角图像及对应的 SMPL-X 参数训练可驱动的高斯化身。大语言模型 Qwen3.7 基于从黄梅戏知识库中检索到的资料回答问题。讲解需要动作示范时，系统从 28 条经过语义标注的录制序列中选择相应序列，驱动化身。该设计保留了舞台表演的视觉语境，同时将演员本人的示范与动作执行方式及其在黄梅戏中的文化含义相结合。
+% 中文直译：在黄梅戏中，水袖的运动可以使手势的表现范围超出演员的身体轮廓。记录这种具身表达需要保留戏服表演的原貌，而讲解某一手势或步法则需要能够按需回放的动作示范。体积视频保留身体与戏服之间可见的动态关系，但对单个动作的控制有限。可驱动数字人提供了这种控制能力，但宽松戏服的形变仍难以建模。本文在沉浸式系统中整合同一位演员的两种高斯表示。我们使用 DualGS 从 32 个同步视角重建戏服表演。在另一次独立的 32 视角采集中，演员身着训练服，示范手势、步法与身段。我们利用多视角图像及对应的 SMPL-X 参数训练可驱动的高斯化身。观众先观看体积视频，播放结束后可向化身提问。大语言模型 Qwen3.7 基于从黄梅戏知识库中检索到的资料生成回答。讲解需要动作示范时，系统从 28 条经过语义标注的录制序列中选择相应序列，驱动化身。该设计保留了舞台表演的视觉语境，同时将演员本人的示范与动作执行方式及其在黄梅戏中的文化含义相结合。
 
 \keywords{{\bf Keywords:} 3D Gaussian splatting; volumetric video; digital human; Chinese opera; intangible cultural heritage; virtual reality}
 % 中文直译：关键词：三维高斯泼溅；体积视频；数字人；中国戏曲；非物质文化遗产；虚拟现实。
@@ -235,20 +236,21 @@ by semantic label (R3). The two representations share the performer's identity w
 requiring frame-level alignment between sessions.
 % 中文直译：系统采用同一演员的两次采集记录。体积序列保留舞台演出（R1），高斯化身复现演员身着训练服单独录制的动作（R2），对话模块通过语义标签从第二次采集中选择示例（R3）。两种表示共享演员身份，无需在两次采集之间进行逐帧对齐。
 
-Fig.~\ref{fig:overview} presents the environment through which viewers encounter the reconstructed
-performer. It combines the historic Yuqingtang opera stage in Qimen County, Huangshan, Anhui
-Province, a Qing-dynasty ancestral-hall performance space associated with local opera and community
-activities \cite{6}; a performance channel supporting planar video or volumetric Gaussian content;
-and an interactive Gaussian avatar. Volumetric viewing exposes the spatial and costume-related
-details of the performance, while the avatar connects questions about movements to explanations and
-demonstrations.
-% 中文直译：概览图展示了观众接触重建表演者的环境。该环境结合安徽省黄山市祁门县历史悠久的余庆堂戏台这一与地方戏曲和社区活动相关的清代祠堂演出空间、支持平面视频或体积高斯内容的表演通道，以及交互式高斯化身。体积观看展示表演的空间细节和戏服相关细节，而化身将关于动作的问题与讲解和演示联系起来。
+Fig.~\ref{fig:overview} shows the virtual reconstruction of the Yuqingtang opera stage
+in Qimen County, Huangshan, Anhui Province. This Qing-dynasty ancestral-hall stage hosted
+local opera and community activities \cite{6}. The environment supports both planar and
+volumetric video. The interaction design presented here uses volumetric video in the first
+stage so that viewers can change viewpoint to observe the performer's gestures and costume
+movements. Once the excerpt ends, viewers enter a dialogue with the Gaussian avatar.
+They can ask about the performance they have just seen and request a demonstration of
+a particular gesture or step.
+% 中文直译：图中展示了安徽省黄山市祁门县余庆堂戏台的虚拟重建场景。这座清代祠堂戏台曾用于地方戏曲演出和社区活动。该环境支持平面视频和体积视频。本文采用两阶段交互设计。观众首先观看体积视频，可切换视角观察演员的手势与戏服动态。选段播放结束后，观众进入与高斯化身对话的阶段，可就刚才的表演提问，并请求示范具体手势或步法。
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{Figure_1.jpg}
-  \caption{The immersive environment links observation of a reconstructed Huangmei Opera performance with interactive movement explanation. The historic stage provides context, volumetric playback retains costumed execution, and a Gaussian avatar of the same performer demonstrates recorded movements.}
-% 中文直译：沉浸式环境将重建黄梅戏表演的观察与交互式动作讲解联系起来。历史戏台提供语境，体积回放保留戏服表演执行过程，同一表演者的高斯化身演示录制动作。
+  \caption{The virtual stage and presentation modes. In the two-stage interaction described here, viewers watch the volumetric excerpt and then discuss it with a Gaussian avatar of the same performer.}
+% 中文直译：虚拟戏台与表演呈现方式。在本文的两阶段交互流程中，观众先观看体积视频选段，随后与同一位演员的高斯化身就选段内容进行对话。
   \label{fig:overview}
 \end{figure}
 
@@ -380,13 +382,15 @@ streams and renders the compressed DualGS sequence on the workstation \cite{4}. 
 excerpt plays at 22~fps. This value describes the playback rate of the source sequence.
 % 中文直译：客户端采用 Unity 2022.3.62f3c1 实现，运行于配备 NVIDIA RTX A5000（24 GB 显存）的工作站，通过有线连接使用 Meta Quest 3。体积观看时，DynGSplat-Unity 在工作站上流式加载并渲染压缩后的 DualGS 序列。选段以每秒 22 帧回放，该数值指源序列的播放速率。
 
-The Unity client communicates with the cloud backend over WebSocket. The backend handles
+In the proposed playback sequence, the volumetric video and its soundtrack stop at the
+end of the excerpt. During the subsequent dialogue, the Unity client communicates with
+the cloud backend over WebSocket. The backend handles
 speech recognition, knowledge retrieval, response generation, and speech synthesis.
 It returns the synthesised audio and, when applicable, a motion label. The client resolves
 the label against the local movement library, loads the corresponding SMPL-X sequence,
 and coordinates avatar animation with audio playback. Only the label is needed to select
 a stored movement, so the backend need not transmit pose parameters for every frame.
-% 中文直译：Unity 客户端通过 WebSocket 与云端后端通信。后端负责语音识别、知识检索、回答生成和语音合成，返回合成音频，并在需要时附上动作标签。客户端根据标签查询本地动作库，加载对应的 SMPL-X 序列，协调化身动画与音频播放。选取已存储的动作只需传递标签，因此后端无需逐帧传输姿态参数。
+% 中文直译：在本文设计的播放流程中，选段结束时，体积视频及其原声停止播放。随后的对话阶段，Unity 客户端通过 WebSocket 与云端后端通信。后端负责语音识别、知识检索、回答生成和语音合成，返回合成音频，并在需要时附上动作标签。客户端根据标签查询本地动作库，加载对应的 SMPL-X 序列，协调化身动画与音频播放。选取已存储的动作只需传递标签，因此后端无需逐帧传输姿态参数。
 
 % ===========================================================================
 
