@@ -87,16 +87,33 @@ in Huangmei Opera.}
 \section{Introduction}
 \label{sec:intro}
 
-Intangible cultural heritage encompasses traditions, knowledge, and skills transmitted across
-generations and continually recreated through practice \cite{1}. Huangmei Opera, a regional form
-centred on Anhui and Hubei and included in the first national list of representative intangible
-cultural heritage projects in China in 2006 \cite{2}, embodies this transmission through
-performance. Its gestures, footwork, stylised body movements, facial expressions, and vocal delivery
-acquire meaning through their coordinated execution. In this paper, the embodied characteristics of
-Huangmei Opera refer to these coordinated physical forms of expression, including the visible
-relationship between bodily action and costume movement. Preserving them requires retaining how an
-action is performed and making its cultural meaning accessible.
-% 中文直译：非物质文化遗产涵盖代际传承并在实践中不断再创造的传统、知识和技能。黄梅戏是以安徽和湖北为中心的地方剧种，于2006年列入中国首批国家级非物质文化遗产代表性项目名录，通过表演体现这一传承过程。其手势、步法、身段、面部表情和唱念通过协调执行获得意义。本文所称黄梅戏的具身特点，是指这些协调的身体表达形式，包括身体动作与戏服运动之间可见的关系。保留这些特点既需要保留动作如何执行，也需要使其文化含义可被获取。
+Recent advances in 3D Gaussian splatting enable the reconstruction of visually detailed
+3D sequences of human movement from synchronised multi-view recordings \cite{3,4}.
+When presented as volumetric video, these sequences allow
+viewers to change their viewpoint as the recorded action unfolds \cite{8,9,10}.
+In a stage performance, for example, a viewer can follow an actor's path across
+the stage from a distance or move closer to examine how the fabric of a costume
+shifts with a turn of the body.
+% 中文直译：随着三维高斯泼溅技术的发展，研究者可以利用多视角同步采集的影像，将真实世界中的人体运动重建为具有丰富视觉细节的三维动作序列。以体积视频呈现这些序列时，观众可以在动作展开的过程中自由切换视角。以舞台表演为例，观众既可以从远处观察演员在舞台上的移动轨迹，也可以靠近演员，细看戏服如何随身体转动而变化。
+
+Traditional Chinese opera is particularly well suited to this form of digital
+documentation. The expressive quality of a movement depends on spatial relationships
+at several scales, from the arrangement of the fingers within a gesture to the path
+traced by the performer on stage. These relationships also carry cultural meaning.
+As a form of intangible cultural heritage, opera draws on knowledge and skills
+transmitted across generations and continually recreated through practice \cite{1}.
+How can a digital record of a performance also convey the conventions that give
+these movements meaning?
+% 中文直译：中国传统戏曲尤其适合以这种方式进行数字化记录。戏曲动作的表现力取决于不同尺度上的空间关系，小至一个手势中各手指的相对位置，大至演员在舞台上的行进路线。这些空间关系也承载着文化含义。作为非物质文化遗产，戏曲所依托的知识与技能在代际传承中延续，并在实践中不断得到再创造。在数字化记录演出的同时，如何向观众阐释赋予动作特定含义的戏曲程式？
+
+We examine this question through Huangmei Opera, a regional form of Chinese opera
+centred on Anhui and Hubei and inscribed in China's first national list of intangible
+cultural heritage in 2006 \cite{2}. In Huangmei Opera, performers coordinate gestures,
+footwork, stylised body movements, and facial expressions with singing and spoken
+delivery. We use the term \emph{embodied characteristics} to describe this coordination
+and the visible ways in which the performer's movements extend into the motion of
+the costume.
+% 中文直译：本文以黄梅戏为例探讨这一问题。黄梅戏是主要流行于安徽和湖北的地方剧种，于 2006 年列入中国首批国家级非物质文化遗产名录。黄梅戏演员在表演中将手势、步法、身段和面部表情与唱念相配合。本文所称的“具身特点”既包括这些表演要素之间的协调关系，也包括身体动作如何通过戏服的动态变化得到延展。
 
 For a digital record of Huangmei Opera, the challenge lies in capturing how several
 movements work together. A small change in arm position can send a water sleeve beyond
