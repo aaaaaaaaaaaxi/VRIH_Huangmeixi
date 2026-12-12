@@ -124,42 +124,37 @@ uses it at that particular moment. \emph{Interactivity} allows viewers to ask fo
 an explanation grounded in the dramatic context and a demonstration of the gesture.
 % 中文直译：即使影像忠实再现了动作，观众仍可能难以理解其含义。以戏曲中独特的手型兰花指为例，观众可以从多个角度看清每根手指的位置，却未必理解这一手势在当前情境中传达了什么含义，以及演员为何在此刻使用它。交互性使观众能够请求结合剧情的讲解和相应的动作示范。
 
-Prior work on Chinese opera has used volumetric capture to present Kunqu performances
-\cite{7}, incorporated audience gestures into interactive Cantonese opera experiences
-\cite{14}, and situated performances within historical narratives in virtual reality
-\cite{15}. Our focus is on linking the performance that viewers have just seen to an
-independently recorded demonstration by the same actor.
-% 中文直译：已有研究利用体积采集呈现昆曲表演，将观众手势引入粤剧交互体验，并在虚拟现实中通过历史叙事呈现戏曲演出。本文关注如何将观众刚刚观看的舞台表演与同一位演员独立录制的动作示范联系起来。
+We therefore present a system that integrates two complementary digital human
+representations to preserve and communicate the embodied characteristics of
+Huangmei Opera. A volumetric recording captures the interplay between the
+performer's movements and the changing shape of the costume. An animatable
+Gaussian avatar of the same performer demonstrates individual movements on
+request, accompanied by explanations drawn from a Huangmei Opera knowledge base.
+% 中文直译：因此，本文提出一套整合两种互补数字人表示的系统，用于保护与传达黄梅戏的具身特点。体积视频记录演员动作与戏服形变之间的动态关系。同一位演员的可驱动高斯化身则按需示范具体动作，并结合黄梅戏知识库中的资料进行讲解。
 
-The two tasks place different demands on a digital human representation.
-Dynamic Gaussian reconstruction captures the changing appearance of loose fabric
-that is difficult to infer from body pose alone \cite{3,4}. An animatable Gaussian
-avatar couples a learned appearance model with controllable pose parameters
-\cite{16,17,18}, for example through pruned local blendshapes \cite{5}. This
-allows the same avatar to replay different motion sequences. To select one of
-these sequences in response to a question, the system must also relate the terms
-used in an explanation to the movements available for playback.
-% 中文直译：记录舞台表演与按需示范动作对数字人表示提出了不同要求。动态高斯重建能够记录仅凭人体姿态难以推断的宽松布料外观变化。可驱动高斯化身则可以通过剪枝局部混合形状等方法，将学习得到的外观模型与可控姿态参数关联起来，使同一化身能够复现不同的动作序列。为了根据问题选取相应序列，系统还需要将讲解中的术语与可供回放的动作关联起来。
+We construct the two representations from separate 32-view recordings of the same
+professional performer. In the first session, the performer appears in full stage
+costume for an excerpt from \emph{Emperor's Female Son-in-Law}. We use DualGS
+\cite{3,4} to reconstruct the performance, including the folds and motion of loose
+fabric that are difficult to infer from body pose alone. In the second session,
+the performer wears training attire to reduce occlusion during pose estimation.
+We use the multi-view images and corresponding SMPL-X parameters \cite{19,20}
+to train a Gaussian avatar that couples the performer's appearance with controllable
+pose parameters \cite{16,17,18} through pruned local blendshapes \cite{5}. We
+organise the separately recorded demonstrations into a semantically labelled
+movement library.
+% 中文直译：我们对同一位专业演员进行两次独立的 32 视角采集，以构建这两种表示。第一次采集时，演员身着全套戏服表演《女驸马》选段。我们采用 DualGS 重建这段表演，包括仅凭人体姿态难以推断的宽松戏服褶皱及其运动。第二次采集时，演员身着训练服，以减少姿态估计时的身体遮挡。我们利用多视角图像及对应的 SMPL-X 参数训练高斯化身，通过经剪枝的局部混合形状将演员外观与可控姿态参数关联起来，并将单独录制的动作示范整理为带有语义标签的动作库。
 
-\emph{How can complementary digital human representations be integrated to preserve
-and communicate the embodied characteristics of Huangmei Opera?}
-% 中文直译：如何整合互补的数字人表示，以保护与传达黄梅戏的具身特点？
+Viewers first watch the volumetric performance from viewpoints of their choice.
+Once playback ends, they can ask the avatar about a gesture or step they noticed.
+When a demonstration is appropriate, the system uses a semantic label to retrieve
+the corresponding recording. Viewers can thus revisit a movement in isolation
+while hearing how it contributes to the scene, connecting the performer's physical
+execution with its dramatic meaning.
+% 中文直译：观众先从自选视角观看体积视频。播放结束后，观众可以就演出中注意到的手势或步法向化身提问。需要示范时，系统通过语义标签检索相应的动作记录。观众由此可以单独观看该动作的示范，同时听取有关其在剧情中所起作用的讲解，将演员的动作表现与其戏剧含义联系起来。
 
-We address this question by recording the same professional performer in two
-32-view sessions. We use DualGS to reconstruct a costumed excerpt from
-\emph{Emperor's Female Son-in-Law}. For the second session, the performer wears
-training attire to reduce occlusion during pose estimation. The multi-view images
-and corresponding SMPL-X parameters \cite{19,20} from this session support avatar
-training and the construction of a movement library.
-% 中文直译：为回答这一问题，我们对同一位专业演员进行了两次 32 视角采集。第一次采用 DualGS 重建演员身着戏服表演的《女驸马》选段。第二次，演员身着训练服，以减少姿态估计时的身体遮挡。此次采集的多视角图像与对应的 SMPL-X 参数用于训练化身和构建动作库。
-
-Viewers first watch the volumetric performance. Once playback ends, they can ask
-the avatar questions about Huangmei Opera and request demonstrations. This paper
-focuses on the design and implementation of the system supporting these two stages.
-Its effects on learning and long-term cultural transmission remain to be evaluated.
 We make three contributions.
-% 中文直译：观众先观看体积视频，播放结束后可向化身提出黄梅戏相关问题并请求动作示范。本文聚焦于支撑上述两个阶段的系统设计与实现，系统对学习和长期文化传承的影响仍有待评估。本文有三项贡献。
-
+% 中文直译：本文有三项贡献。
 \begin{enumerate}
 \item A dual-representation framework pairs a volumetric record of a costumed
 performance with an animatable Gaussian avatar of the same performer. We document
