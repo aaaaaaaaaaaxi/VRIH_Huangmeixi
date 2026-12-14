@@ -245,15 +245,20 @@ the timing of a performer's gestures and expressions relative to each step.
 \subsection{Conversational virtual humans with grounded knowledge}
 \label{sec:rw-dialogue}
 
-Conversational virtual humans enable cultural presentation to shift from scripted monologues to
-user-directed inquiry. Large language models support open-ended responses accompanied by
-contextually relevant actions \cite{26}. Retrieval-augmented generation commonly grounds these
-responses in curated material \cite{21}, while dedicated automatic speech recognition toolkits
-\cite{22,23} and neural speech synthesis \cite{25} provide spoken interaction. In the present system, a movement name must also identify a particular recording.
-For example, a request for a circular gliding walk requires a different sequence from
-a request for a hand gesture. This makes the correspondence between terms and recordings
-a design concern shared by the dialogue and animation components.
-% 中文直译：对话式虚拟人支持观众主动提问。大语言模型可生成开放式回答并配合相关动作，检索增强生成提供资料依据，语音识别和合成支持口语交互。在本系统中，动作名称还须指向特定记录。例如，圆场步与手势需要调用不同序列。因此，术语与记录之间的对应关系是对话和动画模块共同面对的设计问题。
+Conversational virtual humans allow visitors to guide a cultural presentation
+through their own questions. In a virtual reality study of history education, researchers
+have used large language models to let virtual agents switch roles and select
+actions suited to the dialogue \cite{26}. Retrieval-augmented
+generation draws on relevant source material to inform an answer \cite{21},
+while speech recognition with FunASR \cite{22,23} and speech synthesis with
+Qwen3-TTS \cite{25} support spoken exchanges. Together, these approaches
+allow a virtual human to explain a topic using selected sources and accompany
+the explanation with a relevant action. In our system, the action must also
+correspond to a particular recording by the performer. For example, when a
+viewer asks how to perform \emph{yuanchang}, the system can use the movement
+name to retrieve the performer's recorded demonstration of the circular
+gliding walk.
+% 中文直译：对话式虚拟人使观众能够通过提问引导文化讲解的内容。在虚拟现实历史教学中，研究者利用大语言模型让虚拟教学代理切换角色并选择符合对话情境的动作。检索增强生成利用相关资料为回答提供依据，FunASR 语音识别与 Qwen3-TTS 语音合成则支持语音交流。结合这些方法，虚拟人可以依据选定的资料讲解观众关心的内容，并配合相关动作。在本文的系统中，所选动作还需要对应到演员本人的一条具体录制序列。例如，当观众询问圆场步如何走时，系统可根据动作名称检索该演员录制的圆场步示范。
 
 \section{Method}
 \label{sec:method}
