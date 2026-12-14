@@ -229,13 +229,18 @@ the resulting sequences for visible discontinuities during playback.
 \subsection{Animatable Gaussian digital humans}
 \label{sec:rw-avatar}
 
-Animatable methods bind appearance to a parametric body model to support new
-motion. GaussianAvatar reconstructs an animatable model from a single video \cite{16}, SplattingAvatar
-embeds Gaussians in a mesh for real-time animation \cite{17}, DEGAS combines full-body motion with
-detailed facial expressions \cite{18}, and pruned local blendshapes compress mobile avatars for
-real-time use on headset hardware \cite{5}. Expressive body animation commonly uses parameters from
-models such as SMPL-X, which jointly represents the body, hands, and face \cite{19,20}.
-% 中文直译：另一方面，可动画方法将外观绑定到参数化身体模型，以支持新动作。GaussianAvatar从单段视频重建可动画模型，SplattingAvatar将高斯嵌入网格以实现实时动画，DEGAS结合全身动作与精细面部表情，剪枝局部混合形状则压缩移动化身以支持头显硬件上的实时使用。富有表现力的身体动画通常采用SMPL-X等模型的参数，这类模型联合表示身体、双手和面部。
+A central challenge in animating digital humans is to preserve a performer's
+appearance across a range of poses and expressions. GaussianAvatar reconstructs
+an animatable human from a single video \cite{16}, while SplattingAvatar embeds
+Gaussians in a deformable mesh for real-time animation \cite{17}. DEGAS combines
+full-body motion with detailed facial expressions \cite{18}. Pruned local
+blendshapes reduce the computational cost of animating Gaussian avatars on
+mobile headsets \cite{5}. Together, these studies show how Gaussian avatars
+can reproduce expressive movements within the rendering constraints of
+interactive applications. For Huangmei Opera demonstrations, we use SMPL-X
+\cite{19,20} to drive the avatar's body, hands, and face together, preserving
+the timing of a performer's gestures and expressions relative to each step.
+% 中文直译：可驱动数字人研究的一项关键挑战是如何在不同姿态和表情下保留演员的外观特征。GaussianAvatar 从单段视频重建可驱动人体模型，SplattingAvatar 将高斯基元嵌入可变形网格以实现实时动画。DEGAS 将全身动作与精细的面部表情相结合。经剪枝的局部混合形状则降低了移动头显上驱动高斯化身的计算开销。这些工作展示了如何在满足交互应用实时渲染需求的同时，保留动作与表情的细节。在黄梅戏动作示范中，本文采用 SMPL-X 联合驱动化身的身体、双手与面部，保留演员的手势、表情与步法之间的时序关系。
 
 \subsection{Conversational virtual humans with grounded knowledge}
 \label{sec:rw-dialogue}
