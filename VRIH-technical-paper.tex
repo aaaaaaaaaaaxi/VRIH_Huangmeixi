@@ -308,13 +308,21 @@ multi-view recordings before reconstruction.
 \subsection{Volumetric performance reconstruction}
 \label{sec:branch-volumetric}
 % 舞台表演的体积重建
-We reconstruct the 2,109 frames of the costumed excerpt with DualGS \cite{4}. We divide
-the sequence into temporal segments for parallel processing and export one Gaussian model
-per frame in PLY format. The DualGS compression pipeline prepares these models for streaming.
-During playback, the viewer can change viewpoint while the sequence follows the timing of
-the original performance. This retains a visual record of features such as sleeve contours
-and folds without fitting the cloth to a body model.
-% 中文直译：我们采用 DualGS 重建戏服选段的 2,109 帧。序列按时间分段并行处理，每帧导出一个 PLY 格式的高斯模型，再使用 DualGS 提供的压缩流程处理模型以供流式传输。回放时，观众可在保持原始表演时序的同时切换视角。该流程无需将布料拟合到人体模型即可记录水袖轮廓和褶皱等视觉特征。
+A sleeve can continue to move after the performer's arm comes to rest.
+To capture changes in its contour and folds without fitting a cloth model to
+the body, we reconstruct the performer and costume together from the synchronised
+views. We use DualGS \cite{4}, which tracks motion with a sparse set of joint
+Gaussians. A denser set of skin Gaussians represents surface appearance and
+follows the motion interpolated from neighbouring joint Gaussians.
+% 中文直译：演员的手臂停下后，衣袖仍可能继续摆动。为记录衣袖轮廓与褶皱的变化，我们利用同步采集的多视角图像将演员与戏服一同重建，无需在人体上拟合布料模型。我们采用 DualGS，以一组稀疏的关节高斯跟踪运动，再由一组更密集的表面高斯表达外观，其运动通过对邻近关节高斯的运动进行插值得到。
+
+We divide the 2,109-frame excerpt into temporal segments for parallel
+reconstruction. Section~\ref{sec:disc-sequences} examines how segment length
+affects reconstruction quality. We export one Gaussian model per frame in PLY
+format and apply the DualGS compression pipeline for streaming. During playback,
+viewers can change viewpoint while the sequence retains the timing of the
+original performance.
+% 中文直译：我们将共 2,109 帧的选段按时间分段并行重建，分段长度对重建质量的影响见第~\ref{sec:disc-sequences}~节。我们将每帧的高斯模型导出为 PLY 文件，再通过 DualGS 的压缩流程处理，以便流式传输。回放时，观众可自由切换视角，选段保持原演出的时序。
 
 \subsection{Expressive motion capture and Gaussian avatar reconstruction}
 \label{sec:branch-avatar}
