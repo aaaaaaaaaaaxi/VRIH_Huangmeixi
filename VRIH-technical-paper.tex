@@ -199,23 +199,32 @@ they have just watched on stage demonstrate it.
 \subsection{Volumetric video and dynamic Gaussian reconstruction}
 \label{sec:rw-volumetric}
 
-Volumetric video represents a subject as time-varying three-dimensional content, allowing viewers to
-change position and viewing direction with six degrees of freedom \cite{8,9,10,11}. Early pipelines
-used textured geometry, and subsequent work has addressed content creation for immersive extended
-reality \cite{10}. In virtual and augmented reality, volumetric avatars support close observation
-and active exploration, although occlusion, rapid-motion artifacts, and rendering costs remain
-challenges \cite{11,13}. Volumetric capture has also supported museum narratives \cite{12}.
-% 中文直译：体积视频将主体表示为随时间变化的三维内容，支持六自由度观察。早期流程采用带纹理的几何模型，后续研究拓展至沉浸式扩展现实内容制作。在虚拟和增强现实中，体积化身支持近距离观察与主动探索，同时面临遮挡、快速运动伪影和渲染开销等问题。体积采集也用于博物馆叙事。
-\label{sec:rw-gaussians}
+Research on volumetric video has explored how viewers can choose where to stand
+and what to look at as a recorded event unfolds. Early systems reconstructed
+textured geometry from multiple views to support free-viewpoint playback
+\cite{8,9}. Subsequent work developed production workflows for immersive
+extended reality \cite{10} and explored the use of volumetric recordings
+in storytelling \cite{11}, including museum narratives in augmented reality
+\cite{12}. Studies of volumetric avatars have also examined social presence
+in virtual environments \cite{13}. These applications give viewers six degrees
+of freedom to explore a recorded scene while the action retains its original
+timing. In our virtual theatre, viewers can use this freedom to examine how
+the performer's movements and the folds of the costume change together.
+% 中文直译：体积视频研究探讨了如何让观众在观看录制内容时自主选择观察位置与视线方向。早期系统利用多视角图像重建带纹理的几何模型，以支持自由视点回放。后续研究开发了面向沉浸式扩展现实的内容制作流程，并探索体积影像在叙事中的应用，包括增强现实中的博物馆叙事。另有研究考察了体积化身对虚拟环境中社会临场感的影响。这些应用使观众能够在保留原有动作时序的同时，以六自由度探索录制场景。在本文的虚拟戏台中，观众可借此观察演员的动作与戏服褶皱如何一同变化。
 
-3D Gaussian splatting represents a scene as an explicit set of anisotropic Gaussian primitives and
-supports real-time rendering \cite{3}. Human reconstruction methods broadly follow two approaches.
-Dynamic methods model captured motion over time; frame-wise approaches prioritise fidelity to
-individual captured frames, and DualGS improves robustness under occlusion and fast movement in
-human-centric volumetric video \cite{4}. TaoGS introduces a topology-aware dynamic Gaussian
-representation that separates motion from appearance to support long-range tracking and adaptation
-to topological changes \cite{27}.
-% 中文直译：三维高斯泼溅将场景表示为一组显式的各向异性高斯基元，并支持实时渲染。人体重建方法大体采用两类方案。动态方法对采集动作随时间的变化建模；逐帧方案优先保留单个采集帧的保真度，DualGS则提高了以人为中心的体积视频在遮挡和快速运动条件下的鲁棒性。TaoGS提出一种拓扑感知动态高斯表示，通过分离运动与外观，支持长距离跟踪及对拓扑变化的适应。
+\label{sec:rw-gaussians}
+Reconstructing a moving performer for free-viewpoint playback requires preserving
+visual detail through rapid motion and occlusion while keeping rendering costs low.
+3D Gaussian splatting supports real-time rendering by representing a scene with
+explicit anisotropic Gaussian primitives \cite{3}. For human performance capture,
+DualGS improves tracking under occlusion and fast movement \cite{4}. TaoGS
+separates motion from appearance and adapts the Gaussian representation to
+changes in surface topology during long sequences \cite{27}. These dynamic methods
+use tracking to maintain continuity across frames, whereas independent frame
+reconstruction allows each frame to be optimised for its own visual detail. In our reconstruction of a costumed Huangmei Opera performance, we
+compare frame-wise fidelity across different DualGS segment lengths and inspect
+the resulting sequences for visible discontinuities during playback.
+% 中文直译：为了支持自由视点回放，动态人体重建需要在快速运动和遮挡条件下保留视觉细节，同时控制渲染开销。三维高斯泼溅以显式的各向异性高斯基元表示场景，支持实时渲染。在人体表演采集中，DualGS 提高了遮挡与快速运动条件下的跟踪鲁棒性。TaoGS 将运动与外观分离，使高斯表示能够适应长序列中表面拓扑的变化。这类动态方法通过跨帧跟踪维持时序连贯性，而逐帧独立重建则允许针对每一帧的视觉细节单独优化。针对黄梅戏戏服表演的重建，本文比较不同分段长度下 DualGS 的逐帧重建保真度，并通过回放观察画面是否连贯。
 
 \subsection{Animatable Gaussian digital humans}
 \label{sec:rw-avatar}
