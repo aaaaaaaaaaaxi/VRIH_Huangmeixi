@@ -349,17 +349,24 @@ the same parameter format without retraining the appearance model.
 \subsection{Semantic movement library}
 \label{sec:motion}
 % 语义动作库
-The library groups 28 recordings by their role in conversation or performance
-(Table~\ref{tab:motion}). A label identifies a complete SMPL-X sequence, including
-body pose, hand articulation, facial expression, and jaw pose. The unit of retrieval
-can therefore be a single gesture or a short passage combining several movements.
-The 28 entries include conversational actions as well as opera demonstrations.
-% 中文直译：动作库按照录制内容在对话或表演中的作用对 28 条记录分类（见表）。每个标签指向一条完整的 SMPL-X 序列，包含身体姿态、手部关节运动、面部表情和下颌姿态。检索单元可以是一个手势，也可以是组合多个动作的短选段。28 条记录既包括日常对话动作，也包括戏曲动作示范。
+Of the 41 sequences used for avatar training, we also annotate 28 for retrieval.
+Each entry pairs a movement identifier and a natural-language description with
+a complete SMPL-X sequence. Table~\ref{tab:motion} groups these entries into
+conversational actions, hand gestures, stage steps, and dramatic excerpts.
+% 中文直译：全部 41 条序列均用于训练化身，其中 28 条还经过语义标注，供交互时检索。每个条目将动作编号及其自然语言描述与一条完整的 SMPL-X 序列关联起来。表~\ref{tab:motion}~将这些条目分为日常对话动作、手势、台步和剧情片段四类。
+
+The length of each entry depends on the action it illustrates. For the
+orchid-finger gesture, the fingers take up distinct positions even when the
+wrist barely moves. For \emph{yuanchang} (a circular gliding walk), viewers
+need to see successive foot placements and the path across the stage.
+Retrieving the full recording in each case preserves the timing of the
+performer's hand movements, body poses, and facial expressions.
+% 中文直译：每个条目的时长取决于所示范的动作。以兰花指为例，即使手腕几乎不动，各手指的相对位置也能体现这一手型的特点。对于圆场步，观众则需要观察连续落脚的顺序和演员在舞台上的行进路线。两类动作均以完整录制序列为检索单元，从而保留手部动作、身体姿态与面部表情之间的时序关系。
 
 \begin{table}[H]
   \centering
-  \caption{Movement library for the interactive Gaussian avatar. All 41 recorded sequences were used for avatar training. Of these, 28 also form the retrievable movement library. Each entry retains SMPL-X body, hand, expression, and jaw parameters.}
-% 中文直译：交互式高斯化身的动作库。全部 41 条录制序列均用于化身训练，其中 28 条还用于构建可检索的动作库。每条记录保留 SMPL-X 身体姿态、手部姿态、面部表情及下颌姿态参数。
+  \caption{The 28 recordings available for retrieval, grouped by their role in dialogue and performance.}
+% 中文直译：可检索的 28 条动作记录，按其在对话和表演中的作用分类。
   \label{tab:motion}
   \par\vspace{8pt}
   \small
