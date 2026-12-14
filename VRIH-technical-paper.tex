@@ -656,22 +656,23 @@ and recall its meaning over time.
 \section{Conclusion}
 \label{sec:conclusion}
 
-This paper presents a way to document a costumed Huangmei Opera performance and make
-individual movements available for explanation. Two recordings of the same performer
-serve different purposes. The volumetric sequence preserves the visible relationship
-between movement and costume. The avatar uses recorded SMPL-X sequences to demonstrate
-gestures, footwork, and stylised body movements selected through dialogue.
-% 中文直译：本文介绍了记录黄梅戏戏服表演并按讲解需要调用单个动作的方法。同一演员的两次采集各有用途。体积序列保留身体动作与戏服之间可见的动态关系，化身则利用录制的 SMPL-X 序列演示对话中选定的手势、步法与身段。
+We developed a system that lets viewers explore individual movements after
+watching a Huangmei Opera performance in virtual reality. The system integrates two complementary
+representations of the same performer, a volumetric recording of the costumed
+performance and an animatable Gaussian avatar. The volumetric video preserves how gestures, footwork,
+and costume movements unfold together on stage. After the excerpt ends, viewers can
+ask about a movement they noticed. The system draws on a curated Huangmei Opera
+knowledge base to explain the movement and, when appropriate, uses a semantic label
+to retrieve a separately recorded SMPL-X sequence that drives the avatar.
+% 中文直译：本文开发了一套黄梅戏数字化系统，使观众能够在沉浸式观看演出后进一步探究具体的表演动作。系统将同一位演员身着戏服表演的体积视频与其可驱动高斯化身相结合。体积视频保留了舞台上手势、步法与戏服动态相互配合的过程。选段播放结束后，观众可就演出中注意到的动作提问。系统依据整理后的黄梅戏知识库生成讲解，并在需要示范时，通过语义标签检索演员单独录制的 SMPL-X 动作序列，驱动化身进行示范。
 
-The DualGS comparison illustrates why a reconstruction decision depends on the intended
-use of the record. Independent reconstruction gave the highest mean frame-wise fidelity
-among the three settings for this excerpt, while playback revealed occasional flicker.
-For immersive viewing, a moving sleeve must be considered across time as well as in each
-frame. For interactive explanation, the corresponding design concern is whether a named
-movement can be traced to a specific demonstration by the performer. Together, these
-considerations connect the choice of digital representation to what viewers can observe,
-ask about, and replay.
-% 中文直译：DualGS 分段对比说明，重建方案的选择取决于记录的用途。对于该选段，在三种设置中逐帧独立重建的平均单帧保真度最高，同时回放中可观察到偶发闪烁。沉浸式观看既要考虑单帧中的水袖形态，也要关注其连续运动。对于交互讲解，关键在于能否将某个动作名称追溯到演员的一次具体示范。这两方面共同说明，数字表示的选择关系到观众能够观察、询问和回放哪些内容。
+For example, a viewer who notices the orchid-finger gesture can ask what it conveys
+in the scene and examine how the performer positions the fingers in a separate
+demonstration. Each demonstration remains traceable to a specific motion recording even
+as the explanation varies with the viewer's question. For the digital preservation
+of Huangmei Opera, this approach retains both the dramatic context in which a
+movement appears and the performer's own demonstration of how to execute it.
+% 中文直译：例如，观众在演出中注意到兰花指后，可以询问这一手势在当时的剧情中传达了什么含义，再通过独立示范细看演员各手指的相对位置。讲解内容随观众的提问而变化，每项示范则可追溯至演员单独录制的动作序列。对于黄梅戏的数字化保护，这一设计既保留了具体动作所处的戏剧情境，也保存了演员亲自示范这一动作的过程。
 
 % ===========================================================================
 
