@@ -341,10 +341,10 @@ with pose. The method reduces the model size by removing blendshapes for
 Gaussians whose attributes vary little across poses.
 % 中文直译：我们将全部 41 条序列的图像与对应的 SMPL-X 拟合参数配对，用于训练同一位演员的高斯化身。我们采用经剪枝的局部混合形状，建模身体各部位的外观随姿态发生的变化。对于属性随姿态变化较小的高斯基元，该方法移除其对应的混合形状，以减小模型体积。
 
-At runtime, a custom Unity component applies a selected SMPL-X sequence to the
+At runtime, our in-house Unity plugin applies a selected SMPL-X sequence to the
 trained avatar and renders the movement. This allows us to add recordings in
 the same parameter format without retraining the appearance model.
-% 中文直译：运行时，自定义 Unity 组件将选定的 SMPL-X 序列应用于训练好的化身并渲染动作。由此，新增相同参数格式的动作记录时无需重新训练外观模型。
+% 中文直译：运行时，自研 Unity 插件将选定的 SMPL-X 序列应用于训练好的化身并渲染动作。由此，新增相同参数格式的动作记录时无需重新训练外观模型。
 
 \subsection{Semantic movement library}
 \label{sec:motion}
