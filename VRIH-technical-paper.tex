@@ -324,22 +324,27 @@ viewers can change viewpoint while the sequence retains the timing of the
 original performance.
 % 中文直译：我们将共 2,109 帧的选段按时间分段并行重建，分段长度对重建质量的影响见第~\ref{sec:disc-sequences}~节。我们将每帧的高斯模型导出为 PLY 文件，再通过 DualGS 的压缩流程处理，以便流式传输。回放时，观众可自由切换视角，选段保持原演出的时序。
 
-\subsection{Expressive motion capture and Gaussian avatar reconstruction}
+\subsection{Animatable Gaussian avatar reconstruction}
 \label{sec:branch-avatar}
-% 表达性动作采集与高斯化身重建
-From the second session we estimate SMPL-X parameters for each frame \cite{19,20}.
-Body and hand poses describe the coordination of a step with a gesture. Facial expression
-and jaw parameters record concurrent changes in expression and mouth configuration.
-% 中文直译：我们从第二次采集的数据中逐帧估计 SMPL-X 参数。身体与手部姿态描述步法与手势的配合，面部表情和下颌参数记录同期的表情和口型变化。
+% 可驱动高斯化身重建
 
-We train the Gaussian avatar with pruned local blendshapes \cite{5} using multi-view
-images and corresponding SMPL-X parameters from all 41 sequences recorded in this
-session. We also assign semantic labels to 28 of these sequences and include them
-in the movement library for retrieval during interaction. A custom Unity
-component applies the selected parameter sequence to the trained avatar and renders
-the resulting movement. A new sequence in the same parameter format can therefore
-be added without retraining the appearance model.
-% 中文直译：我们使用此次录制的全部 41 条序列的多视角图像及对应的 SMPL-X 参数，采用剪枝局部混合形状方法训练高斯化身。我们还对其中 28 条序列进行语义标注，并将其纳入动作库，供交互时检索。自定义 Unity 组件将选定的参数序列应用于训练好的化身并渲染动作。因此，新增同一参数格式的序列时无需重新训练外观模型。
+To replay individual demonstrations on demand, we fit SMPL-X to the multi-view
+images from the second session frame by frame \cite{19,20}. Body and hand poses
+describe how the performer coordinates a step with a gesture. Facial expression
+and jaw parameters capture concurrent changes in expression and mouth shape.
+% 中文直译：为按需回放单项示范，我们利用第二次采集的多视角图像逐帧拟合 SMPL-X。身体与手部姿态描述演员如何协调步法与手势，面部表情和下颌参数则记录同期的神情与口型变化。
+
+We pair the images from all 41 sequences with their fitted SMPL-X parameters
+to train a single Gaussian avatar of the performer. We use pruned local
+blendshapes \cite{5} to model how the appearance of each body region changes
+with pose. The method reduces the model size by removing blendshapes for
+Gaussians whose attributes vary little across poses.
+% 中文直译：我们将全部 41 条序列的图像与对应的 SMPL-X 拟合参数配对，用于训练同一位演员的高斯化身。我们采用经剪枝的局部混合形状，建模身体各部位的外观随姿态发生的变化。对于属性随姿态变化较小的高斯基元，该方法移除其对应的混合形状，以减小模型体积。
+
+At runtime, a custom Unity component applies a selected SMPL-X sequence to the
+trained avatar and renders the movement. This allows us to add recordings in
+the same parameter format without retraining the appearance model.
+% 中文直译：运行时，自定义 Unity 组件将选定的 SMPL-X 序列应用于训练好的化身并渲染动作。由此，新增相同参数格式的动作记录时无需重新训练外观模型。
 
 \subsection{Semantic movement library}
 \label{sec:motion}
