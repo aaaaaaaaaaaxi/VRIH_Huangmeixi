@@ -417,24 +417,26 @@ identifier links this newly generated explanation to a demonstration recorded
 by the performer during the second capture session.
 % 中文直译：Qwen3-TTS 使用基于演员授权语音样本训练的个性化语音模型合成讲解语音。需要示范时，动作编号将本轮生成的讲解与演员在第二次采集中录制的示范关联起来。
 
-\subsection{Runtime integration and deployment}
+\subsection{System integration and deployment}
 \label{sec:impl-runtime}
-% 运行时集成与部署
-We implemented the client in Unity 2022.3.62f3c1 on a workstation with an NVIDIA RTX A5000
-GPU (24~GB) connected to a tethered Meta Quest 3. For volumetric viewing, DynGSplat-Unity
-streams and renders the compressed DualGS sequence on the workstation \cite{4}. The recorded
-excerpt contains 2,109 frames and plays at 22~fps. This value describes the playback rate of the source sequence.
-% 中文直译：客户端采用 Unity 2022.3.62f3c1 实现，运行于配备 NVIDIA RTX A5000（24 GB 显存）的工作站，通过有线连接使用 Meta Quest 3。体积观看时，DynGSplat-Unity 在工作站上流式加载并渲染压缩后的 DualGS 序列。该选段共 2,109 帧，以每秒 22 帧回放，该数值指源序列的播放速率。
+% 系统集成与部署
 
-In the proposed playback sequence, the volumetric video and its soundtrack stop at the
-end of the excerpt. During the subsequent dialogue, the Unity client communicates with
-the cloud backend over WebSocket. The backend handles
-speech recognition, knowledge retrieval, response generation, and speech synthesis.
-It returns the synthesised audio and, when applicable, a motion label. The client resolves
-the label against the local movement library, loads the corresponding SMPL-X sequence,
-and coordinates avatar animation with audio playback. Only the label is needed to select
-a stored movement, so the backend need not transmit pose parameters for every frame.
-% 中文直译：在本文设计的播放流程中，选段结束时，体积视频及其原声停止播放。随后的对话阶段，Unity 客户端通过 WebSocket 与云端后端通信。后端负责语音识别、知识检索、回答生成和语音合成，返回合成音频，并在需要时附上动作标签。客户端根据标签查询本地动作库，加载对应的 SMPL-X 序列，协调化身动画与音频播放。选取已存储的动作只需传递标签，因此后端无需逐帧传输姿态参数。
+We implemented the client in Unity 2022.3.62f3c1 on a workstation with an
+NVIDIA RTX A5000 GPU (24~GB) connected to a tethered Meta Quest 3. During
+viewing, DynGSplat-Unity streams and renders the compressed DualGS sequence on
+the workstation \cite{4}. The source sequence plays at 22~fps. The volumetric
+video and its original soundtrack end before the client enters dialogue mode.
+% 中文直译：客户端采用 Unity 2022.3.62f3c1 实现，运行于配备 NVIDIA RTX A5000（24 GB 显存）的工作站，工作站通过有线方式连接 Meta Quest 3。观看阶段，DynGSplat-Unity 在工作站上流式加载并渲染压缩后的 DualGS 序列。源序列的播放速率为每秒 22 帧。体积视频及其原声播放结束后，客户端进入对话模式。
+
+During dialogue, the Unity client communicates with the cloud backend over
+WebSocket. The backend runs the speech and language processing described in
+Section~\ref{sec:runtime} and returns synthesised audio with an optional
+movement identifier. When the client receives an identifier, it loads the
+corresponding SMPL-X sequence from the local library and coordinates avatar
+animation with audio playback. Storing the recordings locally allows the
+backend to request an entire demonstration without transmitting pose
+parameters for each frame.
+% 中文直译：对话阶段，Unity 客户端通过 WebSocket 与云端后端通信。后端执行第~\ref{sec:runtime}~节所述的语音与语言处理流程，返回合成音频，并在需要时附上动作编号。客户端收到编号后，从本地动作库加载相应的 SMPL-X 序列，协调化身动画与语音播放。由于录制序列保存在本地，后端只需发送动作编号即可调用完整示范，无需逐帧传输姿态参数。
 
 % ===========================================================================
 
