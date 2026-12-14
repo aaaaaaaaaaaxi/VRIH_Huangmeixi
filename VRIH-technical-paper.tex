@@ -160,7 +160,7 @@ We make three contributions.
 performance with an animatable Gaussian avatar of the same performer. We document
 the capture, reconstruction, compression, and deployment decisions and examine how
 segment length affects frame-wise fidelity in DualGS
-(Sections~\ref{sec:method}--\ref{sec:impl} and~\ref{sec:challenges}).
+(Sections~\ref{sec:method} and~\ref{sec:challenges}).
 % 中文直译：双表示框架将戏服表演的体积记录与同一演员的可驱动高斯化身相结合。本文说明采集、重建、压缩与部署中的设计选择，并考察分段长度对 DualGS 逐帧保真度的影响。
 \item A dedicated 32-view capture workflow and semantic movement library make
 recorded gestures, steps, and dramatic passages independently retrievable. Each SMPL-X
@@ -240,56 +240,26 @@ a request for a hand gesture. This makes the correspondence between terms and re
 a design concern shared by the dialogue and animation components.
 % 中文直译：对话式虚拟人支持观众主动提问。大语言模型可生成开放式回答并配合相关动作，检索增强生成提供资料依据，语音识别和合成支持口语交互。在本系统中，动作名称还须指向特定记录。例如，圆场步与手势需要调用不同序列。因此，术语与记录之间的对应关系是对话和动画模块共同面对的设计问题。
 
-\section{System design}
+\section{Method}
 \label{sec:method}
-% 系统设计
+% 方法
 
-\subsection{Embodied characteristics of Huangmei Opera}
-% 黄梅戏的具身特点
-A gesture can be described at several scales. In an orchid-finger gesture, the relationship
-between the fingers matters even if the wrist barely moves. In a circular gliding walk
-(\emph{yuanchang}), a single pose omits the sequence of foot placements and the path across
-the stage. At the scale of a costumed performance, the changing contours of a sleeve reveal
-motion beyond the reach of a skeletal description. These examples guide what we record
-and how we make the resulting material accessible.
-% 中文直译：戏曲动作可以从不同尺度描述。以兰花指为例，即使手腕几乎不动，手指之间的相对位置依然重要。对于圆场步，单一姿态无法呈现落脚顺序和舞台上的移动轨迹。在戏服表演层面，衣袖轮廓的变化呈现出骨骼描述难以涵盖的运动。这些例子决定了系统记录哪些内容以及如何调用这些记录。
-
-\subsection{Design requirements}
-% 设计需求
-\textbf{R1. Preserve the visual context of movement.} Viewers should be able to change
-viewpoint while observing the relationship between the actor's movements and the changing
-silhouette, folds, and occlusions of the costume.
-% 中文直译：R1 保留动作的视觉语境。观众应能切换视角，观察演员动作与戏服轮廓、褶皱和遮挡变化的关系。
-
-\textbf{R2. Replay coordinated movements on demand.} Each demonstration should be individually
-addressable and retain the timing of body pose, hand articulation, and facial expression
-within the recorded sequence.
-% 中文直译：R2 按需复现协调动作。每条示范应能独立调用，并保留身体姿态、手部关节运动与面部表情在录制序列中的时序关系。
-
-\textbf{R3. Connect explanations to recorded examples.} The system should answer general
-questions about Huangmei Opera and select a corresponding demonstration when a viewer asks
-about a movement represented in the library.
-% 中文直译：R3 将讲解与录制示例关联。系统应能回答黄梅戏一般性问题，并在观众询问动作库所涵盖的动作时选取相应示范。
-
-\subsection{Dual-representation framework}
+\subsection{System overview}
 \label{sec:overview}
-% 双表示框架
-The system uses two recordings of the same performer. A volumetric sequence retains
-the staged event (R1). A Gaussian avatar replays movements recorded separately in
-training attire (R2). The dialogue component selects examples from the second recording
-by semantic label (R3). The two representations share the performer's identity without
-requiring frame-level alignment between sessions.
-% 中文直译：系统采用同一演员的两次采集记录。体积序列保留舞台演出（R1），高斯化身复现演员身着训练服单独录制的动作（R2），对话模块通过语义标签从第二次采集中选择示例（R3）。两种表示共享演员身份，无需在两次采集之间进行逐帧对齐。
+% 系统概述
+
+The system presents a Huangmei Opera excerpt in two stages. Viewers first watch
+the costumed performance as a volumetric video. They can change viewpoint to
+observe how the performer's gestures alter the silhouette and folds of the costume.
+After the excerpt ends, viewers can ask a Gaussian avatar of the same performer
+about Huangmei Opera and request demonstrations of individual movements.
+% 中文直译：系统分两个阶段呈现黄梅戏选段。观众首先观看演员身着戏服表演的体积视频，可切换视角，观察戏服轮廓和褶皱如何随演员的动作变化。选段播放结束后，观众可向同一位演员的高斯化身询问黄梅戏相关知识，并请求示范具体动作。
 
 Fig.~\ref{fig:overview} shows the virtual reconstruction of the Yuqingtang opera stage
 in Qimen County, Huangshan, Anhui Province. This Qing-dynasty ancestral-hall stage hosted
-local opera and community activities \cite{6}. The environment supports both planar and
-volumetric video. The interaction design presented here uses volumetric video in the first
-stage so that viewers can change viewpoint to observe the performer's gestures and costume
-movements. Once the excerpt ends, viewers enter a dialogue with the Gaussian avatar.
-They can ask about the performance they have just seen and request a demonstration of
-a particular gesture or step.
-% 中文直译：图中展示了安徽省黄山市祁门县余庆堂戏台的虚拟重建场景。这座清代祠堂戏台曾用于地方戏曲演出和社区活动。该环境支持平面视频和体积视频。本文采用两阶段交互设计。观众首先观看体积视频，可切换视角观察演员的手势与戏服动态。选段播放结束后，观众进入与高斯化身对话的阶段，可就刚才的表演提问，并请求示范具体手势或步法。
+local opera and community activities \cite{6}. The virtual stage supports both planar
+and volumetric video. We use the volumetric mode for the viewing stage.
+% 中文直译：图中展示了安徽省黄山市祁门县余庆堂戏台的虚拟重建场景。这座清代祠堂戏台曾用于地方戏曲演出和社区活动。虚拟戏台支持平面视频和体积视频两种呈现方式，本文在观看阶段采用体积视频。
 
 \begin{figure}[H]
   \centering
@@ -299,22 +269,22 @@ a particular gesture or step.
   \label{fig:overview}
 \end{figure}
 
-Fig.~\ref{fig:pipeline} distinguishes offline reconstruction from runtime interaction.
-The two capture sessions supply the visual representations. During a conversation,
-a motion label links the generated explanation to an existing recording.
-% 中文直译：图中区分了离线重建与运行时交互。两次采集提供两种视觉表示。对话过程中，动作标签将生成的讲解与已有动作记录关联起来。
+Fig.~\ref{fig:pipeline} shows how two offline reconstruction pipelines support
+this interaction. We use DualGS to reconstruct the costumed performance as a
+continuous sequence (a). From a separate recording session with the same performer
+in training attire, we build an animatable Gaussian avatar and a library of
+individually retrievable movements (b). During dialogue in Unity (c), the system
+uses the viewer's question to select a relevant demonstration by its semantic
+label. This link requires no frame-level alignment between the two recordings.
+% 中文直译：图中展示了两条离线重建流程如何支持上述交互。我们采用 DualGS 将戏服表演重建为连续的体积序列（a），再利用同一位演员身着训练服独立录制的素材，构建可驱动高斯化身和可逐条检索的动作库（b）。在 Unity 的对话阶段（c），系统根据观众的问题，通过语义标签选取相关示范。两次采集的记录无需逐帧对齐。
 
 \begin{figure}[!t]
   \centering
   \includegraphics[width=\textwidth]{Figure_2.pdf}
-  \caption{Preserving and communicating embodied Huangmei Opera through complementary technologies. DualGS reconstructs a 32-view costumed performance. Dedicated 32-view recordings of gestures, footwork, and stylised body movements provide expressive SMPL-X sequences for the Gaussian avatar and movement library. Knowledge-grounded interaction connects explanations with recorded demonstrations in Unity.}
-% 中文直译：通过互补技术保留与传达具身黄梅戏。DualGS重建32视角戏服表演。专门录制的手势、步法和身段32视角录像为高斯化身和动作库提供富表现力的SMPL-X序列。知识支撑的交互在Unity中连接讲解与录制演示。
+  \caption{System pipeline. (a) Volumetric reconstruction of the stage performance. (b) Gaussian avatar training and construction of the SMPL-X movement library. (c) Volumetric viewing followed by dialogue and optional movement demonstrations in Unity.}
+% 中文直译：系统流程。（a）舞台表演的体积重建。（b）高斯化身训练与 SMPL-X 动作库构建。（c）在 Unity 中先观看体积视频，再进行对话并按需观看动作示范。
   \label{fig:pipeline}
 \end{figure}
-
-\section{System implementation}
-\label{sec:impl}
-% 系统实现
 
 \subsection{Multi-view performance capture}
 \label{sec:capture}
