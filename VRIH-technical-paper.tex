@@ -203,10 +203,8 @@ change position and viewing direction with six degrees of freedom \cite{8,9,10,1
 used textured geometry, and subsequent work has addressed content creation for immersive extended
 reality \cite{10}. In virtual and augmented reality, volumetric avatars support close observation
 and active exploration, although occlusion, rapid-motion artifacts, and rendering costs remain
-challenges \cite{11,13}. Volumetric capture has also supported museum narratives \cite{12}. For opera, viewpoint
-control lets viewers inspect how a sleeve crosses the body or how a step changes the
-performer's position on stage.
-% 中文直译：体积视频将主体表示为随时间变化的三维内容，支持六自由度观察。早期流程采用带纹理的几何模型，后续研究拓展至沉浸式扩展现实内容制作。在虚拟和增强现实中，体积化身支持近距离观察与主动探索，同时面临遮挡、快速运动伪影和渲染开销等问题。体积采集也用于博物馆叙事。在戏曲中，观众可通过切换视角观察衣袖如何掠过身体，或台步如何改变演员在舞台上的位置。
+challenges \cite{11,13}. Volumetric capture has also supported museum narratives \cite{12}.
+% 中文直译：体积视频将主体表示为随时间变化的三维内容，支持六自由度观察。早期流程采用带纹理的几何模型，后续研究拓展至沉浸式扩展现实内容制作。在虚拟和增强现实中，体积化身支持近距离观察与主动探索，同时面临遮挡、快速运动伪影和渲染开销等问题。体积采集也用于博物馆叙事。
 \label{sec:rw-gaussians}
 
 3D Gaussian splatting represents a scene as an explicit set of anisotropic Gaussian primitives and
@@ -228,11 +226,6 @@ detailed facial expressions \cite{18}, and pruned local blendshapes compress mob
 real-time use on headset hardware \cite{5}. Expressive body animation commonly uses parameters from
 models such as SMPL-X, which jointly represents the body, hands, and face \cite{19,20}.
 % 中文直译：另一方面，可动画方法将外观绑定到参数化身体模型，以支持新动作。GaussianAvatar从单段视频重建可动画模型，SplattingAvatar将高斯嵌入网格以实现实时动画，DEGAS结合全身动作与精细面部表情，剪枝局部混合形状则压缩移动化身以支持头显硬件上的实时使用。富有表现力的身体动画通常采用SMPL-X等模型的参数，这类模型联合表示身体、双手和面部。
-
-For a demonstration library, the useful distinction is between a performer's learned
-appearance and the motion parameters supplied at playback. A single appearance model can
-present multiple recorded movements, each selected by name.
-% 中文直译：对于动作示范库，关键在于区分学习得到的演员外观和回放时输入的运动参数。一个外观模型可呈现多个能按名称调用的录制动作。
 
 \subsection{Conversational virtual humans with grounded knowledge}
 \label{sec:rw-dialogue}
