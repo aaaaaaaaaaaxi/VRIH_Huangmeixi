@@ -286,9 +286,9 @@ label. This link requires no frame-level alignment between the two recordings.
   \label{fig:pipeline}
 \end{figure}
 
-\subsection{Multi-view performance capture}
+\subsection{Multi-view capture and foreground extraction}
 \label{sec:capture}
-% 多视角表演采集
+% 多视角采集与前景提取
 A professional Huangmei Opera performer took part in two 32-view recording sessions.
 For the first session, the performer wore full stage costume and performed the passage
 known by its opening line, \emph{Wei jiu Li Lang li jia yuan}, from
@@ -297,6 +297,13 @@ together throughout the excerpt. In the second session, the performer wore train
 to reduce occlusion of the body during pose estimation. We recorded training poses,
 conversational actions, individual opera movements, and short dramatic excerpts.
 % 中文直译：一位黄梅戏专业演员参加了两次 32 视角采集。第一次，演员身着全套戏服，表演《女驸马》中以“为救李郎离家园”开头的选段。同步视角记录了整个选段中演员与戏服的共同运动。第二次，演员身着训练服，以减少姿态估计时的身体遮挡。采集内容包括训练姿态、日常对话动作、单项戏曲动作和剧情片段。
+
+To separate the performer from the recording background, we manually outlined
+the foreground in the first frame to create an initial mask. We supplied this mask
+to MatAnyone~2 \cite{28}, which estimated an alpha matte for each subsequent frame.
+We used the resulting mattes to extract the performer and clothing from the
+multi-view recordings before reconstruction.
+% 中文直译：为将演员与采集背景分离，我们在首帧手动勾勒前景轮廓，得到初始掩膜。随后以该掩膜为输入，使用 MatAnyone 2 估计后续各帧的透明度蒙版（alpha matte）。重建前，我们利用这些蒙版从多视角视频中提取演员及其服饰。
 
 \subsection{Volumetric performance reconstruction}
 \label{sec:branch-volumetric}
@@ -748,6 +755,9 @@ available. The performer image data and the voice model are subject to authorisa
 
 \bibitem{27}Jiang Y, Guo C, Wu Y, et al. Topology-aware optimization of Gaussian primitives for human-centric volumetric videos. In: Proceedings of the SIGGRAPH Asia 2025 Conference Papers, 2025. ACM.\\
 \url{DOI: 10.1145/3757377.3763975}
+
+\bibitem{28}Yang P, Zhou S, Hao K, Tao Q. MatAnyone 2: Scaling video matting via a learned quality evaluator. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2026.\\
+\url{https://pq-yang.github.io/projects/MatAnyone2/}
 
 \end{thebibliography}
 
