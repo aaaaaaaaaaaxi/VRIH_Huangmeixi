@@ -38,10 +38,10 @@
 \ensubject{Computer Graphics Techniques}
 \ArticleType{Article}
 
-\title{Integrating Complementary Digital Human Representations to Preserve and Communicate
-the Embodied Characteristics of Huangmei Opera}
+\title{Documenting Embodied Cultural Knowledge in Huangmei Opera
+with Complementary Digital Human Representations}
 {Complementary Digital Human Representations for Huangmei Opera}
-% 中文直译：通过整合互补的数字人表示保护与传达黄梅戏的具身特点。短标题：面向黄梅戏的互补数字人表示。
+% 中文直译：利用互补的数字人表示记录黄梅戏中的具身文化知识。短标题：面向黄梅戏的互补数字人表示。
 
 \author[1]{[Given Name Family]}{[corresponding.author@example.edu.cn]}
 \runhead{\textit{Virtual Reality \& Intelligent Hardware}}
@@ -55,9 +55,9 @@ the Embodied Characteristics of Huangmei Opera}
 % 摘要（<= 250 词）与关键词（1-7 个）
 % ===========================================================================
 \abstract{{\bf Abstract:} In Huangmei Opera, cultural meaning is conveyed through the coordinated
-movement of the body, hands, face, and costume. Digitally preserving these embodied characteristics
-requires recording the performance as it unfolds on stage and providing a way to demonstrate
-individual movements and explain their cultural significance. Volumetric video can reproduce intricate costume
+movement of the body, hands, face, and costume. Documenting
+this embodied cultural knowledge involves showing both how a movement unfolds in a scene
+and how the performer executes it. Volumetric video can reproduce intricate costume
 dynamics but offers limited support for demonstrating individual gestures or steps on demand. Animatable
 digital humans provide such flexibility, yet struggle to reproduce the complex deformation of
 loose stage costumes. We present VolOpera, a system that addresses these complementary requirements
@@ -76,7 +76,7 @@ with interactive explanations and demonstrations of individual movements. By pre
 the same performer, VolOpera enables future viewers to examine how the performer coordinates
 gestures, footwork, and body movements and to explore the cultural significance of these movements
 in Huangmei Opera.}
-% 中文直译：在黄梅戏中，演员通过身体、双手、面部与戏服的协调运动传达文化含义。为保护这些具身特点，数字化系统既要记录舞台表演的动态过程，也要能够示范具体动作并阐释其文化意涵。体积视频能够再现复杂的戏服动态，但难以按需单独示范特定手势或步法。可驱动数字人具备这种灵活性，却难以再现宽松戏服的复杂形变。本文提出VolOpera，通过同一位表演者的两种高斯表示满足这两项互补需求。系统通过32视角采集和四维高斯重建记录戏服表演，保留身体动作与戏服动态之间的可见关系。在另一次独立采集中，同一位表演者身着训练服，示范手势、步法与身段。我们从 32 个视角同步采集的图像中提取 SMPL-X 动作序列，并结合这些序列及其对应的多视角图像重建可驱动的高斯化身。针对观众提出的黄梅戏相关问题，大语言模型 Qwen3.7 依据从黄梅戏知识库中检索到的资料生成讲解。需要动作示范时，系统从动作库中检索相应的动作序列，驱动高斯化身进行示范。该动作库收录了 28 条经过语义标注的录制动作序列。由此，VolOpera 将舞台表演的沉浸式观看与具体表演动作的交互式讲解和示范相结合。VolOpera 保存了舞台表演及同一演员单独录制的动作示范，使后来的观众能够考察演员在表演中如何协调手势、步法与身段，并探究这些动作在黄梅戏中的文化意涵。
+% 中文直译：在黄梅戏中，演员通过身体、双手、面部与戏服的协调运动传达文化含义。为了记录黄梅戏中蕴含的具身文化知识，既要呈现动作在剧情中的展开过程，也要展示演员如何完成动作。体积视频能够再现复杂的戏服动态，但难以按需单独示范特定手势或步法。可驱动数字人具备这种灵活性，却难以再现宽松戏服的复杂形变。本文提出VolOpera，通过同一位表演者的两种高斯表示满足这两项互补需求。系统通过32视角采集和四维高斯重建记录戏服表演，保留身体动作与戏服动态之间的可见关系。在另一次独立采集中，同一位表演者身着训练服，示范手势、步法与身段。我们从 32 个视角同步采集的图像中提取 SMPL-X 动作序列，并结合这些序列及其对应的多视角图像重建可驱动的高斯化身。针对观众提出的黄梅戏相关问题，大语言模型 Qwen3.7 依据从黄梅戏知识库中检索到的资料生成讲解。需要动作示范时，系统从动作库中检索相应的动作序列，驱动高斯化身进行示范。该动作库收录了 28 条经过语义标注的录制动作序列。由此，VolOpera 将舞台表演的沉浸式观看与具体表演动作的交互式讲解和示范相结合。VolOpera 保存了舞台表演及同一演员单独录制的动作示范，使后来的观众能够考察演员在表演中如何协调手势、步法与身段，并探究这些动作在黄梅戏中的文化意涵。
 
 \keywords{{\bf Keywords:} 3D Gaussian splatting; volumetric video; digital human; Chinese opera; intangible cultural heritage; virtual reality}
 % 中文直译：关键词：三维高斯泼溅；体积视频；数字人；中国戏曲；非物质文化遗产；虚拟现实。
@@ -99,11 +99,14 @@ to the path an actor traces across the stage.
 As a form of intangible cultural heritage, Chinese opera draws on knowledge and skills
 transmitted across generations and continually recreated through practice \cite{1}.
 Huangmei Opera, a regional form centred on Anhui and Hubei, was included in China's
-first national list of intangible cultural heritage in 2006 \cite{2}. Its performers
-coordinate gestures, footwork, stylised body movements, and facial expressions with
-singing and spoken delivery. The movement of the costume can extend a gesture
-beyond the outline of the performer's body.
-% 中文直译：作为非物质文化遗产，中国戏曲所依托的知识与技能在代际传承中延续，并在实践中不断得到再创造。黄梅戏是主要流行于安徽和湖北的地方剧种，于 2006 年列入中国首批国家级非物质文化遗产名录。黄梅戏演员在表演中将手势、步法、身段和面部表情与唱念相配合。戏服随身体摆动，使动作的视觉表现延伸至演员的身体轮廓之外。
+first national list of intangible cultural heritage in 2006 \cite{2}. Taylor describes how
+gestures, speech, movement, dance, and song transmit cultural memory \cite{taylor}.
+Huangmei Opera brings these practices together as performers coordinate hand gestures,
+spoken dialogue, stylised body movements, dance steps, and singing to portray characters.
+We use \emph{embodied cultural knowledge} to refer to the practical knowledge performers
+acquire and pass on through bodily practice, including how to time a gesture to a sung
+phrase or vary a step to express a character's emotions.
+% 中文直译：作为非物质文化遗产，中国戏曲所依托的知识与技能在代际传承中延续，并在实践中不断得到再创造。黄梅戏是主要流行于安徽和湖北的地方剧种，于 2006 年列入中国首批国家级非物质文化遗产名录。基于 Taylor（2003）关于具身文化记忆的论述，本文将具身文化知识理解为通过身体实践得以实现和传递的知识。在黄梅戏中，这类知识体现于程式化手势、台步、身体姿态及其与唱腔的协调之中。这些身体实践参与了角色塑造、情感传达和叙事意义的建构。
 
 A water-sleeve gesture illustrates the demands of \emph{representational fidelity}.
 Even a slight shift of the arm can set the sleeve in motion. As the fabric unfolds,
@@ -113,7 +116,7 @@ the gesture its direction, while facial expression and mouth movements accompany
 the sung line. Recording limb trajectories alone would omit the changing folds of
 the sleeve, the configuration of the fingers, and their timing relative to the rest
 of the performance.
-% 中文直译：水袖动作体现了戏曲数字化对再现保真度的要求。手臂位置的细微变化就能带动水袖。衣袖展开时，布料的运动勾勒出手势的幅度，同时可能短暂遮住发起动作的手。落脚位置与躯干转向决定手势的方向，面部表情与口型变化则与唱词相伴。仅记录四肢运动轨迹，会遗漏水袖褶皱的变化、手指构型以及这些细节与整体表演之间的时序关系。
+% 中文直译：基于三维高斯泼溅（3DGS）重建的高斯体积视频使观众能够从多个视角观察黄梅戏演员的身体实践。以水袖动作为例，观众可以从正面观察演员如何协调台步、转身与挥臂动作，再从侧面细看手臂的起落如何带动水袖展开、翻转与回落。高斯体积视频能够以较高的视觉保真度再现水袖轮廓和布料褶皱的细微变化。
 
 Even a visually faithful recording can leave the meaning of a gesture open to
 interpretation. Viewers observing the orchid-finger gesture (\emph{lanhuazhi}),
@@ -121,7 +124,7 @@ a distinctive hand shape in Chinese opera, can examine each finger from several
 angles and still wonder what the gesture conveys in the scene and why the performer
 uses it at that particular moment. \emph{Interactivity} allows viewers to ask for
 an explanation grounded in the dramatic context and a demonstration of the gesture.
-% 中文直译：即使影像忠实再现了动作，观众仍可能难以理解其含义。以戏曲中独特的手型兰花指为例，观众可以从多个角度看清每根手指的位置，却未必理解这一手势在当前情境中传达了什么含义，以及演员为何在此刻使用它。交互性使观众能够请求结合剧情的讲解和相应的动作示范。
+% 中文直译：即使体积视频忠实再现了表演，观众仍可能难以理解其含义。以戏曲中独特的手型兰花指为例，观众可以从多个角度看清每根手指的位置，却未必理解这一手势在当前情境中传达了什么含义，以及演员为何在此刻使用它。交互性使观众能够请求结合剧情的讲解和相应的动作示范。
 
 We therefore present a system that integrates two complementary digital human
 representations to connect a recorded Huangmei Opera performance with
@@ -192,9 +195,7 @@ effects in a scene featuring volumetrically captured performers \cite{14}. Other
 storytelling in virtual reality to place opera performances in their historical and material
 contexts \cite{15}. These studies illustrate how volumetric capture
 and interactive presentation can bring opera performances into virtual environments.
-We further examine how viewers can request a movement by name and see the performer
-they have just watched on stage demonstrate it.
-% 中文直译：中国戏曲数字化呈现的相关研究探讨了如何再现舞台表演、促进观众参与并传达演出所处的文化语境。其中，昆曲研究比较了体积重建、平面视频与动作捕捉驱动的网格角色，体积重建在视觉体验、沉浸感、文化理解和参与动机方面获得了更高评分。粤剧项目将演员的体积影像引入交互场景，参与者可通过演唱和手势控制点云效果。另有研究通过虚拟现实中的情境叙事，将戏曲表演置于其历史与物质文化语境中。这些工作展示了如何利用体积采集与交互呈现将戏曲演出引入虚拟环境。本文进一步探讨观众如何按动作名称请求示范，并观看刚才登台的同一位演员演示该动作。
+% 中文直译：中国戏曲数字化呈现的相关研究探讨了如何再现舞台表演、促进观众参与并传达演出所处的文化语境。其中，昆曲研究比较了体积重建、平面视频与动作捕捉驱动的网格角色，体积重建在视觉体验、沉浸感、文化理解和参与动机方面获得了更高评分。粤剧项目将演员的体积影像引入交互场景，参与者可通过演唱和手势控制点云效果。另有研究通过虚拟现实中的情境叙事，将戏曲表演置于其历史与物质文化语境中。这些工作展示了如何利用体积采集与交互呈现将戏曲演出引入虚拟环境。
 
 \subsection{Volumetric video and dynamic Gaussian reconstruction}
 \label{sec:rw-volumetric}
@@ -208,9 +209,8 @@ in storytelling \cite{11}, including museum narratives in augmented reality
 \cite{12}. Studies of volumetric avatars have also examined social presence
 in virtual environments \cite{13}. These applications give viewers six degrees
 of freedom to explore a recorded scene while the action retains its original
-timing. In our virtual theatre, viewers can use this freedom to examine how
-the performer's movements and the folds of the costume change together.
-% 中文直译：体积视频研究探讨了如何让观众在观看录制内容时自主选择观察位置与视线方向。早期系统利用多视角图像重建带纹理的几何模型，以支持自由视点回放。后续研究开发了面向沉浸式扩展现实的内容制作流程，并探索体积影像在叙事中的应用，包括增强现实中的博物馆叙事。另有研究考察了体积化身对虚拟环境中社会临场感的影响。这些应用使观众能够在保留原有动作时序的同时，以六自由度探索录制场景。在本文的虚拟戏台中，观众可借此观察演员的动作与戏服褶皱如何一同变化。
+timing.
+% 中文直译：体积视频研究探讨了如何让观众在观看录制内容时自主选择观察位置与视线方向。早期系统利用多视角图像重建带纹理的几何模型，以支持自由视点回放。后续研究开发了面向沉浸式扩展现实的内容制作流程，并探索体积影像在叙事中的应用，包括增强现实中的博物馆叙事。另有研究考察了体积化身对虚拟环境中社会临场感的影响。这些应用使观众能够在保留原有动作时序的同时，以六自由度探索录制场景。
 
 \label{sec:rw-gaussians}
 Reconstructing a moving performer for free-viewpoint playback requires preserving
@@ -221,10 +221,8 @@ DualGS improves tracking under occlusion and fast movement \cite{4}. TaoGS
 separates motion from appearance and adapts the Gaussian representation to
 changes in surface topology during long sequences \cite{27}. These dynamic methods
 use tracking to maintain continuity across frames, whereas independent frame
-reconstruction allows each frame to be optimised for its own visual detail. In our reconstruction of a costumed Huangmei Opera performance, we
-compare frame-wise fidelity across different DualGS segment lengths and inspect
-the resulting sequences for visible discontinuities during playback.
-% 中文直译：为了支持自由视点回放，动态人体重建需要在快速运动和遮挡条件下保留视觉细节，同时控制渲染开销。三维高斯泼溅以显式的各向异性高斯基元表示场景，支持实时渲染。在人体表演采集中，DualGS 提高了遮挡与快速运动条件下的跟踪鲁棒性。TaoGS 将运动与外观分离，使高斯表示能够适应长序列中表面拓扑的变化。这类动态方法通过跨帧跟踪维持时序连贯性，而逐帧独立重建则允许针对每一帧的视觉细节单独优化。针对黄梅戏戏服表演的重建，本文比较不同分段长度下 DualGS 的逐帧重建保真度，并通过回放观察画面是否连贯。
+reconstruction allows each frame to be optimised for its own visual detail.
+% 中文直译：为了支持自由视点回放，动态人体重建需要在快速运动和遮挡条件下保留视觉细节，同时控制渲染开销。三维高斯泼溅以显式的各向异性高斯基元表示场景，支持实时渲染。在人体表演采集中，DualGS 提高了遮挡与快速运动条件下的跟踪鲁棒性。TaoGS 将运动与外观分离，使高斯表示能够适应长序列中表面拓扑的变化。这类动态方法通过跨帧跟踪维持时序连贯性，而逐帧独立重建则允许针对每一帧的视觉细节单独优化。
 
 \subsection{Animatable Gaussian digital humans}
 \label{sec:rw-avatar}
@@ -237,10 +235,8 @@ full-body motion with detailed facial expressions \cite{18}. Pruned local
 blendshapes reduce the computational cost of animating Gaussian avatars on
 mobile headsets \cite{5}. Together, these studies show how Gaussian avatars
 can reproduce expressive movements within the rendering constraints of
-interactive applications. For Huangmei Opera demonstrations, we use SMPL-X
-\cite{19,20} to drive the avatar's body, hands, and face together, preserving
-the timing of a performer's gestures and expressions relative to each step.
-% 中文直译：可驱动数字人研究的一项关键挑战是如何在不同姿态和表情下保留演员的外观特征。GaussianAvatar 从单段视频重建可驱动人体模型，SplattingAvatar 将高斯基元嵌入可变形网格以实现实时动画。DEGAS 将全身动作与精细的面部表情相结合。经剪枝的局部混合形状则降低了移动头显上驱动高斯化身的计算开销。这些工作展示了如何在满足交互应用实时渲染需求的同时，保留动作与表情的细节。在黄梅戏动作示范中，本文采用 SMPL-X 联合驱动化身的身体、双手与面部，保留演员的手势、表情与步法之间的时序关系。
+interactive applications.
+% 中文直译：可驱动数字人研究的一项关键挑战是如何在不同姿态和表情下保留演员的外观特征。GaussianAvatar 从单段视频重建可驱动人体模型，SplattingAvatar 将高斯基元嵌入可变形网格以实现实时动画。DEGAS 将全身动作与精细的面部表情相结合。经剪枝的局部混合形状则降低了移动头显上驱动高斯化身的计算开销。这些工作展示了如何在满足交互应用实时渲染需求的同时，保留动作与表情的细节。
 
 \subsection{Conversational virtual humans with grounded knowledge}
 \label{sec:rw-dialogue}
@@ -253,12 +249,8 @@ generation draws on relevant source material to inform an answer \cite{21},
 while speech recognition with FunASR \cite{22,23} and speech synthesis with
 Qwen3-TTS \cite{25} support spoken exchanges. Together, these approaches
 allow a virtual human to explain a topic using selected sources and accompany
-the explanation with a relevant action. In our system, the action must also
-correspond to a particular recording by the performer. For example, when a
-viewer asks how to perform \emph{yuanchang}, the system can use the movement
-name to retrieve the performer's recorded demonstration of the circular
-gliding walk.
-% 中文直译：对话式虚拟人使观众能够通过提问引导文化讲解的内容。在虚拟现实历史教学中，研究者利用大语言模型让虚拟教学代理切换角色并选择符合对话情境的动作。检索增强生成利用相关资料为回答提供依据，FunASR 语音识别与 Qwen3-TTS 语音合成则支持语音交流。结合这些方法，虚拟人可以依据选定的资料讲解观众关心的内容，并配合相关动作。在本文的系统中，所选动作还需要对应到演员本人的一条具体录制序列。例如，当观众询问圆场步如何走时，系统可根据动作名称检索该演员录制的圆场步示范。
+the explanation with a relevant action.
+% 中文直译：对话式虚拟人使观众能够通过提问引导文化讲解的内容。在虚拟现实历史教学中，研究者利用大语言模型让虚拟教学代理切换角色并选择符合对话情境的动作。检索增强生成利用相关资料为回答提供依据，FunASR 语音识别与 Qwen3-TTS 语音合成则支持语音交流。结合这些方法，虚拟人可以依据选定的资料讲解观众关心的内容，并配合相关动作。
 
 \section{Method}
 \label{sec:method}
@@ -600,15 +592,15 @@ correspondence and preservation of thin costume structures become particularly d
 rapid motion.
 % 中文直译：第二项挑战来自戏服运动的幅度与复杂性。在水袖动作中，手臂姿态的小幅变化可以引起布料的大幅位移和变形。衣袖可能折叠、重叠、与身体轮廓分离，并显露先前被遮挡的表面。这些变化改变可见连接关系及可观察表面的集合，即使实体布料保持完整，也会产生拓扑相关重建困难。在快速运动中，可靠对应关系和薄层戏服结构的保留尤为困难。
 
-These difficulties matter for embodied preservation because sleeve contours and cloth motion
-contribute to the expression of the gesture. We use 32-view capture and DualGS \cite{4} to
+Distortions of the sleeve contour can obscure how a small arm movement sets the fabric
+in motion and extends the visible sweep of a gesture. We use 32-view capture and DualGS \cite{4} to
 reconstruct the costumed performance, while a separate recording in training attire supports
 expressive SMPL-X fitting for the animatable avatar. This division retains costume dynamics in the
 volumetric branch without requiring a body model to explain loose-cloth deformation. It does not
 eliminate all costume artifacts. Topology-aware approaches such as TaoGS \cite{27}, together with
 targeted inspection of sleeve silhouettes and occlusion transitions, offer directions for improving
 reconstruction under these conditions.
-% 中文直译：这些困难与具身保护相关，因为衣袖轮廓和布料运动共同构成手势表达。我们使用32视角采集和DualGS重建戏服表演，另一次训练服录制则支持可动画化身的表达SMPL-X拟合。这一分工在体积分支中保留戏服动态，无需要求身体模型解释宽松布料变形，但并不消除所有戏服伪影。TaoGS等拓扑感知方案，以及针对衣袖轮廓和遮挡转换的观察，为改善这些条件下的重建提供了方向。
+% 中文直译：衣袖轮廓失真可能使观众难以看清手臂的细微动作如何带动布料、延展手势的可见幅度。我们使用32视角采集和DualGS重建戏服表演，另一次训练服录制则支持可动画化身的表达SMPL-X拟合。这一分工在体积分支中保留戏服动态，无需要求身体模型解释宽松布料变形，但并不消除所有戏服伪影。TaoGS等拓扑感知方案，以及针对衣袖轮廓和遮挡转换的观察，为改善这些条件下的重建提供了方向。
 
 \subsubsection{Compression and playback}
 % 压缩与回放
@@ -623,25 +615,28 @@ crosses the torso or changes direction.
 \label{sec:disc-motion}
 % 录制动作与文化知识的关联
 
-A term such as \emph{yuanchang} gives the dialogue and animation components a common
-reference. The explanation can describe the role of the step in a scene, while the
-recording shows how the performer coordinates successive foot placements. This link
+The example of \emph{yuanchang} illustrates what each part of the system can document
+about embodied cultural knowledge. The label names the step, the recording shows how
+the performer times successive foot placements, and the explanation can relate the
+choice of step to the dramatic situation. This link
 depends on the specificity of the label. A general label for walking would lose the
 distinction between \emph{yuanchang} and the \emph{qingyi}-style gait listed in
 Table~\ref{tab:motion}. Extending the library therefore requires checking the relationship
 between each new label, the recorded example, and the terminology used in explanations.
-% 中文直译：“圆场步”等术语为对话和动画模块提供了共同指称。讲解可说明步法在情境中的作用，录制示范则呈现演员如何协调连续的落脚动作。这一关联取决于标签的具体程度。笼统的“行走”标签会掩盖动作库中圆场步与青衣步态的区别。因此，扩展动作库时需要核对每个新标签、录制示例和讲解术语之间的对应关系。
+% 中文直译：以圆场步为例，系统的各个部分可以记录具身文化知识的不同方面。标签指明步法名称，录制示范呈现演员如何把握连续落脚的时机，讲解则可说明选用这一特定步法与戏剧情境的关系。这一关联取决于标签的具体程度。笼统的“行走”标签会掩盖动作库中圆场步与青衣步态的区别。因此，扩展动作库时需要核对每个新标签、录制示例和讲解术语之间的对应关系。
 
 \subsection{Limitations and future work}
 % 局限与未来工作
 \label{sec:limits}
 
 The current implementation covers one performer, one costumed excerpt, and a finite
-set of demonstrations. Additional performers and roles would require new recordings
+set of demonstrations. The recordings document visible examples of embodied cultural
+knowledge. They cannot establish whether viewers learn to perform the movements themselves.
+Additional performers and roles would require new recordings
 and checks on the movement vocabulary. SMPL-X fitting may smooth finger motion or facial
 expression. In particular, the jaw parameters follow the recorded movement, so synchronising
 the start of audio and animation cannot guarantee lip synchronisation with newly generated speech.
-% 中文直译：当前实现涵盖一位演员、一个戏服选段和有限的动作示范。扩展到其他演员与行当需要新增采集并核对动作术语。SMPL-X 拟合可能平滑手指运动或面部表情。尤其是下颌参数来自原始录制动作，因此同步启动音频与动画无法保证口型与新生成的语音一致。
+% 中文直译：当前实现涵盖一位演员、一个戏服选段和有限的动作示范。录制资料记录了具身文化知识的可见实例，无法据此判断观众是否学会了这些动作。扩展到其他演员与行当需要新增采集并核对动作术语。SMPL-X 拟合可能平滑手指运动或面部表情。尤其是下颌参数来自原始录制动作，因此同步启动音频与动画无法保证口型与新生成的语音一致。
 
 The DualGS comparison concerns frame-wise reconstruction of this excerpt. Temporal stability,
 the accuracy of motion selection, and delays between speech and demonstration require separate
@@ -720,6 +715,8 @@ available. The performer image data and the voice model are subject to authorisa
 
 \bibitem{2}China Intangible Cultural Heritage Network, China Intangible Cultural Heritage Digital Museum. Huangmei Opera. 2006.\\
 \url{https://www.ihchina.cn/project_details/13280.html}
+
+\bibitem{taylor}Taylor D. The Archive and the Repertoire: Performing Cultural Memory in the Americas. Durham: Duke University Press, 2003.
 
 \bibitem{3}Kerbl B, Kopanas G, Leimk\"uhler T, et al. 3D Gaussian Splatting for real-time radiance field rendering. ACM Transactions on Graphics, 2023, 42(4): 1--14.\\
 \url{DOI: 10.1145/3592433}
