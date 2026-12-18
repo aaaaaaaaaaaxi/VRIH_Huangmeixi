@@ -8,7 +8,10 @@
 %          VRIH2026.cls               -> item type = Manuscript（编译必需）
 %          Figure_1.pdf               -> item type = Figure
 %          Figure_2.pdf               -> item type = Figure
+%          Figure_3.pdf               -> item type = Figure
 %        Figma 论文插图默认从原始画板直接导出 PDF，保留矢量图形与文字。
+%        Figure_3.pdf 由 build/make_figure3.py 从 data/per_frame.csv 生成，
+%        配色沿用 Figure_2 的设计系统，同样为满宽矢量图。
 %        .tex 中的图名与上传名必须完全一致，EM 才能编译定位。
 % ===========================================================================
 \documentclass{VRIH2026}
@@ -491,6 +494,26 @@ All three runs used the same rendering camera, reference images, image resolutio
 and metric implementation. We compared PSNR, SSIM, and LPIPS at matching frame indices
 so that each comparison covered the same instant of the performance.
 % 中文直译：我们对同一录像分别采用每段 100 帧、5 帧和 1 帧的设置运行 DualGS，最后一种设置逐帧独立重建。三次重建使用相同的渲染相机、参考图像、图像分辨率和指标实现。我们按帧号对齐 PSNR、SSIM 和 LPIPS，保证每次比较对应相同的表演时刻。
+
+Fig.~\ref{fig:perframe} shows the per-frame PSNR of the three runs over a 100-frame window
+of the excerpt, averaged over the 32 views. The 1-frame run stays close to 37~dB throughout.
+The 5-frame run alternates between keyframes and interpolated frames with a period of five
+frames, which appears as a sawtooth. The 100-frame run shows the largest frame-to-frame
+variation and the lowest values, so the behaviour of a single frame depends strongly on
+where it falls within a segment.
+% 中文直译：图~\ref{fig:perframe}~给出三次重建在选段中一个 100 帧窗口内的逐帧 PSNR，曲线为 32 个视角的平均值。1 帧分段的重建全程保持在 37 dB 附近。5 帧分段的重建在关键帧与插值帧之间交替，周期为 5 帧，呈现为锯齿状。100 帧分段的重建逐帧波动最大、数值最低，说明单帧的表现强烈依赖于它落在分段内的什么位置。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{Figure_3.pdf}
+  \caption{Per-frame PSNR over frames 910--1009 of the excerpt, averaged over the 32 views,
+  for the three segment lengths. The 1-frame run stays close to 37~dB throughout. The 5-frame
+  run alternates between keyframes and interpolated frames with a period of five frames.
+  The 100-frame run shows the largest frame-to-frame variation and the lowest values.
+  Table~\ref{tab:quality} summarises the complete 2,109-frame sequence.}
+  % 中文直译：选段中 910--1009 帧的逐帧 PSNR，按 32 个视角平均，分别对应三种分段长度。1 帧分段的重建全程保持在 37 dB 附近。5 帧分段的重建在关键帧与插值帧之间交替，周期为 5 帧。100 帧分段的重建逐帧波动最大、数值最低。表~\ref{tab:quality}~汇总了完整的 2,109 帧序列。
+  \label{fig:perframe}
+\end{figure}
 
 Table~\ref{tab:quality} reports the per-frame means of the three metrics. The 1-frame batch achieves
 the highest mean PSNR and SSIM and the lowest mean LPIPS. Its minimum PSNR is also higher:
