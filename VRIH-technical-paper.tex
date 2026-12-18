@@ -69,14 +69,14 @@ SMPL-X motion sequences from synchronised images captured from 32 viewpoints and
 sequences together with the corresponding images to reconstruct an animatable Gaussian avatar.
 To answer viewers' questions about Huangmei Opera, the Qwen3.7
 large language model generates explanations using information retrieved from a curated Huangmei
-Opera knowledge base. When an explanation calls for a movement demonstration, the system retrieves
-the relevant sequence from a library of 28 semantically labelled motion recordings and uses it
+Opera knowledge base. For each sentence of an explanation, the system retrieves
+a matching sequence from a library of 28 semantically labelled motion recordings and uses it
 to animate the Gaussian avatar. VolOpera thus combines immersive viewing of the staged performance
 with interactive explanations and demonstrations of individual movements. By preserving both the staged performance and separate demonstrations by
 the same performer, VolOpera enables future viewers to examine how the performer coordinates
 gestures, footwork, and body movements and to explore the cultural significance of these movements
 in Huangmei Opera.}
-% 中文直译：在黄梅戏中，演员通过身体、双手、面部与戏服的协调运动传达文化含义。为了记录黄梅戏中蕴含的具身文化知识，既要呈现动作在剧情中的展开过程，也要展示演员如何完成动作。体积视频能够再现复杂的戏服动态，但难以按需单独示范特定手势或步法。可驱动数字人具备这种灵活性，却难以再现宽松戏服的复杂形变。本文提出VolOpera，通过同一位表演者的两种高斯表示满足这两项互补需求。系统通过32视角采集和四维高斯重建记录戏服表演，保留身体动作与戏服动态之间的可见关系。在另一次独立采集中，同一位表演者身着训练服，示范手势、步法与身段。我们从 32 个视角同步采集的图像中提取 SMPL-X 动作序列，并结合这些序列及其对应的多视角图像重建可驱动的高斯化身。针对观众提出的黄梅戏相关问题，大语言模型 Qwen3.7 依据从黄梅戏知识库中检索到的资料生成讲解。需要动作示范时，系统从动作库中检索相应的动作序列，驱动高斯化身进行示范。该动作库收录了 28 条经过语义标注的录制动作序列。由此，VolOpera 将舞台表演的沉浸式观看与具体表演动作的交互式讲解和示范相结合。VolOpera 保存了舞台表演及同一演员单独录制的动作示范，使后来的观众能够考察演员在表演中如何协调手势、步法与身段，并探究这些动作在黄梅戏中的文化意涵。
+% 中文直译：在黄梅戏中，演员通过身体、双手、面部与戏服的协调运动传达文化含义。为了记录黄梅戏中蕴含的具身文化知识，既要呈现动作在剧情中的展开过程，也要展示演员如何完成动作。体积视频能够再现复杂的戏服动态，但难以按需单独示范特定手势或步法。可驱动数字人具备这种灵活性，却难以再现宽松戏服的复杂形变。本文提出VolOpera，通过同一位表演者的两种高斯表示满足这两项互补需求。系统通过32视角采集和四维高斯重建记录戏服表演，保留身体动作与戏服动态之间的可见关系。在另一次独立采集中，同一位表演者身着训练服，示范手势、步法与身段。我们从 32 个视角同步采集的图像中提取 SMPL-X 动作序列，并结合这些序列及其对应的多视角图像重建可驱动的高斯化身。针对观众提出的黄梅戏相关问题，大语言模型 Qwen3.7 依据从黄梅戏知识库中检索到的资料生成讲解。系统为讲解中的每一句话从动作库中检索相应的动作序列，驱动高斯化身进行示范。该动作库收录了 28 条经过语义标注的录制动作序列。由此，VolOpera 将舞台表演的沉浸式观看与具体表演动作的交互式讲解和示范相结合。VolOpera 保存了舞台表演及同一演员单独录制的动作示范，使后来的观众能够考察演员在表演中如何协调手势、步法与身段，并探究这些动作在黄梅戏中的文化意涵。
 
 \keywords{{\bf Keywords:} 3D Gaussian splatting; volumetric video; digital human; Chinese opera; intangible cultural heritage; virtual reality}
 % 中文直译：关键词：三维高斯泼溅；体积视频；数字人；中国戏曲；非物质文化遗产；虚拟现实。
@@ -140,11 +140,12 @@ by explanations drawn from a Huangmei Opera knowledge base.
 
 Viewers first watch the volumetric performance from viewpoints of their choice.
 Once playback ends, they can ask the avatar about a gesture or step they noticed.
-When a demonstration is appropriate, the system uses a semantic label to retrieve
-the corresponding recording. Viewers can thus revisit a movement in isolation
+Each sentence of the reply carries a semantic label that retrieves a corresponding
+recording, either an opera movement or an everyday conversational action.
+Viewers can thus revisit a movement in isolation
 while hearing how it contributes to the scene, connecting the performer's physical
 execution with its dramatic meaning.
-% 中文直译：观众先从自选视角观看体积视频。播放结束后，观众可以就演出中注意到的手势或步法向化身提问。需要示范时，系统通过语义标签检索相应的动作记录。观众由此可以单独观看该动作的示范，同时听取有关其在剧情中所起作用的讲解，将演员的动作表现与其戏剧含义联系起来。
+% 中文直译：观众先从自选视角观看体积视频。播放结束后，观众可以就演出中注意到的手势或步法向化身提问。讲解中的每一句话都附带语义标签，系统据此检索相应的动作记录，可能是戏曲动作，也可能是日常动作。观众由此可以单独观看该动作的示范，同时听取有关其在剧情中所起作用的讲解，将演员的动作表现与其戏剧含义联系起来。
 
 We make three contributions.
 % 中文直译：本文有三项贡献。
@@ -161,10 +162,10 @@ sequence retains the relative timing of body pose, hand articulation, facial exp
 and jaw movement (Sections~\ref{sec:branch-avatar} and~\ref{sec:motion}).
 % 中文直译：专门的 32 视角采集流程与语义动作库支持独立检索录制的手势、台步及剧情片段。每条 SMPL-X 序列保留身体姿态、手部关节运动、面部表情与下颌运动之间的相对时序。
 \item A dialogue mechanism draws on a curated Huangmei Opera knowledge base to
-generate explanations. When a demonstration is appropriate, a semantic label
-links the explanation to a recorded SMPL-X sequence that drives the avatar
+generate explanations. A semantic label for each sentence links the explanation to a
+recorded SMPL-X sequence that drives the avatar
 (Section~\ref{sec:runtime}).
-% 中文直译：对话机制依据整理后的黄梅戏知识库生成讲解。需要动作示范时，语义标签将讲解与驱动化身的实录 SMPL-X 序列关联起来。
+% 中文直译：对话机制依据整理后的黄梅戏知识库生成讲解。讲解中的每一句话都由语义标签关联到驱动化身的实录 SMPL-X 序列。
 
 \end{enumerate}
 
@@ -403,23 +404,23 @@ After playback ends, FunASR transcribes the viewer's spoken question
 \cite{22,23}. The backend uses the transcript to retrieve relevant passages
 from a curated Huangmei Opera knowledge base \cite{21}. Qwen3.7 \cite{24}
 uses these passages to generate an explanation. General questions about
-Huangmei Opera can be answered through speech alone.
-% 中文直译：选段播放结束后，FunASR 将观众的语音提问转写为文本。后端根据转写文本从整理后的黄梅戏知识库中检索相关资料，Qwen3.7 据此生成讲解。对于黄梅戏的一般性问题，系统可以仅通过语音作答。
+Huangmei Opera are answered with everyday conversational actions rather than
+opera movements.
+% 中文直译：选段播放结束后，FunASR 将观众的语音提问转写为文本。后端根据转写文本从整理后的黄梅戏知识库中检索相关资料，Qwen3.7 据此生成讲解。对于黄梅戏的一般性问题，系统以日常动作而非戏曲动作作答。
 
 The prompt lists each movement identifier alongside a natural-language
-description of the recording. When a demonstration is relevant, the prompt
-instructs Qwen3.7 to select an entry that matches both the question and the
-explanation and to return its identifier with the answer. For example,
+description of the recording and instructs Qwen3.7 to return one identifier
+for each sentence of the answer. For example,
 a question about how to perform \emph{yuanchang} can elicit the identifier
 for the circular gliding walk in Table~\ref{tab:motion}. We will include the
 full prompt in the supplementary material.
-% 中文直译：为按需提供示范，我们在提示词中列出动作编号及其自然语言描述，并要求 Qwen3.7 在适合示范时，结合观众的问题和讲解内容选择匹配的条目，随回答一并返回动作编号。例如，当观众询问圆场步如何走时，模型可返回表~\ref{tab:motion}~中圆场步对应的编号。完整提示词将附于补充材料中。
+% 中文直译：我们在提示词中列出动作编号及其自然语言描述，并要求 Qwen3.7 为回答中的每一句话返回一个动作编号。例如，当观众询问圆场步如何走时，模型可返回表~\ref{tab:motion}~中圆场步对应的编号。完整提示词将附于补充材料中。
 
 Qwen3-TTS synthesises the spoken explanation using a personalised voice model
-trained on authorised voice samples from the performer \cite{25}. The optional
-identifier links this newly generated explanation to a demonstration recorded
+trained on authorised voice samples from the performer \cite{25}. The identifiers
+link each sentence of this newly generated explanation to a recording made
 by the performer during the second capture session.
-% 中文直译：Qwen3-TTS 使用基于演员授权语音样本训练的个性化语音模型合成讲解语音。需要示范时，动作编号将本轮生成的讲解与演员在第二次采集中录制的示范关联起来。
+% 中文直译：Qwen3-TTS 使用基于演员授权语音样本训练的个性化语音模型合成讲解语音。动作编号将本轮生成的讲解逐句与演员在第二次采集中录制的动作关联起来。
 
 \subsection{System integration and deployment}
 \label{sec:impl-runtime}
@@ -434,13 +435,13 @@ video and its original soundtrack end before the client enters dialogue mode.
 
 During dialogue, the Unity client communicates with the cloud backend over
 WebSocket. The backend runs the speech and language processing described in
-Section~\ref{sec:runtime} and returns synthesised audio with an optional
-movement identifier. When the client receives an identifier, it loads the
+Section~\ref{sec:runtime} and returns synthesised audio with a movement
+identifier for each sentence. When the client receives an identifier, it loads the
 corresponding SMPL-X sequence from the local library and coordinates avatar
 animation with audio playback. Storing the recordings locally allows the
 backend to request an entire demonstration without transmitting pose
 parameters for each frame.
-% 中文直译：对话阶段，Unity 客户端通过 WebSocket 与云端后端通信。后端执行第~\ref{sec:runtime}~节所述的语音与语言处理流程，返回合成音频，并在需要时附上动作编号。客户端收到编号后，从本地动作库加载相应的 SMPL-X 序列，协调化身动画与语音播放。由于录制序列保存在本地，后端只需发送动作编号即可调用完整示范，无需逐帧传输姿态参数。
+% 中文直译：对话阶段，Unity 客户端通过 WebSocket 与云端后端通信。后端执行第~\ref{sec:runtime}~节所述的语音与语言处理流程，返回合成音频，并对每一句话附上动作编号。客户端收到编号后，从本地动作库加载相应的 SMPL-X 序列，协调化身动画与语音播放。由于录制序列保存在本地，后端只需发送动作编号即可调用完整示范，无需逐帧传输姿态参数。
 
 % ===========================================================================
 
@@ -475,11 +476,13 @@ illustrates how these challenges affect segmentation, reconstruction, and evalua
 \label{sec:disc-sequences}
 
 When reconstructing the 2,109-frame excerpt from \emph{Emperor's Female Son-in-Law},
-we needed to divide the recording into segments for parallel processing. During playback
+we needed to divide the recording into segments for parallel processing. Because the
+total frame count is large, we reconstructed the excerpt in parallel segments, and the
+first configuration we used was 100 frames per segment. During playback
 we noticed that parts of the reconstructed performer could lose structure towards the end
 of a long segment. We therefore investigated whether reducing the segment length improved
 the fidelity of individual frames and inspected the resulting sequences for visible flicker.
-% 中文直译：使用 DualGS 重建《女驸马》的 2,109 帧选段时，我们需要对录像分段以并行处理。回放时发现，较长分段接近末尾时，演员的部分重建结构可能出现缺失。因此，我们考察缩短分段能否提高单帧保真度，并通过回放观察重建序列是否存在可见闪烁。
+% 中文直译：使用 DualGS 重建《女驸马》的 2,109 帧选段时，我们需要对录像分段以并行处理。由于总帧数较多，我们分段并行重建，一开始使用的分段是100帧每段。回放时发现，较长分段接近末尾时，演员的部分重建结构可能出现缺失。因此，我们考察缩短分段能否提高单帧保真度，并通过回放观察重建序列是否存在可见闪烁。
 
 We ran DualGS three times on the same recording
 (\texttt{Video\_20260728\_344\_lilang\_new}), processing 100 frames, 5 frames, or
@@ -518,52 +521,29 @@ for independent per-frame reconstruction in this comparison.
   \end{tabular}
 \end{table}
 
-Table~\ref{tab:paired} compares aligned frames, with each difference defined as the second
-batch minus the first. The 1-frame batch improves PSNR over the 100-frame batch on 2,063
+Comparing aligned frames, with each difference defined as the second
+batch minus the first, the 1-frame batch improves PSNR over the 100-frame batch on 2,063
 frames (97.8\%) and over the 5-frame batch on 1,827 frames (86.6\%). The corresponding mean
 PSNR gains are 2.9111 and 0.9534~dB. Shortening the segment from 100 to 5 frames yields a mean
 gain of 1.9577~dB, with higher PSNR on 1,935 frames (91.7\%). The paired SSIM and LPIPS
 differences follow the same direction of improvement.
-% 中文直译：配对表比较对齐帧，每项差值定义为第二批减第一批。1帧批次相对100帧批次在2,063帧上提高PSNR，占97.8\%；相对5帧批次在1,827帧上提高PSNR，占86.6\%。对应平均PSNR增益分别为2.9111 dB和0.9534 dB。将分段从100帧缩短至5帧，平均提升1.9577 dB，在1,935帧上取得更高PSNR，占91.7\%。配对SSIM和LPIPS差值也体现相同的改善方向。
-
-\begin{table}[H]
-  \centering
-  \caption{Paired differences over 2,109 aligned frames, defined as after minus before.
-  Wins count frames with higher PSNR after the change. Positive PSNR/SSIM differences and
-  negative LPIPS differences indicate improvement.}
-  % 中文直译：2,109个对齐帧的配对差值，定义为变化后减变化前。胜出帧数指变化后PSNR更高的帧数。PSNR和SSIM正差值以及LPIPS负差值表示改善。
-  \label{tab:paired}
-  \par\vspace{8pt}
-  \small
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lrrrrrr@{}}
-    \toprule
-    Segment change & \multicolumn{2}{c}{$\Delta$PSNR (dB)} & Wins & Fraction & $\Delta$SSIM & $\Delta$LPIPS \\
-    \cmidrule(lr){2-3}
-    (before $\rightarrow$ after) & Mean & Median & & & Mean & Mean \\
-    \midrule
-    100 $\rightarrow$ 1 & +2.9111 & +2.4739 & 2063 & 97.8\% & +0.0126 & -0.0162 \\
-    5 $\rightarrow$ 1   & +0.9534 & +0.7194 & 1827 & 86.6\% & +0.0041 & -0.0050 \\
-    100 $\rightarrow$ 5 & +1.9577 & +1.4993 & 1935 & 91.7\% & +0.0085 & -0.0112 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+% 中文直译：按帧号对齐比较，每项差值定义为第二批减第一批。1帧批次相对100帧批次在2,063帧上提高PSNR，占97.8\%；相对5帧批次在1,827帧上提高PSNR，占86.6\%。对应平均PSNR增益分别为2.9111 dB和0.9534 dB。将分段从100帧缩短至5帧，平均提升1.9577 dB，在1,935帧上取得更高PSNR，占91.7\%。配对SSIM和LPIPS差值也体现相同的改善方向。
 
 The quality comparison favours shorter segments for frame-wise visual accuracy, but this does not
 establish that shorter segments produce the most coherent video. Our qualitative inspection revealed
 loss of reconstructed structure towards the end of longer segments, whereas shorter segments could
 exhibit temporal flicker during playback. These observations expose a trade-off between maintaining
 reconstruction quality within a segment and maintaining visual consistency between separately
-reconstructed frames or segments. The aggregate metrics reported above do not determine whether the
-observed degradation results specifically from accumulated tracking drift.
-% 中文直译：质量比较表明，较短分段具有更好的逐帧视觉精度，但这并不证明较短分段产生时序最连贯的视频。我们的定性观察发现，较长分段的后期会丢失重建结构，而较短分段在回放时可能出现时序闪烁。这些观察揭示了维持分段内重建质量与维持独立重建帧或分段之间视觉一致性的权衡。上述汇总指标并不能确定所观察到的退化是否具体由跟踪漂移累积引起。
+reconstructed frames or segments. Under this trade-off, we finally used the reconstruction
+with five frames per segment.
+% 中文直译：质量比较表明，较短分段具有更好的逐帧视觉精度，但这并不证明较短分段产生时序最连贯的视频。我们的定性观察发现，较长分段的后期会丢失重建结构，而较短分段在回放时可能出现时序闪烁。这些观察揭示了维持分段内重建质量与维持独立重建帧或分段之间视觉一致性的权衡。在权衡下，我们最终使用了五帧每段的重建结果。
 
 Evaluation of long opera sequences should therefore combine per-frame fidelity with temporal
 assessment. PSNR, SSIM, and LPIPS describe agreement with reference images, while playback
 inspection and measures of motion-compensated temporal consistency are needed to assess flicker and
 discontinuities at segment boundaries. Reporting quality as a function of position within each
 segment would also help distinguish late-segment structural degradation from isolated difficult
-frames. These temporal analyses remain future work; the present tables quantify frame-wise quality
+frames. These temporal analyses remain future work; the present table quantifies frame-wise quality
 rather than temporal stability.
 % 中文直译：因此，长时序戏曲序列的评估应结合逐帧保真度与时序评估。PSNR、SSIM和LPIPS描述与参考图像的一致程度，而回放观察及运动补偿后的时序一致性指标可用于评估闪烁和分段边界处的不连续。按帧在各分段内的位置报告质量，也有助于区分分段后期结构退化与个别困难帧。这些时序分析仍属于后续工作；当前表格量化的是逐帧质量，而非时序稳定性。
 
@@ -649,9 +629,9 @@ representations of the same performer, a volumetric recording of the costumed
 performance and an animatable Gaussian avatar. The volumetric video preserves how gestures, footwork,
 and costume movements unfold together on stage. After the excerpt ends, viewers can
 ask about a movement they noticed. The system draws on a curated Huangmei Opera
-knowledge base to explain the movement and, when appropriate, uses a semantic label
+knowledge base to explain the movement and uses a semantic label for each sentence
 to retrieve a separately recorded SMPL-X sequence that drives the avatar.
-% 中文直译：本文开发了一套黄梅戏数字化系统，使观众能够在沉浸式观看演出后进一步探究具体的表演动作。系统将同一位演员身着戏服表演的体积视频与其可驱动高斯化身相结合。体积视频保留了舞台上手势、步法与戏服动态相互配合的过程。选段播放结束后，观众可就演出中注意到的动作提问。系统依据整理后的黄梅戏知识库生成讲解，并在需要示范时，通过语义标签检索演员单独录制的 SMPL-X 动作序列，驱动化身进行示范。
+% 中文直译：本文开发了一套黄梅戏数字化系统，使观众能够在沉浸式观看演出后进一步探究具体的表演动作。系统将同一位演员身着戏服表演的体积视频与其可驱动高斯化身相结合。体积视频保留了舞台上手势、步法与戏服动态相互配合的过程。选段播放结束后，观众可就演出中注意到的动作提问。系统依据整理后的黄梅戏知识库生成讲解，并通过每一句话的语义标签检索演员单独录制的 SMPL-X 动作序列，驱动化身进行示范。
 
 For example, a viewer who notices the orchid-finger gesture can ask what it conveys
 in the scene and examine how the performer positions the fingers in a separate
