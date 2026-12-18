@@ -9,9 +9,12 @@
 %          Figure_1.pdf               -> item type = Figure
 %          Figure_2.pdf               -> item type = Figure
 %          Figure_3.pdf               -> item type = Figure
+%          Figure_4.pdf               -> item type = Figure
 %        Figma 论文插图默认从原始画板直接导出 PDF，保留矢量图形与文字。
 %        Figure_3.pdf 由 build/make_figure3.py 从 data/per_frame.csv 生成，
 %        配色沿用 Figure_2 的设计系统，同样为满宽矢量图。
+%        Figure_4.pdf 由 build/make_figure4.py 从 1f/5f/100f 重建效果对比图生成，
+%        满宽 301 dpi 位图图件。
 %        .tex 中的图名与上传名必须完全一致，EM 才能编译定位。
 % ===========================================================================
 \documentclass{VRIH2026}
@@ -554,14 +557,32 @@ for independent per-frame reconstruction in this comparison.
   \end{tabular}
 \end{table}
 
+Fig.~\ref{fig:qualitative} shows the rendered result of each configuration at three
+frames of the excerpt, together with the ground truth. A magnified view of the water
+sleeve is repeated for every render, since the sleeve occupies a small part of each
+frame and is where the three configurations differ most.
+% 中文直译：图~\ref{fig:qualitative}~给出三种配置在选段中三个帧上的渲染结果，并附有真实图像。每张渲染图都重复放大了水袖区域，因为水袖在每帧中所占比例很小，也是三种配置差异最大的部位。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{Figure_4.pdf}
+  \caption{Visual comparison of the three segment lengths with the ground truth at
+  three frames of the excerpt. Each panel shows the full render and a magnified view of
+  the water sleeve. The 100-frame configuration loses the fine structure of the sleeve,
+  which becomes a blurred mass, while the 5-frame and 1-frame configurations preserve the
+  sleeve contour and the trim along its edge.}
+  % 中文直译：三种分段长度与真实图像在选段中三个帧上的视觉对比。每格给出完整渲染图与水袖的放大视图。100 帧分段的配置丢失了水袖的精细结构，呈现为一团模糊；5 帧与 1 帧分段的配置则保留了水袖轮廓及其滚边。
+  \label{fig:qualitative}
+\end{figure}
+
 The quality comparison favours shorter segments for frame-wise visual accuracy, but this does not
-establish that shorter segments produce the most coherent video. Our qualitative inspection revealed
-loss of reconstructed structure towards the end of longer segments, whereas shorter segments could
-exhibit temporal flicker during playback. These observations expose a trade-off between maintaining
+establish that shorter segments produce the most coherent video. Fig.~\ref{fig:qualitative} shows the
+loss of sleeve structure in the 100-frame configuration, whereas shorter segments could exhibit
+temporal flicker during playback. These observations expose a trade-off between maintaining
 reconstruction quality within a segment and maintaining visual consistency between separately
 reconstructed frames or segments. Under this trade-off, we finally used the reconstruction
 with five frames per segment.
-% 中文直译：质量比较表明，较短分段具有更好的逐帧视觉精度，但这并不证明较短分段产生时序最连贯的视频。我们的定性观察发现，较长分段的后期会丢失重建结构，而较短分段在回放时可能出现时序闪烁。这些观察揭示了维持分段内重建质量与维持独立重建帧或分段之间视觉一致性的权衡。在权衡下，我们最终使用了五帧每段的重建结果。
+% 中文直译：质量比较表明，较短分段具有更好的逐帧视觉精度，但这并不证明较短分段产生时序最连贯的视频。图~\ref{fig:qualitative}~显示了 100 帧分段配置中水袖结构的丢失，而较短分段在回放时可能出现时序闪烁。这些观察揭示了维持分段内重建质量与维持独立重建帧或分段之间视觉一致性的权衡。在权衡下，我们最终使用了五帧每段的重建结果。
 
 Evaluation of long opera sequences should therefore combine per-frame fidelity with temporal
 assessment. PSNR, SSIM, and LPIPS describe agreement with reference images, while playback
