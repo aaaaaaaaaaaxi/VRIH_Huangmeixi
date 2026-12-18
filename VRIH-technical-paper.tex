@@ -500,10 +500,11 @@ We ran DualGS three times on the same recording
 (\texttt{Video\_20260728\_344\_lilang\_new}), processing 100 frames, 5 frames, or
 one frame per segment. The last setting reconstructs every frame independently.
 All three runs used the same rendering camera, reference images, and metric
-implementation, and both reconstruction and evaluation ran at
-2048$\times$1500 pixels. We compared PSNR, SSIM, and LPIPS at matching frame indices
+implementation, and were executed on the same NVIDIA A800 GPU for the offline
+reconstruction. Reconstruction and evaluation both ran at 2048$\times$1500 pixels.
+We compared PSNR, SSIM, and LPIPS at matching frame indices
 so that each comparison covered the same instant of the performance.
-% 中文直译：我们对同一录像分别采用每段 100 帧、5 帧和 1 帧的设置运行 DualGS，最后一种设置逐帧独立重建。三次重建使用相同的渲染相机、参考图像和指标实现，重建与评估均在 2048$\times$1500 像素分辨率下进行。我们按帧号对齐 PSNR、SSIM 和 LPIPS，保证每次比较对应相同的表演时刻。
+% 中文直译：我们对同一录像分别采用每段 100 帧、5 帧和 1 帧的设置运行 DualGS，最后一种设置逐帧独立重建。三次重建使用相同的渲染相机、参考图像和指标实现，并在同一块 NVIDIA A800 显卡上执行离线重建。重建与评估均在 2048$\times$1500 像素分辨率下进行。我们按帧号对齐 PSNR、SSIM 和 LPIPS，保证每次比较对应相同的表演时刻。
 
 Fig.~\ref{fig:perframe} shows the per-frame PSNR of the three runs over a 100-frame window
 of the excerpt, averaged over the 32 views. The 1-frame run stays close to 37~dB throughout.
@@ -573,8 +574,9 @@ rather than temporal stability.
 
 % TODO(VERIFY): 仍需补充压缩前后模型体积、总体积、每帧Gaussian数量、压缩后参数数量，
 %              以及Quest 3端实际渲染帧率与交互延迟。
-% TODO(VERIFY): 补充评估相机编号及其是否为留出视角、指标实现版本及评估所用GPU型号。
-%              （分辨率已补：采集 4096x3000，重建与评估 2048x1500，见 §3.2 与 §4.2.1）
+% TODO(VERIFY): 补充评估相机编号及其是否为留出视角、指标实现版本。
+%              （分辨率已补：采集 4096x3000，重建与评估 2048x1500；
+%                GPU 已补：三次离线重建均用 NVIDIA A800，见 §3.2 与 §4.2.1）
 
 \subsubsection{Large-amplitude movement and costume topology}
 % 大幅度动作与戏服拓扑变化
