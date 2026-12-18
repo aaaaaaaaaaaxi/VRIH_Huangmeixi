@@ -626,11 +626,8 @@ To quantify this, we reconstructed the same 100-frame window with TaoGS \cite{27
 and evaluated it with the same protocol. Table~\ref{tab:crossmethod} reports the
 result over frames 800--899, averaged over the 32 views. With the same 100-frame
 segmentation, TaoGS reaches a higher mean PSNR and a lower mean LPIPS, while DualGS
-retains a slightly higher mean SSIM. These metrics measure agreement with individual
-reference views, so they do not by themselves indicate whether the costume stays
-continuous across the sequence, which the volumetric branch has to preserve for
-playback.
-% 中文直译：为量化这一点，我们用 TaoGS \cite{27} 重建了同一个 100 帧窗口，并按相同的流程评估。表~\ref{tab:crossmethod}~给出了 800--899 帧上、32 个视角平均的结果。在相同的 100 帧分段下，TaoGS 的平均 PSNR 更高、平均 LPIPS 更低，而 DualGS 的平均 SSIM 略高。这些指标衡量的是与各参考视图的一致程度，因此本身并不能说明戏服在整段序列中是否保持连贯，而体积分支必须保持这一连贯性才能进行回放。
+retains a slightly higher mean SSIM.
+% 中文直译：为量化这一点，我们用 TaoGS \cite{27} 重建了同一个 100 帧窗口，并按相同的流程评估。表~\ref{tab:crossmethod}~给出了 800--899 帧上、32 个视角平均的结果。在相同的 100 帧分段下，TaoGS 的平均 PSNR 更高、平均 LPIPS 更低，而 DualGS 的平均 SSIM 略高。
 
 \begin{table}[H]
   \centering
