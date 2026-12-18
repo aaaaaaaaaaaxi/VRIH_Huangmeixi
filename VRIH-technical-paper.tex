@@ -544,14 +544,6 @@ for independent per-frame reconstruction in this comparison.
   \end{tabular}
 \end{table}
 
-Comparing aligned frames, with each difference defined as the second
-batch minus the first, the 1-frame batch improves PSNR over the 100-frame batch on 2,063
-frames (97.8\%) and over the 5-frame batch on 1,827 frames (86.6\%). The corresponding mean
-PSNR gains are 2.9111 and 0.9534~dB. Shortening the segment from 100 to 5 frames yields a mean
-gain of 1.9577~dB, with higher PSNR on 1,935 frames (91.7\%). The paired SSIM and LPIPS
-differences follow the same direction of improvement.
-% 中文直译：按帧号对齐比较，每项差值定义为第二批减第一批。1帧批次相对100帧批次在2,063帧上提高PSNR，占97.8\%；相对5帧批次在1,827帧上提高PSNR，占86.6\%。对应平均PSNR增益分别为2.9111 dB和0.9534 dB。将分段从100帧缩短至5帧，平均提升1.9577 dB，在1,935帧上取得更高PSNR，占91.7\%。配对SSIM和LPIPS差值也体现相同的改善方向。
-
 The quality comparison favours shorter segments for frame-wise visual accuracy, but this does not
 establish that shorter segments produce the most coherent video. Our qualitative inspection revealed
 loss of reconstructed structure towards the end of longer segments, whereas shorter segments could
