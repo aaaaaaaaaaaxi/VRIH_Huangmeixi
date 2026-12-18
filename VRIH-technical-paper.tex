@@ -284,8 +284,8 @@ to observe the volumetric performance from different angles.
   \centering
   \includegraphics[width=\textwidth]{Figure_1.pdf}
   \caption{The reconstructed Yuqingtang opera stage in VR. Viewers first watch a volumetric
-  Huangmei Opera performance (01) and then speak with a Gaussian avatar of the same performer (02).}
-% 中文直译：虚拟现实中重建的余庆堂戏台。观众先观看黄梅戏体积视频表演（01），再与同一位演员的高斯化身对话（02）。
+  Huangmei Opera performance (a) and then speak with a Gaussian avatar of the same performer (b).}
+% 中文直译：虚拟现实中重建的余庆堂戏台。观众先观看黄梅戏体积视频表演（a），再与同一位演员的高斯化身对话（b）。
   \label{fig:overview}
 \end{figure}
 
@@ -632,35 +632,52 @@ targeted inspection of sleeve silhouettes and occlusion transitions, offer direc
 reconstruction under these conditions.
 % 中文直译：衣袖轮廓失真可能使观众难以看清手臂的细微动作如何带动布料、延展手势的可见幅度。我们使用32视角采集和DualGS重建戏服表演，另一次训练服录制则支持可动画化身的表达SMPL-X拟合。这一分工在体积分支中保留戏服动态，无需要求身体模型解释宽松布料变形，但并不消除所有戏服伪影。TaoGS等拓扑感知方案，以及针对衣袖轮廓和遮挡转换的观察，为改善这些条件下的重建提供了方向。
 
-To quantify this, we reconstructed the same 100-frame window with TaoGS \cite{27}
-and evaluated it with the same protocol. Table~\ref{tab:crossmethod} reports the
-result over frames 800--899, averaged over the 32 views. With the same 100-frame
-segmentation, TaoGS reaches a higher mean PSNR and a lower mean LPIPS, while DualGS
-retains a slightly higher mean SSIM.
-% 中文直译：为量化这一点，我们用 TaoGS \cite{27} 重建了同一个 100 帧窗口，并按相同的流程评估。表~\ref{tab:crossmethod}~给出了 800--899 帧上、32 个视角平均的结果。在相同的 100 帧分段下，TaoGS 的平均 PSNR 更高、平均 LPIPS 更低，而 DualGS 的平均 SSIM 略高。
+Over the full 100-frame window, continuous propagation with TaoGS \cite{27} yields
+higher PSNR and lower LPIPS than DualGS, while DualGS retains higher SSIM
+(Table~\ref{tab:crossmethod}). With reinitialisation every frame or every five
+frames, the PSNR advantage shifts to DualGS. At five frames, DualGS achieves
+33.93~dB compared with 33.01~dB for TaoGS. DualGS also achieves higher SSIM
+at both short intervals, although TaoGS retains lower LPIPS.
+% 中文直译：在整个 100 帧窗口内连续传播时，TaoGS 的 PSNR 更高、LPIPS 更低，而 DualGS 的 SSIM 更高（表~\ref{tab:crossmethod}）。每帧或每 5 帧重新初始化时，DualGS 在 PSNR 上取得优势。以 5 帧为例，DualGS 和 TaoGS 的 PSNR 分别为 33.93 dB 和 33.01 dB。在两种短间隔下，DualGS 的 SSIM 也更高，但 TaoGS 仍具有更低的 LPIPS。
 
 \begin{table}[H]
   \centering
-  \caption{Cross-method reconstruction quality over frames 800--899, averaged over the
-  32 views, with both reconstructions using the same 100-frame segmentation examined in
-  Section~\ref{sec:disc-sequences}. These values differ from Table~\ref{tab:quality}
-  because that table reports the complete 2,109-frame sequence. Upward and downward arrows
-  mark the metrics for which higher and lower values are better, respectively. The best
-  value in each metric column is shown in bold.}
-  % 中文直译：800--899 帧上的跨方法重建质量，按 32 个视角平均，两种重建均采用第~\ref{sec:disc-sequences}~节所考察的 100 帧分段。这些数值与表~\ref{tab:quality}~不同，因为该表报告的是完整的 2,109 帧序列。向上与向下箭头分别标示越高越好与越低越好的指标。各指标列中的最佳数值以粗体显示。
+  \caption{DualGS and TaoGS reconstruction quality over frames 800--899.
+  Each row reports the mean over the same 3,200 images (100 frames $\times$ 32 cameras).
+  The 100-frame pair compares a single
+  100-frame DualGS segment with the original continuous propagation in TaoGS.
+  Bold indicates the better value for each metric within each pair.}
+  % 中文直译：DualGS 与 TaoGS 在第 800--899 帧上的重建质量对比。每行均基于相同的 3,200 张图像（100 帧乘以 32 个相机）计算均值。100 帧组比较 DualGS 的单个 100 帧分段与 TaoGS 的原始连续传播。粗体标出每组中各指标较优的数值。
   \label{tab:crossmethod}
   \par\vspace{8pt}
   \small
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lrrccc@{}}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}llccc@{}}
     \toprule
-    Method & Segment (frames) & Views & PSNR (dB) $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ \\
+    Batch & Method & PSNR (dB) $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ \\
     \midrule
-    DualGS (ours) & 100 & 3200 & 30.0137 & \textbf{0.9631} & 0.0524 \\
-    TaoGS \cite{27} & 100 & 3200 & \textbf{30.7033} & 0.9598 & \textbf{0.0468} \\
+    100-frame & DualGS & 30.0137 & \textbf{0.9631} & 0.0524 \\
+     & TaoGS & \textbf{30.7033} & 0.9598 & \textbf{0.0468} \\
+    \midrule
+    5-frame & DualGS & \textbf{33.9345} & \textbf{0.9767} & 0.0336 \\
+     & TaoGS & 33.0065 & 0.9707 & \textbf{0.0312} \\
+    \midrule
+    1-frame & DualGS & \textbf{36.8574} & \textbf{0.9848} & 0.0232 \\
+     & TaoGS & 36.2377 & 0.9816 & \textbf{0.0185} \\
     \bottomrule
   \end{tabular}
 \end{table}
+
+We selected DualGS with five frames per segment for playback. Independent
+reconstruction gave DualGS its highest frame-wise fidelity, but reconstructing
+each frame separately risked visible flicker. Five-frame segments allowed
+DualGS to track motion between frames while preserving the sleeve structure
+lost in the 100-frame reconstruction (Fig.~\ref{fig:qualitative}). We based
+this choice on the image metrics and visual inspection of playback. Future
+reconstruction methods should sustain this level of detail over longer sequences
+while suppressing flicker, particularly when the topology of the visible sleeve surface
+changes substantially as sleeves fold, overlap, or reappear after occlusion.
+% 中文直译：我们最终选用每段 5 帧的 DualGS 进行回放。逐帧独立重建时，DualGS 的逐帧保真度最高，但独立重建各帧可能导致可见的闪烁。采用 5 帧分段既能在段内跟踪帧间运动，又能保留 100 帧分段重建中丢失的水袖结构（图~\ref{fig:qualitative}）。这一选择综合考虑了图像质量指标和回放时的视觉观察。未来的重建方法应在更长的序列中保持这一细节水平并抑制闪烁，尤其是在水袖折叠、交叠以及遮挡后重新显露等可见表面拓扑结构发生明显变化的过程中。
 
 \subsubsection{Compression and playback}
 % 压缩与回放
@@ -698,10 +715,22 @@ the start of audio and animation cannot guarantee lip synchronisation with newly
 
 The DualGS comparison concerns frame-wise reconstruction of this excerpt. Temporal stability,
 the accuracy of motion selection, and delays between speech and demonstration require separate
-measurements. Future studies could examine whether pairing explanations with recorded
-demonstrations helps viewers understand what a gesture or step conveys in a scene
-and recall its meaning over time.
-% 中文直译：DualGS 对比考察的是该选段的逐帧重建质量。时间稳定性、动作选择准确性以及讲解与示范间的延迟仍需分别测量。后续研究还可探讨，将讲解与演员的实录示范相结合，能否帮助观众理解手势或步法在特定情境中的含义，并加深对这些含义的记忆。
+measurements.
+% 中文直译：DualGS 对比考察的是该选段的逐帧重建质量。时间稳定性、动作选择准确性以及讲解与示范间的延迟仍需分别测量。
+
+To evaluate the effectiveness of VolOpera, we plan a controlled user study in which
+all participants watch the same volumetric excerpt. We will randomly assign viewers
+to three groups: viewing alone, viewing followed by interactive explanations, or
+viewing followed by interactive explanations with recorded movement demonstrations.
+Immediate and delayed tests will assess how accurately viewers interpret gestures
+and steps in context and how well they retain that understanding.
+% 中文直译：为评估 VolOpera 的有效性，我们计划开展受控用户实验。所有参与者观看同一段体积视频，随机分为三组：仅观看、观看后接受交互式讲解、观看后接受配有实录动作示范的交互式讲解。即时与延迟测试将评估观众能否准确理解手势和台步在具体剧情中的含义，以及这种理解能否随时间保留。
+
+We also plan to deploy VolOpera in museums and Huangmei Opera education programmes.
+On-site comprehension tasks will allow us to compare learning outcomes in these
+settings with those in the controlled study. Session completion rates, requests for staff assistance,
+and playback interruptions will help identify practical barriers to independent use.
+% 中文直译：我们还计划在博物馆和黄梅戏教学活动中部署 VolOpera，通过现场理解任务比较实际使用场景与受控实验中的学习效果，并结合体验完成率、向工作人员求助的次数及播放中断情况，识别影响用户独立使用系统的实际障碍。
 
 % ===========================================================================
 
@@ -721,10 +750,8 @@ Each explanation generated from the knowledge base carries a semantic label that
 to a motion recording made by the performer, so that every sentence is tied to a specific
 instance of the practice it describes. A viewer who notices the orchid-finger gesture can
 ask what it conveys in the scene and then watch the performer's own fingers take that
-shape in a separate demonstration. The demonstration is not an illustration produced for
-the occasion but the performer's execution, recorded once and addressable for as long as
-the record survives.
-% 中文直译：知识库生成的每一段讲解都携带一个语义标签，指向演员录制的一条动作记录，因此每一句话都与其所描述的实践的具体实例相连。注意到兰花指的观众可以询问这一手势在当时的语境中传达了什么含义，随后在独立示范中观看演员自己的手指如何取势。示范并非为此次交流临时生成的插图，而是演员本人的执行，录制一次，并可长期调用。
+shape in a separate demonstration.
+% 中文直译：知识库生成的每一段讲解都携带一个语义标签，指向演员录制的一条动作记录，因此每一句话都与其所描述的实践的具体实例相连。注意到兰花指的观众可以询问这一手势在当时的语境中传达了什么含义，随后在独立示范中观看演员自己的手指如何取势。
 
 The reconstruction results reported here also show that fidelity in this setting is a
 matter of design rather than of model capacity alone: segment length governs how
