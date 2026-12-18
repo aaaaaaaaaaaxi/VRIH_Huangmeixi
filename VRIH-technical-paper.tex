@@ -517,12 +517,12 @@ where it falls within a segment.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{Figure_3.pdf}
-  \caption{Per-frame PSNR over frames 910--1009 of the excerpt, averaged over the 32 views,
+  \caption{Per-frame PSNR over frames 800--899 of the excerpt, averaged over the 32 views,
   for the three segment lengths. The 1-frame run stays close to 37~dB throughout. The 5-frame
   run alternates between keyframes and interpolated frames with a period of five frames.
   The 100-frame run shows the largest frame-to-frame variation and the lowest values.
   Table~\ref{tab:quality} summarises the complete 2,109-frame sequence.}
-  % 中文直译：选段中 910--1009 帧的逐帧 PSNR，按 32 个视角平均，分别对应三种分段长度。1 帧分段的重建全程保持在 37 dB 附近。5 帧分段的重建在关键帧与插值帧之间交替，周期为 5 帧。100 帧分段的重建逐帧波动最大、数值最低。表~\ref{tab:quality}~汇总了完整的 2,109 帧序列。
+  % 中文直译：选段中 800--899 帧的逐帧 PSNR，按 32 个视角平均，分别对应三种分段长度。1 帧分段的重建全程保持在 37 dB 附近。5 帧分段的重建在关键帧与插值帧之间交替，周期为 5 帧。100 帧分段的重建逐帧波动最大、数值最低。表~\ref{tab:quality}~汇总了完整的 2,109 帧序列。
   \label{fig:perframe}
 \end{figure}
 
@@ -603,24 +603,23 @@ reconstruction under these conditions.
 
 To quantify this, we reconstructed the same 100-frame window with TaoGS \cite{27}
 and evaluated it with the same protocol. Table~\ref{tab:crossmethod} reports the
-result over frames 910--1009, averaged over the 32 views. With the same 100-frame
+result over frames 800--899, averaged over the 32 views. With the same 100-frame
 segmentation, TaoGS reaches a higher mean PSNR and a lower mean LPIPS, while DualGS
 retains a slightly higher mean SSIM. These metrics measure agreement with individual
 reference views, so they do not by themselves indicate whether the costume stays
 continuous across the sequence, which the volumetric branch has to preserve for
 playback.
-% 中文直译：为量化这一点，我们用 TaoGS \cite{27} 重建了同一个 100 帧窗口，并按相同的流程评估。表~\ref{tab:crossmethod}~给出了 910--1009 帧上、32 个视角平均的结果。在相同的 100 帧分段下，TaoGS 的平均 PSNR 更高、平均 LPIPS 更低，而 DualGS 的平均 SSIM 略高。这些指标衡量的是与各参考视图的一致程度，因此本身并不能说明戏服在整段序列中是否保持连贯，而体积分支必须保持这一连贯性才能进行回放。
+% 中文直译：为量化这一点，我们用 TaoGS \cite{27} 重建了同一个 100 帧窗口，并按相同的流程评估。表~\ref{tab:crossmethod}~给出了 800--899 帧上、32 个视角平均的结果。在相同的 100 帧分段下，TaoGS 的平均 PSNR 更高、平均 LPIPS 更低，而 DualGS 的平均 SSIM 略高。这些指标衡量的是与各参考视图的一致程度，因此本身并不能说明戏服在整段序列中是否保持连贯，而体积分支必须保持这一连贯性才能进行回放。
 
 \begin{table}[H]
   \centering
-  \caption{Cross-method reconstruction quality over frames 910--1009, averaged over the
+  \caption{Cross-method reconstruction quality over frames 800--899, averaged over the
   32 views, with both reconstructions using the same 100-frame segmentation examined in
   Section~\ref{sec:disc-sequences}. These values differ from Table~\ref{tab:quality}
-  because that table reports the complete 2,109-frame sequence, whereas this window covers
-  the frames on which the TaoGS reconstruction was evaluated. Upward and downward arrows
+  because that table reports the complete 2,109-frame sequence. Upward and downward arrows
   mark the metrics for which higher and lower values are better, respectively. The best
   value in each metric column is shown in bold.}
-  % 中文直译：910--1009 帧上的跨方法重建质量，按 32 个视角平均，两种重建均采用第~\ref{sec:disc-sequences}~节所考察的 100 帧分段。这些数值与表~\ref{tab:quality}~不同，因为该表报告的是完整的 2,109 帧序列，而本窗口只覆盖 TaoGS 重建所评估的帧。向上与向下箭头分别标示越高越好与越低越好的指标。各指标列中的最佳数值以粗体显示。
+  % 中文直译：800--899 帧上的跨方法重建质量，按 32 个视角平均，两种重建均采用第~\ref{sec:disc-sequences}~节所考察的 100 帧分段。这些数值与表~\ref{tab:quality}~不同，因为该表报告的是完整的 2,109 帧序列。向上与向下箭头分别标示越高越好与越低越好的指标。各指标列中的最佳数值以粗体显示。
   \label{tab:crossmethod}
   \par\vspace{8pt}
   \small
