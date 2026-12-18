@@ -492,31 +492,30 @@ and metric implementation. We compared PSNR, SSIM, and LPIPS at matching frame i
 so that each comparison covered the same instant of the performance.
 % 中文直译：我们对同一录像分别采用每段 100 帧、5 帧和 1 帧的设置运行 DualGS，最后一种设置逐帧独立重建。三次重建使用相同的渲染相机、参考图像、图像分辨率和指标实现。我们按帧号对齐 PSNR、SSIM 和 LPIPS，保证每次比较对应相同的表演时刻。
 
-Table~\ref{tab:quality} reports the per-frame quality statistics. The 1-frame batch achieves
+Table~\ref{tab:quality} reports the per-frame means of the three metrics. The 1-frame batch achieves
 the highest mean PSNR and SSIM and the lowest mean LPIPS. Its minimum PSNR is also higher:
 31.55~dB, compared with 24.29~dB for the 5-frame batch and 21.50~dB for the 100-frame batch.
 These results indicate better average reconstruction quality and a higher worst-frame PSNR
 for independent per-frame reconstruction in this comparison.
-% 中文直译：质量表报告逐帧质量统计。1帧批次取得最高的平均PSNR和SSIM，以及最低的平均LPIPS。其最低PSNR也更高，达到31.55 dB，而5帧批次和100帧批次分别为24.29 dB和21.50 dB。这些结果表明，在本次比较中，独立逐帧重建具有更好的平均重建质量和更高的最差帧PSNR。
+% 中文直译：质量表报告三个指标的逐帧均值。1帧批次取得最高的平均PSNR和SSIM，以及最低的平均LPIPS。其最低PSNR也更高，达到31.55 dB，而5帧批次和100帧批次分别为24.29 dB和21.50 dB。这些结果表明，在本次比较中，独立逐帧重建具有更好的平均重建质量和更高的最差帧PSNR。
 
 \begin{table}[H]
   \centering
-  \caption{Reconstruction quality over 2,109 aligned frames. PSNR is reported in dB;
-  SSIM and LPIPS are per-frame means. Higher PSNR and SSIM and lower LPIPS indicate better quality.}
-  % 中文直译：2,109个对齐帧的重建质量。PSNR单位为分贝；SSIM和LPIPS为逐帧均值。PSNR和SSIM越高、LPIPS越低表示质量越好。
+  \caption{Reconstruction quality over 2,109 aligned frames, reported as per-frame means.
+  PSNR is in dB. Upward and downward arrows mark the metrics for which higher and lower
+  values are better, respectively. The best value in each metric column is shown in bold.}
+  % 中文直译：2,109个对齐帧的重建质量，以逐帧均值报告。PSNR单位为分贝。向上与向下箭头分别标示越高越好与越低越好的指标。各指标列中的最佳数值以粗体显示。
   \label{tab:quality}
   \par\vspace{8pt}
   \small
   \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lrrrrrrr@{}}
+  \begin{tabular}{@{}lrrccc@{}}
     \toprule
-    Batch & Segment & Frames & \multicolumn{3}{c}{PSNR (dB)} & SSIM & LPIPS \\
-    \cmidrule(lr){4-6}
-          & (frames) & & Mean & Median & Min. & & \\
+    Batch & Segment (frames) & Frames & PSNR (dB) $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ \\
     \midrule
-    100-frame & 100 & 2109 & 31.2387 & 32.0107 & 21.50 & 0.9698 & 0.0349 \\
-    5-frame   & 5   & 2109 & 33.1965 & 33.3032 & 24.29 & 0.9783 & 0.0237 \\
-    1-frame   & 1   & 2109 & 34.1498 & 34.0447 & 31.55 & 0.9824 & 0.0188 \\
+    100-frame & 100 & 2109 & 31.2387 & 0.9698 & 0.0349 \\
+    5-frame   & 5   & 2109 & 33.1965 & 0.9783 & 0.0237 \\
+    1-frame   & 1   & 2109 & \textbf{34.1498} & \textbf{0.9824} & \textbf{0.0188} \\
     \bottomrule
   \end{tabular}
 \end{table}
