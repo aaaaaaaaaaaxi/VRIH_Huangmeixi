@@ -698,23 +698,36 @@ and recall its meaning over time.
 \section{Conclusion}
 \label{sec:conclusion}
 
-We developed a system that lets viewers explore individual movements after
-watching a Huangmei Opera performance in virtual reality. The system integrates two complementary
-representations of the same performer, a volumetric recording of the costumed
-performance and an animatable Gaussian avatar. The volumetric video preserves how gestures, footwork,
-and costume movements unfold together on stage. After the excerpt ends, viewers can
-ask about a movement they noticed. The system draws on a curated Huangmei Opera
-knowledge base to explain the movement and uses a semantic label for each sentence
-to retrieve a separately recorded SMPL-X sequence that drives the avatar.
-% 中文直译：本文开发了一套黄梅戏数字化系统，使观众能够在沉浸式观看演出后进一步探究具体的表演动作。系统将同一位演员身着戏服表演的体积视频与其可驱动高斯化身相结合。体积视频保留了舞台上手势、步法与戏服动态相互配合的过程。选段播放结束后，观众可就演出中注意到的动作提问。系统依据整理后的黄梅戏知识库生成讲解，并通过每一句话的语义标签检索演员单独录制的 SMPL-X 动作序列，驱动化身进行示范。
+Huangmei Opera transmits its cultural knowledge through the body: the timing of successive
+foot placements, the shape of a hand, the fall of a sleeve. A camera records the stage
+faithfully and still leaves the execution of a movement to the memory of whoever watches
+it. VolOpera addresses this by representing the same performer twice. The volumetric
+recording holds the performance in its dramatic context, with gestures, footwork, and
+costume motion unfolding together; the animatable avatar holds each movement in isolation,
+so that the movement can be requested and examined on its own.
+% 中文直译：黄梅戏通过身体传递其文化知识：连续落脚的时机、手的形状、衣袖的垂落。摄像机可以忠实地记录舞台，却仍把动作的执行方式留给观看者自行记忆。VolOpera 通过对同一位演员的两次表示来应对这一点。体积记录把表演保留在其戏剧情境中，手势、台步与戏服动态在其中一同展开；可驱动化身则把每个动作单独保留，使其可被调取与单独审视。
 
-For example, a viewer who notices the orchid-finger gesture can ask what it conveys
-in the scene and examine how the performer positions the fingers in a separate
-demonstration. Each demonstration remains traceable to a specific motion recording even
-as the explanation varies with the viewer's question. For the digital preservation
-of Huangmei Opera, this approach retains both the dramatic context in which a
-movement appears and the performer's own demonstration of how to execute it.
-% 中文直译：例如，观众在演出中注意到兰花指后，可以询问这一手势在当时的剧情中传达了什么含义，再通过独立示范细看演员各手指的相对位置。讲解内容随观众的提问而变化，每项示范则可追溯至演员单独录制的动作序列。对于黄梅戏的数字化保护，这一设计既保留了具体动作所处的戏剧情境，也保存了演员亲自示范这一动作的过程。
+Each explanation generated from the knowledge base carries a semantic label that resolves
+to a motion recording made by the performer, so that every sentence is tied to a specific
+instance of the practice it describes. A viewer who notices the orchid-finger gesture can
+ask what it conveys in the scene and then watch the performer's own fingers take that
+shape in a separate demonstration. The demonstration is not an illustration produced for
+the occasion but the performer's execution, recorded once and addressable for as long as
+the record survives.
+% 中文直译：知识库生成的每一段讲解都携带一个语义标签，指向演员录制的一条动作记录，因此每一句话都与其所描述的实践的具体实例相连。注意到兰花指的观众可以询问这一手势在当时的语境中传达了什么含义，随后在独立示范中观看演员自己的手指如何取势。示范并非为此次交流临时生成的插图，而是演员本人的执行，录制一次，并可长期调用。
+
+The reconstruction results reported here also show that fidelity in this setting is a
+matter of design rather than of model capacity alone: segment length governs how
+faithfully thin costume structures survive, and the trade-off between per-frame accuracy
+and the temporal coherence that playback requires is visible in the same measurements.
+These observations suggest a recording strategy that extends beyond a single excerpt:
+capture the performed event at the resolution the costume demands, record the individual
+movements separately so that they remain addressable, and connect the two through labels
+that a language model can resolve. Applied across the repertoire of a troupe, such a system
+could preserve not only what a performance looks like, but also how its movements are
+made, leaving later viewers and students a record they can question rather than a
+recording they can only watch.
+% 中文直译：此处报告的重建结果同时表明，在这一场景下，保真度是设计问题而非仅由模型能力决定：分段长度决定了轻薄戏服结构能够被保留到何种程度，而逐帧精度与回放所需的时序连贯性之间的权衡在同一组测量中清晰可见。这些观察提示了一种可推广到单个选段之外的记录策略：按戏服所需的精度采集演出事件，单独录制各动作使其保持可寻址，并通过语言模型能够解析的标签把两者连接起来。若应用于一个剧团的全部剧目，这样的系统所能保存的将不仅是演出看起来如何，还有这些动作是如何被做出来的——留给后来观众与后来学子的，是一份可以追问的记录，而不是一段只能观看的影像。
 
 % ===========================================================================
 
