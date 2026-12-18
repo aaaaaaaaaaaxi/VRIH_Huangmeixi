@@ -325,13 +325,14 @@ Gaussians. A denser set of skin Gaussians represents surface appearance and
 follows the motion interpolated from neighbouring joint Gaussians.
 % 中文直译：演员的手臂停下后，衣袖仍可能继续摆动。为记录衣袖轮廓与褶皱的变化，我们利用同步采集的多视角图像将演员与戏服一同重建，无需在人体上拟合布料模型。我们采用 DualGS，以一组稀疏的关节高斯跟踪运动，再由一组更密集的表面高斯表达外观，其运动通过对邻近关节高斯的运动进行插值得到。
 
-We divide the 2,109-frame excerpt into temporal segments for parallel
-reconstruction. Section~\ref{sec:disc-sequences} examines how segment length
-affects reconstruction quality. We export one Gaussian model per frame in PLY
+We divide the 2,109-frame excerpt into temporal segments of five frames for
+parallel reconstruction. Section~\ref{sec:disc-sequences} examines how segment
+length affects reconstruction quality and explains the choice made for the
+final system. We export one Gaussian model per frame in PLY
 format and apply the DualGS compression pipeline for streaming. During playback,
 viewers can change viewpoint while the sequence retains the timing of the
 original performance.
-% 中文直译：我们将共 2,109 帧的选段按时间分段并行重建，分段长度对重建质量的影响见第~\ref{sec:disc-sequences}~节。我们将每帧的高斯模型导出为 PLY 文件，再通过 DualGS 的压缩流程处理，以便流式传输。回放时，观众可自由切换视角，选段保持原演出的时序。
+% 中文直译：我们将共 2,109 帧的选段按每段 5 帧作时间分段并行重建。分段长度对重建质量的影响见第~\ref{sec:disc-sequences}~节，该节同时说明了最终系统所采用的这一设置。我们将每帧的高斯模型导出为 PLY 文件，再通过 DualGS 的压缩流程处理，以便流式传输。回放时，观众可自由切换视角，选段保持原演出的时序。
 
 \subsection{Animatable Gaussian avatar reconstruction}
 \label{sec:branch-avatar}
