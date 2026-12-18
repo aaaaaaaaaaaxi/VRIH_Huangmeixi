@@ -1,9 +1,7 @@
 # Ignore everything except the flat submission files.
 /*
 !/.gitignore
-!/Figure_1.jpg
 !/Figure_1.pdf
-!/Figure_2.png
 !/Figure_2.pdf
 !/Figure_3.pdf
 !/Figure_4.pdf
