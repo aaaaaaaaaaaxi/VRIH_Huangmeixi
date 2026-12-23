@@ -1,3 +1,4 @@
+%!TEX TS-program = xelatex
 \documentclass{VRIH2026}
 \IfFontExistsTF{Times New Roman}
   {\setmainfont{Times New Roman}}
@@ -43,28 +44,29 @@ with Complementary Digital Human Representations}
 \address[4]{Thrust of Computational Media and Arts,\\
 The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China}
 
-\abstract{{\bf Abstract:} In Huangmei Opera, cultural meaning is conveyed through the coordinated
-movement of the body, hands, face, and costume. Documenting
-this embodied cultural knowledge involves showing both how a movement unfolds in a scene
-and how the performer executes it. Volumetric video can reproduce intricate costume
-dynamics but offers limited support for demonstrating individual gestures or steps on demand. Animatable
-digital humans provide such flexibility, yet struggle to reproduce the complex deformation of
-loose stage costumes. We present a system that addresses these complementary requirements
-through two Gaussian representations of the same performer. A 4D Gaussian reconstruction captures
-the costumed performance from 32 camera views, preserving the visible interplay between bodily
-movement and costume dynamics. In a separate recording session, the same performer wears
-training attire and demonstrates gestures, footwork, and stylised body movements. We extract
-SMPL-X motion sequences from synchronised images captured from 32 viewpoints and use these
-sequences together with the corresponding images to reconstruct an animatable Gaussian avatar.
-To answer viewers' questions about Huangmei Opera, the Qwen3.7
-large language model generates explanations using information retrieved from a curated Huangmei
-Opera knowledge base. For each sentence of an explanation, the system retrieves
-a matching sequence from a library of 28 semantically labelled motion recordings and uses it
-to animate the Gaussian avatar. The system thus combines immersive viewing of the staged performance
-with interactive explanations and demonstrations of individual movements. By preserving both the staged performance and separate demonstrations by
-the same performer, the system enables future viewers to examine how the performer coordinates
-gestures, footwork, and body movements and to explore the cultural significance of these movements
-in Huangmei Opera.}
+\abstract{{\bf Abstract:} In Huangmei Opera, performers convey cultural meaning through
+coordinated gestures, footwork, facial expressions, and costume movement. Documenting this
+embodied knowledge requires faithfully reproducing the performer's appearance and
+movements on stage and explaining to viewers the cultural significance of these
+movements within a scene. Volumetric video captures intricate costume dynamics but cannot,
+on its own, explain what a gesture signifies in Huangmei Opera. Interactive digital
+humans can pair spoken explanations with demonstrations, though the complex deformation
+of loose stage costumes remains difficult to reproduce.
+Our system combines two Gaussian representations of the same performer.
+We recorded two sessions with 32 synchronised cameras. From the first recording,
+we reconstructed the costumed performance using 4D Gaussians. Viewers can change
+viewpoint to examine the interplay between body and costume throughout the scene.
+In the second session, the performer
+wore training attire to reduce occlusion while demonstrating gestures, footwork, and
+stylised body movements. We fitted SMPL-X to these images and used the resulting motion
+sequences together with the images to train an animatable Gaussian avatar.
+Qwen3.7 answers viewers' questions using passages retrieved from a
+curated Huangmei Opera knowledge base. For each sentence of the answer, the system
+retrieves one of 28 semantically labelled motion recordings to animate the avatar.
+By preserving both the staged performance and separate demonstrations by the same
+performer, the system enables future viewers to examine how the performer coordinates
+gestures, footwork, and body movements and to explore the cultural significance of
+these movements in Huangmei Opera.}
 
 \keywords{{\bf Keywords:} 3D Gaussian splatting; volumetric video; digital human; Chinese opera; intangible cultural heritage; virtual reality}
 

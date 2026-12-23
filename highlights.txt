@@ -1,6 +1,6 @@
 Highlights
 
-• VolOpera pairs volumetric video with a Gaussian avatar of the same performer
+• Volumetric video and a Gaussian avatar represent the same opera performer
 • 32 cameras capture how a Huangmei Opera performer's costume responds to movement
 • The avatar demonstrates gestures and steps from 28 recorded motion sequences
 • Semantic labels link each sentence of an explanation to a recorded movement

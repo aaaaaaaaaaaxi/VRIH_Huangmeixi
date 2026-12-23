@@ -1,4 +1,4 @@
-# Ignore everything except the flat submission files.
+# Track the submission files and the Chinese LaTeX manuscript.
 /*
 !/.gitignore
 !/Figure_1.pdf
@@ -6,5 +6,6 @@
 !/Figure_3.pdf
 !/Figure_4.pdf
 !/VRIH.tex
+!/VRIH_CN.tex
 !/VRIH2026.cls
 !/highlights.txt
