@@ -38,6 +38,7 @@
 \usepackage{bm}
 
 \begin{document}
+\raggedbottom
 
 % ===========================================================================
 % 稿件元信息
@@ -226,7 +227,8 @@ Each database entry links a unique movement identifier to a natural-language des
   \label{tab:motion}
   \par\vspace{8pt}
   \small
-  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{0.94}
+  \setlength{\tabcolsep}{4pt}
   \begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
     \toprule
     Category & Identifier & Movement or sung line \\
@@ -420,7 +422,6 @@ The 100-frame window shows how the scores vary between initialisations (Fig.~\re
   \label{fig:perframe}
 \end{figure}
 
-\newpage
 \subsection{Water-sleeve detail, flicker and the choice of segment length}
 \label{sec:qualitative}
 % 水袖细节、闪烁与分段长度的选择
@@ -428,7 +429,7 @@ The 100-frame window shows how the scores vary between initialisations (Fig.~\re
 Figure~\ref{fig:qualitative} compares the reconstructed water sleeves with the images recorded by camera~02. At frame~197, both 1f and 5f preserve the creases in the white fabric above the blue cuff. These creases are less distinct in 100f. At frame~929, the two overlapping edges of the sleeve are clearest in 1f. The upper edge softens in 5f and blends into the white background in 100f. At frame~1002, both 1f and 5f capture the narrow strip of fabric extending from the cuff and the fold at its tip. In 100f, the tip is difficult to distinguish from the rest of the sleeve.
 % 中文直译：图~\ref{fig:qualitative} 将水袖重建结果与相机 02 拍摄的原图进行对比。第 197 帧中，1f 和 5f 均保留了蓝色袖口上方白色布料的褶皱，100f 中的褶皱则较难辨认。第 929 帧中，水袖相互重叠的两层布边在 1f 中最为清晰。上层布边在 5f 中略显模糊，在 100f 中则与白色背景融为一体。第 1002 帧中，1f 和 5f 均还原了从袖口伸出的狭长布条及其末端的折叠形态，而在 100f 中，袖端的折叠部分与其余布料难以区分。
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{Figure_4.pdf}
   \caption{Water-sleeve detail in frames 197, 929 and 1002 (top to bottom). Columns show the reference image from camera~02 (GT) and DualGS reconstructions with segment lengths of 1, 5 and 100 frames (left to right). Each lower-left inset enlarges the region outlined by the dashed box. The crop is identical across columns within each row.}
