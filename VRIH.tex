@@ -1,29 +1,28 @@
 %!TEX TS-program = xelatex
 \documentclass{VRIH2026}
+
 \IfFontExistsTF{Times New Roman}
   {\setmainfont{Times New Roman}}
   {\setmainfont{TeX Gyre Termes}}
+
 \makeatletter
 \fancyhead[CO]{\bahao\@runhead}
 \makeatother
+\thispagestyle{empty}
+
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
-\def\dl{\displaystyle}
-\thispagestyle{empty}
-\usepackage{bm}
-\usepackage{multirow}
-\usepackage{braket}
-\usepackage{algorithm}
 \pdfstringdefDisableCommands{\renewcommand*{\bm}[1]{#1}}
+\usepackage{bm}
 
 \begin{document}
+\raggedbottom
 
 \ensubject{Computer Graphics Techniques}
 \ArticleType{Article}
 
-\title{Documenting Embodied Cultural Knowledge in Huangmei Opera
-with Complementary Digital Human Representations}
+\title{Documenting Embodied Cultural Knowledge in Huangmei Opera with Complementary Digital Human Representations}
 {Complementary Digital Human Representations for Huangmei Opera}
 
 \author[1]{Ning Tang}{}
@@ -44,29 +43,7 @@ with Complementary Digital Human Representations}
 \address[4]{Thrust of Computational Media and Arts,\\
 The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China}
 
-\abstract{{\bf Abstract:} In Huangmei Opera, performers convey cultural meaning through
-coordinated gestures, footwork, facial expressions, and costume movement. Documenting this
-embodied knowledge requires faithfully reproducing the performer's appearance and
-movements on stage and explaining to viewers the cultural significance of these
-movements within a scene. Volumetric video captures intricate costume dynamics but cannot,
-on its own, explain what a gesture signifies in Huangmei Opera. Interactive digital
-humans can pair spoken explanations with demonstrations, though the complex deformation
-of loose stage costumes remains difficult to reproduce.
-Our system combines two Gaussian representations of the same performer.
-We recorded two sessions with 32 synchronised cameras. From the first recording,
-we reconstructed the costumed performance using 4D Gaussians. Viewers can change
-viewpoint to examine the interplay between body and costume throughout the scene.
-In the second session, the performer
-wore training attire to reduce occlusion while demonstrating gestures, footwork, and
-stylised body movements. We fitted SMPL-X to these images and used the resulting motion
-sequences together with the images to train an animatable Gaussian avatar.
-Qwen3.7 answers viewers' questions using passages retrieved from a
-curated Huangmei Opera knowledge base. For each sentence of the answer, the system
-retrieves one of 28 semantically labelled motion recordings to animate the avatar.
-By preserving both the staged performance and separate demonstrations by the same
-performer, the system enables future viewers to examine how the performer coordinates
-gestures, footwork, and body movements and to explore the cultural significance of
-these movements in Huangmei Opera.}
+\abstract{{\bf Abstract:} Passing Huangmei Opera on to future generations through digital media requires both a faithful portrayal of the performer's appearance and movements on stage and an explanation of what those movements mean in the cultural context of each scene. Volumetric video captures intricate costume dynamics but cannot, on its own, explain what a gesture signifies in Huangmei Opera. Interactive digital humans can pair spoken explanations with demonstrations, though the complex deformation of loose stage costumes remains difficult to reproduce. Our system combines two Gaussian representations of the same performer. We recorded two sessions with 32 synchronised cameras. From the first recording, we reconstructed the costumed performance using 4D Gaussians. Viewers can change viewpoint to examine the interplay between body and costume throughout the scene. In the second session, the performer wore training attire to reduce occlusion while demonstrating gestures, footwork, and stylised body movements. We fitted SMPL-X to these images and used the resulting motion sequences together with the images to train an animatable Gaussian avatar. Qwen3.7 answers viewers' questions using passages retrieved from a curated Huangmei Opera knowledge base. For each sentence of the answer, the system retrieves one of 28 semantically labelled motion recordings to animate the avatar. By preserving both the staged performance and separate demonstrations by the same performer, the system enables future viewers to examine how the performer coordinates gestures, footwork, and body movements and to explore the cultural significance of these movements in Huangmei Opera.}
 
 \keywords{{\bf Keywords:} 3D Gaussian splatting; volumetric video; digital human; Chinese opera; intangible cultural heritage; virtual reality}
 
@@ -75,74 +52,21 @@ these movements in Huangmei Opera.}
 \section{Introduction}
 \label{sec:intro}
 
-Recent advances in 3D Gaussian splatting enable the reconstruction of visually detailed
-3D sequences of human movement from synchronised multi-view recordings \cite{3,4}.
-When presented as volumetric video, these sequences allow viewers to change their
-viewpoint as the recorded action unfolds \cite{8,9,10}. This freedom is particularly
-useful for documenting traditional Chinese opera, where the spatial relationships
-that shape a performance range from the arrangement of the fingers within a gesture
-to the path an actor traces across the stage.
+As a form of intangible cultural heritage, Chinese opera draws on knowledge and skills transmitted across generations and continually recreated through practice \cite{1}. Huangmei Opera, a regional form centred on Anhui and Hubei, was included in China's first national list of intangible cultural heritage in 2006 \cite{2}. In Huangmei Opera, performers enact the story and pass on knowledge through bodily practice. They coordinate stylised gestures, stage steps and postures with their singing to portray characters and convey emotion.
 
-As a form of intangible cultural heritage, Chinese opera draws on knowledge and skills
-transmitted across generations and continually recreated through practice \cite{1}.
-Huangmei Opera, a regional form centred on Anhui and Hubei, was included in China's
-first national list of intangible cultural heritage in 2006 \cite{2}. Drawing on Taylor's
-2003 account of embodied cultural memory \cite{taylor}, we understand
-\emph{embodied cultural knowledge} as knowledge enacted and transmitted through
-bodily practice. In Huangmei Opera, performers express this knowledge through
-stylised gestures, stage steps, and bodily postures coordinated with their singing.
-These practices help performers portray characters, convey emotion, and shape
-the meaning of the narrative.
+Three-dimensional Gaussian splatting (3DGS) enables detailed reconstruction of human movement from synchronised multi-view recordings \cite{3,4}. Volumetric video of the reconstructed performance lets viewers change their viewpoint as the action unfolds \cite{8,9,10}. In Huangmei Opera, this flexibility helps viewers examine movements at different scales, from the placement of individual fingers to the path a performer traces across the stage. During a water-sleeve gesture, for example, a frontal view reveals how the performer coordinates footwork, a turn of the torso, and a sweep of the arm. A side view shows how the sleeve unfurls, turns over, and settles as the arm rises and falls, revealing subtle changes in the sleeve's contour and the folds of the fabric.
 
-Volumetric video reconstructed using 3D Gaussian splatting (3DGS) allows viewers
-to observe these bodily practices from multiple viewpoints. During a water-sleeve
-gesture, for example, a frontal view shows how the performer coordinates footwork,
-a turn of the torso, and a sweep of the arm. From the side, viewers can follow
-how the rise and fall of the arm cause the sleeve to unfurl, turn over, and settle.
-Gaussian volumetric video can reproduce subtle changes in the sleeve's contour
-and the folds of the fabric with high visual fidelity.
+Even a visually faithful recording can leave the meaning of a gesture open to interpretation. Viewers observing the orchid-finger gesture (\emph{lanhuazhi}), a distinctive hand shape in Chinese opera, can examine each finger from several angles and still wonder what the gesture conveys in the scene and why the performer uses it at that particular moment. \emph{Interactivity} allows viewers to ask for an explanation grounded in the dramatic context and a demonstration of the gesture.
 
-Even a visually faithful recording can leave the meaning of a gesture open to
-interpretation. Viewers observing the orchid-finger gesture (\emph{lanhuazhi}),
-a distinctive hand shape in Chinese opera, can examine each finger from several
-angles and still wonder what the gesture conveys in the scene and why the performer
-uses it at that particular moment. \emph{Interactivity} allows viewers to ask for
-an explanation grounded in the dramatic context and a demonstration of the gesture.
+We therefore present a system that integrates two complementary digital human representations to connect a recorded Huangmei Opera performance with interactive explanations of its movements. We reconstruct a solo excerpt from \emph{Emperor's Female Son-in-Law} as a volumetric video. The reconstruction faithfully reproduces the performer's appearance and movement across the stage, including how the costume changes shape with each gesture. Viewers can follow the performer's lip movements while hearing the corresponding vocal delivery and melodic phrasing on the original soundtrack. An animatable Gaussian avatar of the same performer demonstrates individual movements on request, accompanied by explanations drawn from a Huangmei Opera knowledge base.
 
-We therefore present a system that integrates two complementary digital human
-representations to connect a recorded Huangmei Opera performance with
-interactive explanations of its movements. We reconstruct a solo excerpt from
-\emph{Emperor's Female Son-in-Law} as a volumetric video. The reconstruction
-faithfully reproduces the performer's appearance and movement across the stage,
-including how the costume changes shape with each gesture. Viewers can follow
-the performer's lip movements while hearing the corresponding vocal delivery
-and melodic phrasing on the original soundtrack. An animatable Gaussian avatar
-of the same performer demonstrates individual movements on request, accompanied
-by explanations drawn from a Huangmei Opera knowledge base.
-
-Viewers first watch the volumetric performance from viewpoints of their choice.
-Once playback ends, they can ask the avatar about a gesture or step they noticed.
-Each sentence of the reply carries a semantic label that retrieves a corresponding
-recording, either an opera movement or an everyday conversational action.
-Viewers can thus revisit a movement in isolation
-while hearing how it contributes to the scene, connecting the performer's physical
-execution with its dramatic meaning.
+Viewers first watch the volumetric performance from viewpoints of their choice. Once playback ends, they can ask the avatar about a gesture or step they noticed. Each sentence of the reply carries a semantic label that retrieves a corresponding recording, either an opera movement or an everyday conversational action. Viewers can thus revisit a movement in isolation while hearing how it contributes to the scene, connecting the performer's physical execution with its dramatic meaning.
 
 We make three contributions.
 \begin{enumerate}
-\item A dual-representation framework pairs a volumetric record of a costumed
-performance with an animatable Gaussian avatar of the same performer. We document
-the capture, reconstruction, compression, and deployment decisions and examine how
-segment length affects frame-wise fidelity in DualGS
-(Sections~\ref{sec:method} and~\ref{sec:challenges}).
-\item A dedicated 32-view capture workflow and semantic movement library make
-recorded gestures, steps, and dramatic passages independently retrievable. Each SMPL-X
-sequence retains the relative timing of body pose, hand articulation, facial expression,
-and jaw movement (Sections~\ref{sec:branch-avatar} and~\ref{sec:motion}).
-\item A dialogue mechanism draws on a curated Huangmei Opera knowledge base to
-generate explanations. A semantic label for each sentence links the explanation to a
-recorded SMPL-X sequence that drives the avatar
-(Section~\ref{sec:runtime}).
+\item A dual-representation framework pairs a volumetric record of a costumed performance with an animatable Gaussian avatar of the same performer. We document the capture, reconstruction, compression, and deployment decisions and examine how segment length affects frame-wise fidelity in DualGS (Sections~\ref{sec:method} and~\ref{sec:experiments}).
+\item A dedicated 32-view capture workflow and semantic movement library make recorded gestures, steps, and dramatic passages independently retrievable. Each SMPL-X sequence retains the relative timing of body pose, hand articulation, facial expression, and jaw movement (Sections~\ref{sec:branch-avatar} and~\ref{sec:motion}).
+\item A dialogue mechanism draws on a curated Huangmei Opera knowledge base to generate explanations. A semantic label for each sentence links the explanation to a recorded SMPL-X sequence that drives the avatar (Section~\ref{sec:runtime}).
 
 \end{enumerate}
 
@@ -152,527 +76,329 @@ recorded SMPL-X sequence that drives the avatar
 \subsection{Digital representation of traditional Chinese opera}
 \label{sec:rw-opera}
 
-Research on the digital presentation of Chinese opera has explored how to recreate
-stage performances, engage audiences, and convey the cultural context of a performance.
-In a study of Kunqu Opera, a Gaussian volumetric reconstruction received higher ratings
-than both planar video and a mesh character driven by motion capture for visual experience,
-immersion, cultural understanding, and motivation to engage \cite{7}. In an interactive
-Cantonese Opera experience, participants used singing and gestures to control point-cloud
-effects in a scene featuring volumetrically captured performers \cite{14}. Other work has used situated
-storytelling in virtual reality to place opera performances in their historical and material
-contexts \cite{15}. These studies illustrate how volumetric capture
-and interactive presentation can bring opera performances into virtual environments.
+Research on the digital presentation of Chinese opera has explored how to recreate stage performances, engage audiences, and convey the cultural context of a performance. In a study of Kunqu Opera, a Gaussian volumetric reconstruction received higher ratings than both planar video and a mesh character driven by motion capture for visual experience, immersion, cultural understanding, and motivation to engage \cite{7}. In an interactive Cantonese Opera experience, participants used singing and gestures to control point-cloud effects in a scene featuring volumetrically captured performers \cite{14}. Other work has used situated storytelling in virtual reality to place opera performances in their historical and material contexts \cite{15}. These studies illustrate how volumetric capture and interactive presentation can bring opera performances into virtual environments.
 
 \subsection{Volumetric video and dynamic Gaussian reconstruction}
 \label{sec:rw-volumetric}
 
-Research on volumetric video has explored how viewers can choose where to stand
-and what to look at as a recorded event unfolds. Early systems reconstructed
-textured geometry from multiple views to support free-viewpoint playback
-\cite{8,9}. Subsequent work developed production workflows for immersive
-extended reality \cite{10} and explored the use of volumetric recordings
-in storytelling \cite{11}, including museum narratives in augmented reality
-\cite{12}. Studies of volumetric avatars have also examined social presence
-in virtual environments \cite{13}. These applications give viewers six degrees
-of freedom to explore a recorded scene while the action retains its original
-timing.
+Research on volumetric video has explored how viewers can choose where to stand and what to look at as a recorded event unfolds. Early systems reconstructed textured geometry from multiple views to support free-viewpoint playback \cite{8,9}. Subsequent work developed production workflows for immersive extended reality \cite{10} and explored the use of volumetric recordings in storytelling \cite{11}, including museum narratives in augmented reality \cite{12}. Studies of volumetric avatars have also examined social presence in virtual environments \cite{13}. These applications give viewers six degrees of freedom to explore a recorded scene while the action retains its original timing.
 
 \label{sec:rw-gaussians}
-Reconstructing a moving performer for free-viewpoint playback requires preserving
-visual detail through rapid motion and occlusion while keeping rendering costs low.
-3D Gaussian splatting supports real-time rendering by representing a scene with
-explicit anisotropic Gaussian primitives \cite{3}. For human performance capture,
-DualGS improves tracking under occlusion and fast movement \cite{4}. TaoGS
-separates motion from appearance and adapts the Gaussian representation to
-changes in surface topology during long sequences \cite{27}. These dynamic methods
-use tracking to maintain continuity across frames, whereas independent frame
-reconstruction allows each frame to be optimised for its own visual detail.
+3D Gaussian splatting enables real-time rendering of novel views by representing a scene with anisotropic Gaussians~\cite{3}. For dynamic performances, a further challenge is to maintain correspondence across frames as the performer moves. HiFi4G~\cite{hifi4g} divides a sequence into segments using keyframes. Within each segment, a coarse deformation graph tracks the performer's motion, while a finer graph encourages neighbouring Gaussians to move together. DualGS~\cite{4}, TaoGS~\cite{taogs} and RePerformer~\cite{reperformer} all use separate sets of Gaussians to represent motion and appearance. DualGS focuses on robust tracking during rapid motion and occlusion. To handle changes in scene topology, TaoGS uses spatiotemporal tracking and photometric cues to identify regions where new Gaussians are needed, for example when a performer removes a jacket. RePerformer links motion and appearance Gaussians in a canonical space so that the same model can replay a recorded performance and synthesise variations of its movements.
 
-\subsection{Animatable Gaussian digital humans}
+\subsection{Digital humans for cultural interpretation and performance demonstration}
 \label{sec:rw-avatar}
 
-A central challenge in animating digital humans is to preserve a performer's
-appearance across a range of poses and expressions. GaussianAvatar reconstructs
-an animatable human from a single video \cite{16}, while SplattingAvatar embeds
-Gaussians in a deformable mesh for real-time animation \cite{17}. DEGAS combines
-full-body motion with detailed facial expressions \cite{18}. Pruned local
-blendshapes reduce the computational cost of animating Gaussian avatars on
-mobile headsets \cite{5}. Together, these studies show how Gaussian avatars
-can reproduce expressive movements within the rendering constraints of
-interactive applications.
+Digital humans can help visitors explore cultural practices through both conversation and demonstration. In oral history and virtual history lessons, visitors' questions can guide the selection of recorded testimony or the actions of a virtual instructor~\cite{artstein2016,26}. When a visitor asks how a craft technique or a dance step is performed, the instructor also needs to show the movement. A common approach is to transfer recorded motion to a rigged, textured mesh. Museum demonstrations of traditional crafts and live presentations of Korean traditional dance use this approach to animate a character with the movements of a practitioner~\cite{ringas2022,kim2025dance}.
 
-\subsection{Conversational virtual humans with grounded knowledge}
-\label{sec:rw-dialogue}
-
-Conversational virtual humans allow visitors to guide a cultural presentation
-through their own questions. In a virtual reality study of history education, researchers
-have used large language models to let virtual agents switch roles and select
-actions suited to the dialogue \cite{26}. Retrieval-augmented
-generation draws on relevant source material to inform an answer \cite{21},
-while speech recognition with FunASR \cite{22,23} and speech synthesis with
-Qwen3-TTS \cite{25} support spoken exchanges. Together, these approaches
-allow a virtual human to explain a topic using selected sources and accompany
-the explanation with a relevant action.
+Recent research on digital humans has increasingly turned to Gaussian splatting for its ability to render fine details of a performer's appearance realistically in real time. Animatable Gaussian avatars learn the performer's appearance from images and model how it changes with pose and expression parameters~\cite{16,18}. In hybrid representations, a deformable mesh controls the overall movement while Gaussians attached to its surface capture fine surface details without requiring a dense mesh~\cite{17}. Recent conversational systems combine speech-driven facial animation with full-body Gaussian rendering in real time~\cite{hireco,ico3d}, and pruning pose-dependent blendshapes reduces the cost of animation on mobile headsets~\cite{5}. Few studies have explored how Gaussian avatars can combine spoken answers with demonstrations of performance techniques. This approach holds promise for cultural interpretation because viewers could see how a gesture is performed as they hear what it means in a particular scene.
 
 \section{Method}
 \label{sec:method}
 
-\subsection{System overview}
+\subsection{Overview of the proposed method}
 \label{sec:overview}
 
-The system presents a Huangmei Opera excerpt in two stages. Viewers first watch
-the costumed performance as a volumetric video. They can change viewpoint to
-observe how the performer's gestures alter the silhouette and folds of the costume.
-After the excerpt ends, viewers can ask a Gaussian avatar of the same performer
-about Huangmei Opera and request demonstrations of individual movements.
+In theatre and opera, volumetric video lets viewers change their viewpoint as a recorded performance unfolds \cite{8,9,10}. In Huangmei Opera, the same costume that makes a gesture visible across the stage can obscure how the performer executes it. A water sleeve, for instance, extends the sweep of the arm but can hide the wrist. We therefore record a costumed performance and a separate set of movement demonstrations.
 
-Fig.~\ref{fig:overview} shows the virtual reconstruction of the Yuqingtang opera stage
-in Qimen County, Huangshan, Anhui Province. This Qing-dynasty ancestral-hall stage hosted
-local opera and community activities \cite{6}. Viewers can move around the virtual stage
-to observe the volumetric performance from different angles.
+We construct two Gaussian representations of the same performer (Fig.~\ref{fig:pipeline}). The first preserves the timing of the staged performance, including the motion of the costume. The second is an animatable avatar that can demonstrate individual movements on request. We index each demonstration by its meaning so that a spoken explanation can be paired with the corresponding recording.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{Figure_1.pdf}
-  \caption{The reconstructed Yuqingtang opera stage in VR. Viewers first watch a volumetric
-  Huangmei Opera performance (a) and then speak with a Gaussian avatar of the same performer (b).}
-  \label{fig:overview}
-\end{figure}
-
-Fig.~\ref{fig:pipeline} shows how two offline reconstruction pipelines support
-this interaction. We use DualGS to reconstruct the costumed performance as a
-continuous sequence (a). From a separate recording session with the same performer
-in training attire, we build an animatable Gaussian avatar and a library of
-individually retrievable movements (b). During dialogue in Unity, the system
-uses the viewer's question to select a relevant demonstration by its semantic
-label. This link requires no frame-level alignment between the two recordings.
-
-\begin{figure}[!t]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{Figure_2.pdf}
-  \caption{System pipeline. (a) DualGS reconstructs the costumed performance for volumetric viewing.
-  (b) Multi-view recordings and SMPL-X parameters support Gaussian avatar training and motion library
-  construction. In Unity, the avatar answers questions and demonstrates movements when relevant.}
+  \caption{Two uses of 32-view capture. (a) DualGS reconstructs the performer in costume for free-viewpoint playback. (b) Recordings in training attire provide images and SMPL-X sequences for avatar training. The dialogue system selects annotated sequences to animate the avatar in Unity.}
   \label{fig:pipeline}
 \end{figure}
 
-\subsection{Multi-view capture and foreground extraction}
+\subsection{Multi-view data acquisition and preprocessing}
 \label{sec:capture}
-A professional Huangmei Opera performer took part in two 32-view recording sessions.
-For the first session, the performer wore full stage costume and performed the passage
-known by its opening line, \emph{Wei jiu Li Lang li jia yuan}, from
-\emph{Emperor's Female Son-in-Law}. The synchronised views record the actor and costume
-together throughout the excerpt. In the second session, the performer wore training attire
-to reduce occlusion of the body during pose estimation. We recorded training poses,
-conversational actions, individual opera movements, and short dramatic excerpts.
 
-The 32 views were recorded with a mixed lens configuration: 16 wide-angle cameras
-with a horizontal field of view between 58.9$^\circ$ and 60.1$^\circ$, 8 standard
-cameras between 45.9$^\circ$ and 47.1$^\circ$, and 8 telephoto cameras between
-21.8$^\circ$ and 23.2$^\circ$. All cameras captured at 4096$\times$3000 pixels,
-and the frames were downsampled to 2048$\times$1500 pixels for reconstruction and
-evaluation.
+For the volumetric recording, we chose a well-known passage from \emph{Emperor's Female Son-in-Law} that begins with the line \emph{Wei jiu Li Lang li jia yuan}. This classic Huangmei Opera excerpt lets viewers observe how the performer coordinates gestures and footwork with the singing and how the costume responds to these movements.
 
-To separate the performer from the recording background, we manually outlined
-the foreground in the first frame to create an initial mask. We supplied this mask
-to MatAnyone~2 \cite{28}, which estimated an alpha matte for each subsequent frame.
-We used the resulting mattes to extract the performer and clothing from the
-multi-view recordings before reconstruction.
+After consulting the performer, we planned to record 41 motion sequences during the capture session for the interactive avatar. Drawing on our experience with performance capture, we selected 13 movements specifically to cover a wide range of poses so that the model could reproduce the performer's appearance across different body positions, hand shapes and mouth movements. These included reaching upwards and forwards, squatting and standing up, forming the numbers one to nine with the fingers, and speaking with the arms relaxed at the sides.
 
-\subsection{Volumetric performance reconstruction}
+We selected 11 conversational actions, including greetings and nods, to make everyday exchanges with the avatar feel more natural. The remaining 17 Huangmei Opera movements support explanations of performance techniques. They include seven hand gestures, four stage steps and six short solo sequences. The orchid-finger gesture illustrates finger placement, while \emph{yuanchang}, a circular gliding walk, shows the sequence of foot placements and changes of direction. Five solo sequences pair movements with sung lines, and the sixth captures \emph{liangxiang}, a stylised pose that combines posture and gaze.
+
+We recorded a professional Huangmei Opera performer in two sessions using 32 synchronised cameras. In the first session, we captured 2,109 frames of the performer presenting the selected excerpt in full stage costume. In the second session, the performer wore training attire to reduce occlusion during pose estimation. We recorded a total of 8,135 frames across the 41 motion sequences.
+
+The camera array comprised 16 wide-angle cameras with horizontal fields of view of 58.9$^\circ$--60.1$^\circ$, eight standard cameras (45.9$^\circ$--47.1$^\circ$) and eight telephoto cameras (21.8$^\circ$--23.2$^\circ$). To balance reconstruction quality and speed, we downsampled the images from 4096$\times$3000 to 2048$\times$1500 pixels and used this resolution for both reconstruction and evaluation.
+
+To separate the performer from the recording background, we manually outlined the foreground in the first frame to create an initial mask. We supplied this mask to MatAnyone~2 \cite{28}, which estimated an alpha matte for each subsequent frame. We used the resulting mattes to extract the performer and clothing from the multi-view recordings before reconstruction.
+
+\subsection{Volumetric reconstruction}
 \label{sec:branch-volumetric}
-A sleeve can continue to move after the performer's arm comes to rest.
-To capture changes in its contour and folds without fitting a cloth model to
-the body, we reconstruct the performer and costume together from the synchronised
-views. We use DualGS \cite{4}, which tracks motion with a sparse set of joint
-Gaussians. A denser set of skin Gaussians represents surface appearance and
-follows the motion interpolated from neighbouring joint Gaussians.
 
-We divide the 2,109-frame excerpt into temporal segments of five frames for
-parallel reconstruction. Section~\ref{sec:disc-sequences} examines how segment
-length affects reconstruction quality and explains the choice made for the
-final system. We export one Gaussian model per frame in PLY
-format and apply the DualGS compression pipeline for streaming. During playback,
-viewers can change viewpoint while the sequence retains the timing of the
-original performance.
+To preserve subtle changes in the contours and folds of the sleeves and faithfully reproduce the performer's three-dimensional form in motion, we chose to reconstruct the performance as Gaussian volumetric video from synchronised image sequences captured from 32 viewpoints. Specifically, we use DualGS \cite{4} to track motion with a sparse set of joint Gaussians. A denser set of skin Gaussians represents surface appearance and follows the motion interpolated from neighbouring joint Gaussians.
+
+To process the 2,109-frame performance in parallel, we initially divided it into segments of 100 frames. During playback, we observed that parts of the performer's silhouette could lose definition towards the end of a segment. We therefore varied how long DualGS tracked motion before reinitialisation. Each segment starts with an independently reconstructed frame. DualGS then tracks motion within the segment, and the next segment starts afresh.
+
+For playback we use five frames per segment. This limits the propagation of motion estimates to four subsequent frames while retaining tracking within each segment. Section~\ref{sec:segment-length} compares this setting with 100-frame segments and independent reconstruction of every frame. We export one Gaussian model per frame in PLY format and compress the models with the DualGS pipeline for streaming in the original frame order.
 
 \subsection{Animatable Gaussian avatar reconstruction}
 \label{sec:branch-avatar}
 
-To replay individual demonstrations on demand, we fit SMPL-X to the multi-view
-images from the second session frame by frame \cite{19,20}. Body and hand poses
-describe how the performer coordinates a step with a gesture. Facial expression
-and jaw parameters capture concurrent changes in expression and mouth shape.
+To replay individual demonstrations on demand, we fit SMPL-X to the multi-view images from the second session frame by frame \cite{19,20}. Body and hand poses describe how the performer coordinates a step with a gesture. Facial expression and jaw parameters capture concurrent changes in expression and mouth shape.
 
-We pair the images from all 41 sequences with their fitted SMPL-X parameters
-to train a single Gaussian avatar of the performer. We use pruned local
-blendshapes \cite{5} to model how the appearance of each body region changes
-with pose. The method reduces the model size by removing blendshapes for
-Gaussians whose attributes vary little across poses.
+We pair the images from all 41 sequences with their fitted SMPL-X parameters to train a single Gaussian avatar of the performer. We adopt the method proposed by ZHAN et al.~\cite{5}. It uses local blendshapes to model how the appearance of each body region changes with pose. To reduce model size, it removes the blendshapes of Gaussians whose attributes vary little across poses.
 
-At runtime, our in-house Unity plugin applies a selected SMPL-X sequence to the
-trained avatar and renders the movement. This allows us to add recordings in
-the same parameter format without retraining the appearance model.
+Once trained, the avatar can perform additional movements recorded in the same SMPL-X parameter format without retraining the appearance model.
 
-\subsection{Semantic movement library}
+\subsection{Construction of a semantic Huangmei Opera motion database}
 \label{sec:motion}
-Of the 41 sequences used for avatar training, we also annotate 28 for retrieval.
-Each entry pairs a movement identifier and a natural-language description with
-a complete SMPL-X sequence. Table~\ref{tab:motion} groups these entries into
-conversational actions, hand gestures, stage steps, and dramatic excerpts.
 
-For the orchid-finger gesture, the fingers take up distinct positions even when the
-wrist barely moves. For \emph{yuanchang} (a circular gliding walk), viewers
-need to see successive foot placements and the path across the stage.
-Retrieving the full recording in each case preserves the timing of the
-performer's hand movements, body poses, and facial expressions.
+We annotated 28 of the 41 training sequences for retrieval during dialogue. The remaining 13 contribute to avatar training only. We grouped the 28 recordings by their role in the interaction (Table~\ref{tab:motion}). Everyday actions accompany conversation. Individual gestures and steps allow the viewer to examine a specific technique. The dramatic passages show how movements accompany sung lines and how the performer combines posture and gaze when entering the stage.
+
+Each database entry links a unique movement identifier to a natural-language description and a complete SMPL-X sequence. The description distinguishes movements within a category, such as \emph{yuanchang} and the \emph{qingyi}-style gait. The identifier selects the entire recording, preserving the relative timing of footsteps, hand movements and facial expressions throughout the demonstration.
 
 \begin{table}[H]
   \centering
-  \caption{The 28 recordings available for retrieval, grouped by their role in dialogue and performance.}
+  \caption{Movement identifiers and descriptions for the 28 recordings available during dialogue. The five sung lines identify the corresponding dramatic passages.}
   \label{tab:motion}
   \par\vspace{8pt}
   \small
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+  \renewcommand{\arraystretch}{0.94}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
     \toprule
-    Action category & Action content \\
+    Category & Identifier & Movement or sung line \\
     \midrule
-    Everyday conversational actions & Neutral pose; greeting; opera-style salutation;
-    chin-touching; temple-smoothing; nodding; head-shaking; thoughtful frown; anger;
-    surprise. \\
-    Opera movements: basic hand gestures & Orchid fingers; open palms; cloud-hand movements
-    (forward and reverse); praise gesture; opening a door; picking a flower; grooming. \\
-    Opera movements: basic stage steps & Cloud step; quick small steps; yuanchang (circular
-    gliding walk); qingyi-style gait. \\
-    Plot-specific movements & Five selected excerpts combining stylised body movements and choreographed movements with
-    their corresponding sung lines. \\
+    Stage steps (4) & \texttt{action\_001} & \emph{Cuobu} step to express anxiety \\
+     & \texttt{action\_002} & Gliding cloud step \\
+     & \texttt{action\_003} & \emph{Yuanchang} at a walk or run \\
+     & \texttt{action\_004} & \emph{Qingyi} gait \\
+    \midrule
+    Hand gestures (7) & \texttt{action\_006} & Orchid fingers (one- and two-finger variants) \\
+     & \texttt{action\_007} & Open both palms \\
+     & \texttt{action\_008} & Open a door \\
+     & \texttt{action\_009} & Pick a flower \\
+     & \texttt{action\_010} & Apply make-up \\
+     & \texttt{action\_011} & Gesture of praise \\
+     & \texttt{action\_012} & Forward and reverse cloud hands \\
+    \midrule
+    Conversational actions (11) & \texttt{action\_005} & Fold both hands lightly at the abdomen \\
+     & \texttt{action\_013} & Greet the viewer \\
+     & \texttt{action\_014} & Give an opera-style salute \\
+     & \texttt{action\_015} & Touch the chin in thought \\
+     & \texttt{action\_016} & Smooth the hair at the temples \\
+     & \texttt{action\_017} & Nod in agreement \\
+     & \texttt{action\_018} & Shake the head gently \\
+     & \texttt{action\_019} & Cover the mouth while chuckling \\
+     & \texttt{action\_020} & Frown and touch the forehead \\
+     & \texttt{action\_021} & Hold loose fists at the waist \\
+     & \texttt{action\_022} & Rest a hand over the heart \\
+    \midrule
+    Dramatic passages (6) & \texttt{action\_023} & \emph{I left home to save Li Lang. Who knew I would top the imperial examination?} \\
+     & \texttt{action\_024} & \emph{How fresh the palace flowers look on my hat!} \\
+     & \texttt{action\_025} & \emph{I too rode a horse along the imperial avenue.} \\
+     & \texttt{action\_026} & \emph{Beneath the official’s hat was a woman all along.} \\
+     & \texttt{action\_027} & \emph{Husband and wife in love, flowers in bloom and the moon full.} \\
+     & \texttt{action\_028} & Strike an entrance pose (\emph{liangxiang}) combining posture and gaze \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Knowledge-grounded dialogue and semantic motion retrieval}
+\label{sec:runtime}
+
+We organised material on Huangmei Opera plots, performance techniques and cultural context into a text knowledge base. Its five files cover the history and repertoire of Huangmei Opera, the plot and lyrics of \emph{Emperor's Female Son-in-Law}, gestures and footwork, traditional opera stages, and the performer's recollections of training and volumetric capture. The file on movement relates specific gestures to the lyrics. For example, in the opening line of the recorded excerpt, \emph{Wei jiu Li Lang li jia yuan}, the performer points with two fingers to indicate home or the direction of departure.
+
+When a viewer asks a question, FunASR, a speech recognition toolkit that supports Paraformer~\cite{22,23}, transcribes the viewer's speech. The backend uses the transcript to retrieve relevant passages from the knowledge base and sends them together with the question to Qwen3.7~\cite{24}. This retrieval-augmented generation (RAG) process~\cite{21} provides the textual basis for the explanation.
+
+We supply Qwen3.7 with the identifiers and descriptions in Table~\ref{tab:motion} together with the following prompt.
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\small
+\hrule
+\medskip
+\noindent\textbf{Dialogue prompt}\par
+\smallskip
+\noindent Speak to me as Xiaomei, a Huangmei Opera performer. Answer in conversational English and focus on explaining Huangmei Opera. Do not describe your own movements. Aim for five to seven sentences per answer. Begin each sentence with \texttt{[action=action\_NNN]} to indicate the movement you have chosen for that sentence. Choose an action from Table~\ref{tab:motion} and use its identifier exactly as listed.
+\par\medskip
+\hrule
+\end{minipage}
+\par\medskip
+
+The backend uses the identifier at the start of each sentence to select the corresponding motion sequence. A sentence explaining a technique can trigger a gesture, a step or a dramatic passage, while a general remark can be accompanied by a conversational action. Qwen3-TTS \cite{25} synthesises the explanation using a personalised voice model trained on authorised speech samples from the performer.
+
+Together, the volumetric recording and the animatable avatar let viewers examine a movement both in its dramatic context and in a separate demonstration.
+
+\subsection{VR system integration}
+\label{sec:stage}
+\label{sec:playback}
+\label{sec:demonstration}
+
+We integrated both Gaussian representations of the performer into a single Unity scene so that viewers could watch the costumed performance and then ask the avatar to demonstrate movements on the same virtual stage (Fig.~\ref{fig:overview}). We modelled the stage as a polygon mesh based on the Yuqingtang opera stage in Qimen County, Huangshan, Anhui Province. This Qing-dynasty ancestral-hall stage hosted local opera performances and community activities~\cite{6}. The client ran in Unity 2022.3.62f3c1 on a workstation equipped with an NVIDIA RTX A5000 GPU (24~GB). Viewers explored the stage through a Meta Quest~3 headset tethered to the workstation.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{Figure_1.pdf}
+  \caption{The reconstructed Yuqingtang stage in VR. (a) The costumed performance in volumetric video. (b) Dialogue with the animatable Gaussian avatar of the same performer.}
+  \label{fig:overview}
+\end{figure}
+
+During playback, DynGSplat-Unity streams and renders the compressed DualGS sequence on the workstation~\cite{4}. We reconstructed the sequence in five-frame segments. The client plays the excerpt from \emph{Emperor's Female Son-in-Law} at the source rate of 22 frames per second with the original soundtrack. Viewers can move from a frontal view of the performer's footwork to a side view of the sleeves as they follow the sweep of the arms, without interrupting the performance.
+
+When the excerpt and its soundtrack end, the Unity client switches from volumetric playback to the animatable Gaussian avatar on the same stage. Viewers can now ask about a gesture or step they noticed during the performance. The client sends the spoken question to the cloud backend over WebSocket. The backend processes the question as described in Section~\ref{sec:runtime} and returns synthesised speech together with a movement identifier for each sentence.
+
+For each sentence, our Unity plugin uses the identifier to load the corresponding SMPL-X sequence from the local motion database and starts the demonstration as the sentence begins. This arrangement avoids transmitting pose parameters for every frame. Viewers can examine the performer's hand shapes, posture and footwork in training attire while listening to the explanation.
+
+\section{Experiments and Results}
+\label{sec:experiments}
+
+We conducted two experiments to assess reconstruction accuracy. The first experiment assessed the reconstruction fidelity of a costumed performance excerpt. We compared reconstructions of the same excerpt using segments of one frame (1f), five frames (5f) and 100 frames (100f) to examine how segment length affected frame-wise fidelity, the preservation of water-sleeve detail and visible flicker during playback.
+
+In the second experiment, we assessed how accurately the animatable Gaussian avatar reproduced the performer's appearance and silhouette. We drove the avatar with recorded movements from five motion categories and compared the renderings with camera images from the corresponding viewpoints and time points.
+
+\subsection{Experimental setup for the costumed performance}
+\label{sec:setup}
+
+We evaluated reconstruction quality on the 2,109-frame costumed performance described in Section~\ref{sec:capture}. We ran DualGS with the three segment lengths (1f, 5f and 100f). In the 1f configuration, each frame is reconstructed independently. We used an NVIDIA A800 GPU for reconstruction in all three configurations. We evaluated them using the same camera views, reference images and metric implementations. The image resolution was 2048$\times$1500 pixels.
+
+We matched each rendered image to the reference image from the same camera and time point. We report peak signal-to-noise ratio (PSNR)~\cite{psnr2008}, structural similarity (SSIM)~\cite{ssim2004} and learned perceptual image patch similarity (LPIPS)~\cite{lpips2018} with VGG16 features. We computed all three metrics on full RGB images with a white background. Higher PSNR and SSIM and lower LPIPS indicate closer agreement with the reference. We averaged the scores across 32 views at each frame and then across all 2,109 frames, giving 67,488 image pairs per configuration.
+
+To examine how reconstruction quality varies within a segment, we plotted the per-frame PSNR for all three DualGS configurations over frames 800--899. Each point represents the mean across the 32 camera views.
+
+\subsection{Effect of segment length on frame-wise fidelity}
+\label{sec:segment-length}
+
+All three image metrics ranked 1f first, 5f second and 100f last over the full performance (Table~\ref{tab:quality}). Mean PSNR fell from 36.71 to 35.11 and then to 32.89~dB. SSIM also fell, while LPIPS increased.
+
+\begin{table}[H]
+  \centering
+  \caption{Mean DualGS reconstruction scores across 32 views and 2,109 frames. Bold marks the best value for each metric.}
+  \label{tab:quality}
+  \par\vspace{8pt}
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Segment length & PSNR (dB) $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ \\
+    \midrule
+    1f   & \textbf{36.7102} & \textbf{0.9860} & \textbf{0.0201} \\
+    5f   & 35.1072 & 0.9817 & 0.0249 \\
+    100f & 32.8928 & 0.9749 & 0.0341 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\subsection{Knowledge-grounded dialogue and motion retrieval}
-\label{sec:runtime}
-After playback ends, FunASR transcribes the viewer's spoken question
-\cite{22,23}. The backend uses the transcript to retrieve relevant passages
-from a curated Huangmei Opera knowledge base \cite{21}. Qwen3.7 \cite{24}
-uses these passages to generate an explanation. General questions about
-Huangmei Opera are answered with everyday conversational actions rather than
-opera movements.
-
-The prompt lists each movement identifier alongside a natural-language
-description of the recording and instructs Qwen3.7 to return one identifier
-for each sentence of the answer. For example,
-a question about how to perform \emph{yuanchang} can elicit the identifier
-for the circular gliding walk in Table~\ref{tab:motion}. We will include the
-full prompt in the supplementary material.
-
-Qwen3-TTS synthesises the spoken explanation using a personalised voice model
-trained on authorised voice samples from the performer \cite{25}. The identifiers
-link each sentence of this newly generated explanation to a recording made
-by the performer during the second capture session.
-
-\subsection{System integration and deployment}
-\label{sec:impl-runtime}
-
-We implemented the client in Unity 2022.3.62f3c1 on a workstation with an
-NVIDIA RTX A5000 GPU (24~GB) connected to a tethered Meta Quest 3. During
-viewing, DynGSplat-Unity streams and renders the compressed DualGS sequence on
-the workstation \cite{4}. The source sequence plays at 22~fps. The volumetric
-video and its original soundtrack end before the client enters dialogue mode.
-
-During dialogue, the Unity client communicates with the cloud backend over
-WebSocket. The backend runs the speech and language processing described in
-Section~\ref{sec:runtime} and returns synthesised audio with a movement
-identifier for each sentence. When the client receives an identifier, it loads the
-corresponding SMPL-X sequence from the local library and coordinates avatar
-animation with audio playback. Storing the recordings locally allows the
-backend to request an entire demonstration without transmitting pose
-parameters for each frame.
-
-
-\section{Discussion}
-\label{sec:discussion}
-
-\subsection{What the stage performance and separate demonstrations reveal}
-\label{sec:disc-dual}
-
-The choice of recording conditions determines which aspects of a movement remain visible.
-A sleeve that gives a gesture its distinctive outline can also conceal the wrist.
-The costumed sequence records how the fabric responds during the staged event.
-Training attire exposes more of the body for pose estimation, but the resulting
-demonstration records a separate execution. A viewer can compare how the same performer
-presents an action in these settings without assuming that the demonstration recovers
-the precise wrist trajectory hidden under the original sleeve.
-
-\subsection{Technical Challenges in Opera Reconstruction}
-\label{sec:challenges}
-
-Reconstructing opera performances raises two practical challenges that are not fully characterised
-by evaluating short dynamic clips: maintaining quality and temporal consistency over long sequences,
-and retaining costume structure under large-amplitude movement. Our Huangmei Opera capture
-illustrates how these challenges affect segmentation, reconstruction, and evaluation.
-
-\subsubsection{Exploring segment length in DualGS reconstruction}
-\label{sec:disc-sequences}
-
-When reconstructing the 2,109-frame excerpt from \emph{Emperor's Female Son-in-Law},
-we needed to divide the recording into segments for parallel processing. Because the
-total frame count is large, we reconstructed the excerpt in parallel segments, and the
-first configuration we used was 100 frames per segment. During playback
-we noticed that parts of the reconstructed performer could lose structure towards the end
-of a long segment. We therefore investigated whether reducing the segment length improved
-the fidelity of individual frames and inspected the resulting sequences for visible flicker.
-
-We ran DualGS three times on the same recording
-(\texttt{Video\_20260728\_344\_lilang\_new}), processing 100 frames, 5 frames, or
-one frame per segment. The last setting reconstructs every frame independently.
-All three runs used the same rendering camera, reference images, and metric
-implementation, and were executed on the same NVIDIA A800 GPU for the offline
-reconstruction. Reconstruction and evaluation both ran at 2048$\times$1500 pixels.
-We compared PSNR, SSIM, and LPIPS at matching frame indices
-so that each comparison covered the same instant of the performance.
-
-Fig.~\ref{fig:perframe} shows the per-frame PSNR of the three runs over a 100-frame window
-of the excerpt, averaged over the 32 views. The 1-frame run stays close to 37~dB throughout.
-The 5-frame run alternates between keyframes and interpolated frames with a period of five
-frames, which appears as a sawtooth. The 100-frame run shows the largest frame-to-frame
-variation and the lowest values, so the behaviour of a single frame depends strongly on
-where it falls within a segment.
+The 100-frame window shows how the scores vary between initialisations (Fig.~\ref{fig:perframe}). The 1f curve stays close to 37~dB, whereas the 5f curve rises at the start of each segment. Averaging the 20 five-frame segments by position gives 36.87, 34.04, 33.28, 32.95 and 32.54~dB from the first frame to the fifth. The mean PSNR thus fell by 4.33~dB from the first to the fifth frame, with the largest drop (2.83~dB) immediately after the initial frame. The 100f curve spans the widest range, from 26.78 to 36.98~dB.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{Figure_3.pdf}
-  \caption{Per-frame PSNR over frames 800--899 of the excerpt, averaged over the 32 views,
-  for the three segment lengths. The 1-frame run stays close to 37~dB throughout. The 5-frame
-  run alternates between keyframes and interpolated frames with a period of five frames.
-  The 100-frame run shows the largest frame-to-frame variation and the lowest values.
-  Table~\ref{tab:quality} summarises the complete 2,109-frame sequence.}
+  \caption{DualGS reconstruction over frames 800--899. Each point is the mean PSNR across 32 views. The five-frame cycle in the 5f curve follows the reinitialisation interval.}
   \label{fig:perframe}
 \end{figure}
 
-Table~\ref{tab:quality} reports the per-frame means of the three metrics. The 1-frame batch achieves
-the highest mean PSNR and SSIM and the lowest mean LPIPS. Its minimum PSNR is also higher:
-31.55~dB, compared with 24.29~dB for the 5-frame batch and 21.50~dB for the 100-frame batch.
-These results indicate better average reconstruction quality and a higher worst-frame PSNR
-for independent per-frame reconstruction in this comparison.
+\subsection{Water-sleeve detail, flicker and the choice of segment length}
+\label{sec:qualitative}
 
-\begin{table}[H]
-  \centering
-  \caption{Reconstruction quality over 2,109 aligned frames, reported as per-frame means.
-  PSNR is in dB. Upward and downward arrows mark the metrics for which higher and lower
-  values are better, respectively. The best value in each metric column is shown in bold.}
-  \label{tab:quality}
-  \par\vspace{8pt}
-  \small
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lrrccc@{}}
-    \toprule
-    Batch & Segment (frames) & Frames & PSNR (dB) $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ \\
-    \midrule
-    100-frame & 100 & 2109 & 31.2387 & 0.9698 & 0.0349 \\
-    5-frame   & 5   & 2109 & 33.1965 & 0.9783 & 0.0237 \\
-    1-frame   & 1   & 2109 & \textbf{34.1498} & \textbf{0.9824} & \textbf{0.0188} \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+Figure~\ref{fig:qualitative} compares the reconstructed water sleeves with the images recorded by camera~02. At frame~197, both 1f and 5f preserve the creases in the white fabric above the blue cuff. These creases are less distinct in 100f. At frame~929, the two overlapping edges of the sleeve are clearest in 1f. The upper edge softens in 5f and blends into the white background in 100f. At frame~1002, both 1f and 5f capture the narrow strip of fabric extending from the cuff and the fold at its tip. In 100f, the tip is difficult to distinguish from the rest of the sleeve.
 
-Fig.~\ref{fig:qualitative} shows the rendered result of each configuration at three
-frames of the excerpt, together with the ground truth. A magnified view of the water
-sleeve is repeated for every render, since the sleeve occupies a small part of each
-frame and is where the three configurations differ most.
-
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{Figure_4.pdf}
-  \caption{Visual comparison of the three segment lengths with the ground truth at
-  three frames of the excerpt. Each panel shows the full render and a magnified view of
-  the water sleeve. The 100-frame configuration loses the fine structure of the sleeve,
-  which becomes a blurred mass, while the 5-frame and 1-frame configurations preserve the
-  sleeve contour and the trim along its edge.}
+  \caption{Water-sleeve detail in frames 197, 929 and 1002 (top to bottom). Columns show the reference image from camera~02 (GT) and DualGS reconstructions with segment lengths of 1, 5 and 100 frames (left to right). Each lower-left inset enlarges the region outlined by the dashed box. The crop is identical across columns within each row.}
   \label{fig:qualitative}
 \end{figure}
 
-The quality comparison favours shorter segments for frame-wise visual accuracy, but this does not
-establish that shorter segments produce the most coherent video. Fig.~\ref{fig:qualitative} shows the
-loss of sleeve structure in the 100-frame configuration, whereas shorter segments could exhibit
-temporal flicker during playback. These observations expose a trade-off between maintaining
-reconstruction quality within a segment and maintaining visual consistency between separately
-reconstructed frames or segments. Under this trade-off, we finally used the reconstruction
-with five frames per segment.
+As the sleeve sweeps across the body, overlapping folds hide and reveal different parts of the fabric. These changes make it difficult to track the same surface points across successive frames. In longer segments, tracking errors may persist until the next initialisation, which could explain the blurred sleeve edges in the 100f examples in Fig.~\ref{fig:qualitative}.
 
-Evaluation of long opera sequences should therefore combine per-frame fidelity with temporal
-assessment. PSNR, SSIM, and LPIPS describe agreement with reference images, while playback
-inspection and measures of motion-compensated temporal consistency are needed to assess flicker and
-discontinuities at segment boundaries. Reporting quality as a function of position within each
-segment would also help distinguish late-segment structural degradation from isolated difficult
-frames. These temporal analyses remain future work; the present table quantifies frame-wise quality
-rather than temporal stability.
+During playback, texture flicker was most apparent in 1f, weaker in 5f and least apparent in 100f. We quantified frame-to-frame changes across the full performance using two measures (Table~\ref{tab:temporal}).
 
+For each of the 2,108 adjacent frame pairs per view, we used the same optical flow and visibility masks across configurations. Following Lai et al.~\cite{lai2018warp}, we summed the squared RGB differences after motion compensation and averaged over valid pixels to obtain $E_{\mathrm{warp}}$. We also applied LPIPS~\cite{lpips2018} directly to consecutive rendered frames to measure their perceptual difference.
 
-\subsubsection{Large-amplitude movement and costume topology}
-\label{sec:disc-topology}
-
-A second challenge arises from the scale and complexity of costume motion. In a water-sleeve
-gesture, a small change in arm pose can produce a large displacement and deformation of the cloth.
-Sleeves can fold, overlap, separate from the body silhouette, and reveal previously occluded
-surfaces. These changes alter visible connectivity and the set of observable surfaces, creating
-topology-related reconstruction difficulties even when the physical fabric remains intact. Reliable
-correspondence and preservation of thin costume structures become particularly difficult during
-rapid motion.
-
-Distortions of the sleeve contour can obscure how a small arm movement sets the fabric
-in motion and extends the visible sweep of a gesture. We use 32-view capture and DualGS \cite{4} to
-reconstruct the costumed performance, while a separate recording in training attire supports
-expressive SMPL-X fitting for the animatable avatar. This division retains costume dynamics in the
-volumetric branch without requiring a body model to explain loose-cloth deformation. It does not
-eliminate all costume artifacts. Topology-aware approaches such as TaoGS \cite{27}, together with
-targeted inspection of sleeve silhouettes and occlusion transitions, offer directions for improving
-reconstruction under these conditions.
-
-Over the full 100-frame window, continuous propagation with TaoGS \cite{27} yields
-higher PSNR and lower LPIPS than DualGS, while DualGS retains higher SSIM
-(Table~\ref{tab:crossmethod}). With reinitialisation every frame or every five
-frames, the PSNR advantage shifts to DualGS. At five frames, DualGS achieves
-33.93~dB compared with 33.01~dB for TaoGS. DualGS also achieves higher SSIM
-at both short intervals, although TaoGS retains lower LPIPS.
+Both measures decreased from 1f to 5f to 100f (Table~\ref{tab:temporal}), consistent with the ordering of visible flicker during playback. However, motion affects adjacent-frame LPIPS, and the loss of fine detail in 100f can reduce both measures. We therefore interpret these averages as indirect indicators of temporal stability. They cannot establish how often viewers notice flicker.
 
 \begin{table}[H]
   \centering
-  \caption{DualGS and TaoGS reconstruction quality over frames 800--899.
-  Each row reports the mean over the same 3,200 images (100 frames $\times$ 32 cameras).
-  The 100-frame pair compares a single
-  100-frame DualGS segment with the original continuous propagation in TaoGS.
-  Bold indicates the better value for each metric within each pair.}
-  \label{tab:crossmethod}
+  \caption{Mean frame-to-frame changes over the full performance across 32 views and 2,108 consecutive frame pairs per view. Lower values indicate smaller frame-to-frame differences.}
+  \label{tab:temporal}
   \par\vspace{8pt}
   \small
-  \setlength{\tabcolsep}{5pt}
-  \begin{tabular}{@{}llccc@{}}
+  \begin{tabular}{@{}lcc@{}}
     \toprule
-    Batch & Method & PSNR (dB) $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ \\
+    Segment length & $E_{\mathrm{warp}}$ ($\times 10^3$) & Adjacent-frame LPIPS ($\times 10^3$) \\
     \midrule
-    100-frame & DualGS & 30.0137 & \textbf{0.9631} & 0.0524 \\
-     & TaoGS & \textbf{30.7033} & 0.9598 & \textbf{0.0468} \\
-    \midrule
-    5-frame & DualGS & \textbf{33.9345} & \textbf{0.9767} & 0.0336 \\
-     & TaoGS & 33.0065 & 0.9707 & \textbf{0.0312} \\
-    \midrule
-    1-frame & DualGS & \textbf{36.8574} & \textbf{0.9848} & 0.0232 \\
-     & TaoGS & 36.2377 & 0.9816 & \textbf{0.0185} \\
+    1f   & 8.4830 & 33.7636 \\
+    5f   & 7.3002 & 32.5857 \\
+    100f & 6.6185 & 31.0274 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-We selected DualGS with five frames per segment for playback. Independent
-reconstruction gave DualGS its highest frame-wise fidelity, but reconstructing
-each frame separately risked visible flicker. Five-frame segments allowed
-DualGS to track motion between frames while preserving the sleeve structure
-lost in the 100-frame reconstruction (Fig.~\ref{fig:qualitative}). We based
-this choice on the image metrics and visual inspection of playback. Future
-reconstruction methods should sustain this level of detail over longer sequences
-while suppressing flicker, particularly when the topology of the visible sleeve surface
-changes substantially as sleeves fold, overlap, or reappear after occlusion.
+We chose 5f for playback. It preserved the sleeve contours more clearly than 100f in the three examples, and we observed less texture flicker during playback than with 1f. This choice entails a loss of fine detail relative to 1f, as seen along the upper edge of the sleeve at frame~929.
 
-\subsubsection{Compression and playback}
-Frame-wise storage grows with the duration of the excerpt. Compression reduces
-the volume of data to stream, but fine sleeve contours and folds can be vulnerable
-to simplification.
+\subsection{Reconstruction quality of the animatable Gaussian avatar}
+\label{sec:avatar-evaluation}
 
-\subsection{Connecting recorded movements with cultural knowledge}
-\label{sec:disc-motion}
+The avatar evaluation measured how faithfully one model could reproduce the recorded demonstrations. We trained the model in Section~\ref{sec:branch-avatar} for 260,000 iterations using all five motion categories. The training pipeline filtered out near-duplicate frames based on pose and expression. We held out no camera or sequence.
 
-The example of \emph{yuanchang} illustrates what each part of the system can document
-about embodied cultural knowledge. The label names the step, the recording shows how
-the performer times successive foot placements, and the explanation can relate the
-choice of step to the dramatic situation. This link
-depends on the specificity of the label. A general label for walking would lose the
-distinction between \emph{yuanchang} and the \emph{qingyi}-style gait listed in
-Table~\ref{tab:motion}. Extending the library therefore requires checking the relationship
-between each new label, the recorded example, and the terminology used in explanations.
+We sampled 100 evenly spaced frames from each category and drove the avatar with the fitted SMPL-X parameters for each frame. Rendering each pose from all 32 capture cameras yielded 16,000 image pairs, which we weighted equally.
 
-\subsection{Limitations and future work}
+Following the compositing procedure described by Zhan et al.~\cite{5}, we overlaid each rendering on the corresponding camera image using the rendered opacity. Within the bounding box of the reference foreground mask, we compared the composite with the original image using mean absolute RGB error ($L_1$) on a $[0,1]$ scale, PSNR, SSIM and LPIPS with VGG16 features. To assess the silhouette independently of the background, we thresholded the rendered opacity at 0.5 and computed the intersection over union (IoU) with the reference mask over the full image.
+
+\begin{table}[H]
+  \centering
+  \caption{Mean reconstruction scores for the animatable Gaussian avatar across all 16,000 image pairs.}
+  \label{tab:avatar-quality}
+  \par\vspace{8pt}
+  \small
+  \begin{tabular}{@{}ccccc@{}}
+    \toprule
+    $L_1$ & PSNR (dB) & SSIM & LPIPS & Mask IoU \\
+    \midrule
+    0.02010 & 26.352 & 0.8922 & 0.1545 & 0.9677 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The overall scores in Table~\ref{tab:avatar-quality} capture how closely the avatar reproduces the performer's appearance and silhouette but cannot isolate errors in finger placement.
+
+Figure~\ref{fig:avatar-views} shows the avatar in a fixed pose from four viewpoints. The close-ups from the recorded demonstrations show how the direction of gaze and the shape of the lips change between expressions. The fingertips are less sharply defined than the outline of the palm, particularly where adjacent fingers overlap.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{Figure_5.pdf}
+  \caption{Four views of the reconstructed Gaussian avatar in training attire. The two rightmost columns show facial expressions from solo performances and hand shapes from gesture demonstrations.}
+  \label{fig:avatar-views}
+\end{figure}
+
+Across 16,000 image pairs, mean PSNR, SSIM and LPIPS were 26.352~dB, 0.8922 and 0.1545, respectively. These values are close to the 25.346~dB, 0.8606 and 0.1576 reported by Zhan et al.~\cite{5} for held-out views and poses on AvatarReX. These data provide context for our evaluation, which used the training cameras and recordings to assess how faithfully the avatar reproduced the performer. Together with a mean mask IoU of 0.9677, our results indicate that the avatar preserved the performer's appearance and silhouette across the five categories of recorded Huangmei Opera demonstrations.
+
+\section{Limitations and Future Work}
 \label{sec:limits}
 
-The current implementation covers one performer, one costumed excerpt, and a finite
-set of demonstrations. The recordings document visible examples of embodied cultural
-knowledge. They cannot establish whether viewers learn to perform the movements themselves.
-Additional performers and roles would require new recordings
-and checks on the movement vocabulary. SMPL-X fitting may smooth finger motion or facial
-expression. In particular, the jaw parameters follow the recorded movement, so synchronising
-the start of audio and animation cannot guarantee lip synchronisation with newly generated speech.
+Our study covers one Huangmei Opera performer, one costumed excerpt and 28 recordings available for retrieval. How well the approach transfers to other forms of Chinese opera remains an open question. A gesture with a similar hand shape may carry a different meaning depending on the role and the scene. Future work could extend the system to other forms of Chinese opera, such as Peking Opera and Kunqu Opera, by adapting the motion database and knowledge base to the performance conventions and terminology of each tradition.
 
-The DualGS comparison concerns frame-wise reconstruction of this excerpt. Temporal stability,
-the accuracy of motion selection, and delays between speech and demonstration require separate
-measurements.
+Complex costumes limit what the SMPL-X-driven avatar can demonstrate. We recorded the performer in training attire because loose sleeves can obscure the wrists and hands during pose estimation. Even with accurate joint positions, the same arm pose can correspond to different sleeve shapes as the fabric swings or settles. The avatar can therefore show the arm movement, but viewers must return to the volumetric recording to see how the sleeve responds. Future work could model cloth motion separately and compare the resulting sleeve contours with those in synchronised camera views.
 
-To evaluate the effectiveness of the system, we plan a controlled user study in which
-all participants watch the same volumetric excerpt. We will randomly assign viewers
-to three groups: viewing alone, viewing followed by interactive explanations, or
-viewing followed by interactive explanations with recorded movement demonstrations.
-Immediate and delayed tests will assess how accurately viewers interpret gestures
-and steps in context and how well they retain that understanding.
-
-We also plan to deploy the system in museums and Huangmei Opera education programmes.
-On-site comprehension tasks will allow us to compare learning outcomes in these
-settings with those in the controlled study. Session completion rates, requests for staff assistance,
-and playback interruptions will help identify practical barriers to independent use.
-
+The reconstruction experiments assessed visual fidelity. Whether interactive demonstrations help viewers understand and remember what a movement conveys in a scene remains an open question. We plan to randomly assign participants to three groups. All will watch the same volumetric excerpt. The first group will receive no further instruction, the second will receive interactive explanations, and the third will receive the same explanations accompanied by recorded demonstrations. Immediate and delayed tests will ask viewers to identify gestures and steps and explain their meaning in context. Comparing the latter two groups will help isolate the contribution of the demonstrations to comprehension and retention.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-Huangmei Opera transmits its cultural knowledge through the body: the timing of successive
-foot placements, the shape of a hand, the fall of a sleeve. A camera records the stage
-faithfully and still leaves the execution of a movement to the memory of whoever watches
-it. The system addresses this by representing the same performer twice. The volumetric
-recording holds the performance in its dramatic context, with gestures, footwork, and
-costume motion unfolding together; the animatable avatar holds each movement in isolation,
-so that the movement can be requested and examined on its own.
+We developed a VR system that connects a costumed Huangmei Opera performance with interactive demonstrations by the same performer. On the reconstructed Yuqingtang stage, viewers can watch an excerpt from \emph{Emperor's Female Son-in-Law} from different viewpoints. The volumetric video preserves the interplay between body and costume, while an SMPL-X-driven Gaussian avatar in training attire demonstrates individual gestures and steps on request.
 
-Qwen3.7 generates explanations from passages retrieved from the Huangmei Opera
-knowledge base and assigns a movement identifier to each sentence. The system
-uses each identifier to retrieve a movement recorded by the performer.
-A viewer who notices the orchid-finger gesture can
-ask what it conveys in the scene and then watch the performer's own fingers take that
-shape in a separate demonstration.
+For the recorded excerpt, five-frame segments preserved water-sleeve contours more clearly than 100-frame segments and produced less visible flicker during playback than independent frame reconstruction. Across five categories of recorded movements, the avatar reproduced the performer's appearance and silhouette with a mean SSIM of 0.8922 and a mean silhouette IoU of 0.9677.
 
-For the excerpt tested, shorter DualGS segments improved frame-wise fidelity
-and preserved more of the fine detail along the sleeve edge. Visual inspection
-of playback suggested that these gains may come at the cost of occasional flicker.
-Quantifying how segment length affects temporal stability will require further
-evaluation.
-These observations suggest a recording strategy that extends beyond a single excerpt:
-capture the performed event at the resolution the costume demands, record the individual
-movements separately so that they remain addressable, and connect the two through labels
-that a language model can resolve. Applied across the repertoire of a troupe, such a system
-could preserve not only what a performance looks like, but also how its movements are
-made, leaving later viewers and students a record they can question rather than a
-recording they can only watch.
-
+A viewer who notices the sweep of a water sleeve can ask about the gesture and examine a separate demonstration of the hand and wrist movements that the costume can obscure. The accompanying explanation draws on the Huangmei Opera knowledge base to relate the gesture to the character's intentions in the scene. This link between performance, demonstration and explanation gives viewers a way to explore both how a movement is performed and what it conveys in the opera.
 
 \section*{Acknowledgements}
-[Thank the performers, the opera troupe, the heritage site, and the reviewers who provided
-language and writing support. Remove this section if it is not applicable.]
+[Thank the performers, the opera troupe, the heritage site, and the reviewers who provided language and writing support. Remove this section if it is not applicable.]
 
 \InterestConflict{The authors declare that they have no conflict of interest.}
 
-\AuthorContributions{\textbf{[Given Name Family]:} Conceptualization, Methodology, Software,
-Validation, Writing – original draft. \textbf{[Given Name Family]:} Data curation, Formal
-analysis, Visualization, Writing – review and editing.}
+\AuthorContributions{\textbf{[Given Name Family]:} Conceptualization, Methodology, Software, Validation, Writing – original draft. \textbf{[Given Name Family]:} Data curation, Formal analysis, Visualization, Writing – review and editing.}
 
 \section*{Funding}
-[Funding agency and grant number, or: This research received no specific grant from any
-funding agency in the public, commercial, or not-for-profit sectors.]
+[Funding agency and grant number, or: This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.]
 
 \section*{Declaration of generative AI use}
-[Example: During the preparation of this manuscript the author(s) used [tool] in order to
-[purpose]. After using this tool, the author(s) reviewed and edited the content as needed and
-take(s) full responsibility for the content of the publication. / No generative AI tools were
-used in the preparation of this work.]
+[Example: During the preparation of this manuscript the author(s) used [tool] in order to [purpose]. After using this tool, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the publication. / No generative AI tools were used in the preparation of this work.]
 
 \section*{Data availability}
-[Repository and DOI if released, or a statement explaining why the assets are not publicly
-available. The performer image data and the voice model are subject to authorisation from the performer and are not publicly redistributable.]
+[Repository and DOI if released, or a statement explaining why the assets are not publicly available. The performer image data and the voice model are subject to authorisation from the performer and are not publicly redistributable.]
 
 \begin{thebibliography}{100}
 
@@ -681,8 +407,6 @@ available. The performer image data and the voice model are subject to authorisa
 
 \bibitem{2}China Intangible Cultural Heritage Network, China Intangible Cultural Heritage Digital Museum. Huangmei Opera. 2006.\\
 \url{https://www.ihchina.cn/project_details/13280.html}
-
-\bibitem{taylor}Taylor D. The Archive and the Repertoire: Performing Cultural Memory in the Americas. Durham: Duke University Press, 2003.
 
 \bibitem{3}Kerbl B, Kopanas G, Leimk\"uhler T, et al. 3D Gaussian Splatting for real-time radiance field rendering. ACM Transactions on Graphics, 2023, 42(4): 1--14.\\
 \url{DOI: 10.1145/3592433}
@@ -721,6 +445,24 @@ available. The performer image data and the voice model are subject to authorisa
 \bibitem{15}Yu J, Wang Z, Cao Y, et al. centennial drama reimagined: an immersive experience of intangible cultural heritage through contextual storytelling in virtual reality. Journal on Computing and Cultural Heritage, 2025, 18(1): 1--22.\\
 \url{DOI: 10.1145/3705613}
 
+\bibitem{hifi4g}Jiang Y, Shen Z, Wang P, et al. HiFi4G: High-fidelity human performance rendering via compact Gaussian splatting. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2024, 19734--19745. IEEE.\\
+\url{DOI: 10.1109/CVPR52733.2024.01866}
+
+\bibitem{taogs}Jiang Y, Guo C, Wu Y, et al. Topology-aware optimization of Gaussian primitives for human-centric volumetric videos. In: SIGGRAPH Asia 2025 Conference Papers, 2025, 1--12. ACM.\\
+\url{DOI: 10.1145/3757377.3763975}
+
+\bibitem{reperformer}Jiang Y, Shen Z, Guo C, et al. RePerformer: Immersive human-centric volumetric videos from playback to photoreal reperformance. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2025, 11349--11360. IEEE.\\
+\url{DOI: 10.1109/CVPR52734.2025.01060}
+
+\bibitem{artstein2016}Artstein R, Gainer A, Georgila K, et al. New Dimensions in Testimony Demonstration. In: Proceedings of the 2016 Conference of the North American Chapter of the Association for Computational Linguistics: Demonstrations, 2016, 32--36.\\
+\url{DOI: 10.18653/v1/N16-3007}
+
+\bibitem{ringas2022}Ringas C, Tasiopoulou E, Kaplanidi D, et al. Traditional craft training and demonstration in museums. Heritage, 2022, 5(1): 431--459.\\
+\url{DOI: 10.3390/heritage5010025}
+
+\bibitem{kim2025dance}Kim M, Hwang T, So J. Real-time live streaming framework for cultural heritage using multi-camera 3D motion capture and virtual avatars. Applied Sciences, 2025, 15(22): 12208.\\
+\url{DOI: 10.3390/app152212208}
+
 \bibitem{16}Hu L, Zhang H, Zhang Y, et al. GaussianAvatar: towards realistic human avatar modeling from a single video via animatable 3D Gaussians. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2024, 634--644. IEEE.\\
 \url{DOI: 10.1109/CVPR52733.2024.00067}
 
@@ -729,6 +471,12 @@ available. The performer image data and the voice model are subject to authorisa
 
 \bibitem{18}Shao Z, Wang D, Tian Q, et al. DEGAS: detailed expressions on full-body Gaussian avatars. In: 2025 International Conference on 3D Vision, 2025, 1529--1540. IEEE.\\
 \url{DOI: 10.1109/3DV66043.2025.00143}
+
+\bibitem{hireco}Huang H, Li J, Xie T, et al. Hi-Reco: High-fidelity real-time conversational digital humans. In: Advances in Computer Graphics. Springer, 2026, 167--179.\\
+\url{DOI: 10.1007/978-3-032-22261-9_14}
+
+\bibitem{ico3d}Shaw R, Jang Y, Papaioannou A, et al. ICo3D: An interactive conversational 3D virtual human. International Journal of Computer Vision, 2026, 134(4): 161.\\
+\url{DOI: 10.1007/s11263-025-02725-8}
 
 \bibitem{19}Pavlakos G, Choutas V, Ghorbani N, et al. expressive body capture: 3D hands, face, and body from a single image. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2019, 10975--10985. IEEE.\\
 \url{DOI: 10.1109/CVPR.2019.01123}
@@ -741,8 +489,8 @@ available. The performer image data and the voice model are subject to authorisa
 \bibitem{22}Gao Z, Li Z, Wang J, et al. FunASR: A fundamental end-to-end speech recognition toolkit. In: Interspeech 2023, 2023, 1593--1597.\\
 \url{DOI: 10.21437/Interspeech.2023-1428}
 
-\bibitem{23}ModelScope. FunASR: A fundamental end-to-end speech recognition toolkit. GitHub repository.\\
-\url{https://github.com/modelscope/FunASR}
+\bibitem{23}Gao Z, Zhang S, McLoughlin I, Yan Z. Paraformer: Fast and accurate parallel Transformer for non-autoregressive end-to-end speech recognition. In: Interspeech 2022, 2022, 2063--2067.\\
+\url{DOI: 10.21437/Interspeech.2022-9996}
 
 \bibitem{24}Qwen Team. Qwen3.7. 2026.\\
 \url{https://www.alibabacloud.com/help/en/model-studio/newly-released-models}
@@ -753,11 +501,20 @@ available. The performer image data and the voice model are subject to authorisa
 \bibitem{26}Zhu Z, Yu A, Tong X, et al. exploring llm-powered role and action-switching pedagogical agents for history education in virtual reality. In: Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems, 2025, 1--19. ACM.\\
 \url{DOI: 10.1145/3706598.3713109}
 
-\bibitem{27}Jiang Y, Guo C, Wu Y, et al. Topology-aware optimization of Gaussian primitives for human-centric volumetric videos. In: Proceedings of the SIGGRAPH Asia 2025 Conference Papers, 2025. ACM.\\
-\url{DOI: 10.1145/3757377.3763975}
-
 \bibitem{28}Yang P, Zhou S, Hao K, Tao Q. MatAnyone 2: Scaling video matting via a learned quality evaluator. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2026.\\
 \url{https://pq-yang.github.io/projects/MatAnyone2/}
+
+\bibitem{psnr2008}Huynh-Thu Q, Ghanbari M. Scope of validity of PSNR in image/video quality assessment. Electronics Letters, 2008, 44(13): 800--801.\\
+\url{DOI: 10.1049/el:20080522}
+
+\bibitem{ssim2004}Wang Z, Bovik A C, Sheikh H R, et al. Image quality assessment: From error visibility to structural similarity. IEEE Transactions on Image Processing, 2004, 13(4): 600--612.\\
+\url{DOI: 10.1109/TIP.2003.819861}
+
+\bibitem{lpips2018}Zhang R, Isola P, Efros A A, et al. The unreasonable effectiveness of deep features as a perceptual metric. In: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, 2018, 586--595.\\
+\url{DOI: 10.1109/CVPR.2018.00068}
+
+\bibitem{lai2018warp}Lai W S, Huang J B, Wang O, et al. Learning blind video temporal consistency. In: Computer Vision -- ECCV 2018. Springer, 2018, 179--195.\\
+\url{DOI: 10.1007/978-3-030-01267-0_11}
 
 \end{thebibliography}
 
