@@ -32,8 +32,8 @@ with Complementary Digital Human Representations}
 \author[1]{Zhijing Shao}{}
 \author[2]{\\ Zhuofei Wu}{}
 \author[2]{Guangjun Wang}{}
-\author[3]{Hongbin Zha}{}
-\author[4]{Zeyu Wang}{zeyuwang@ust.hk}
+\author[2,3]{Hongbin Zha}{}
+\author[1,4]{Zeyu Wang}{zeyuwang@ust.hk}
 \runhead{\textit{Virtual Reality \& Intelligent Hardware}}
 
 \AuthorCitation{Ning Tang, Xiaolin Zhu, You Zhou, Zhijing Shao, Zhuofei Wu, Guangjun Wang, Hongbin Zha, Zeyu Wang. Complementary Digital Human Representations for Huangmei Opera}
@@ -41,8 +41,7 @@ with Complementary Digital Human Representations}
 \address[1]{The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China;}
 \address[2]{School of Artificial Intelligence and Computer Science, Anqing Normal University, Anqing, China;}
 \address[3]{Peking University, Beijing, China;}
-\address[4]{Thrust of Computational Media and Arts,\\
-The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China}
+\address[4]{The Hong Kong University of Science and Technology, Hong Kong, China}
 
 \abstract{{\bf Abstract:} In Huangmei Opera, performers convey cultural meaning through
 coordinated gestures, footwork, facial expressions, and costume movement. Documenting this
@@ -226,7 +225,7 @@ observe how the performer's gestures alter the silhouette and folds of the costu
 After the excerpt ends, viewers can ask a Gaussian avatar of the same performer
 about Huangmei Opera and request demonstrations of individual movements.
 
-Fig.~\ref{fig:overview} shows the virtual reconstruction of the Yuqingtang opera stage
+Figure.~\ref{fig:overview} shows the virtual reconstruction of the Yuqingtang opera stage
 in Qimen County, Huangshan, Anhui Province. This Qing-dynasty ancestral-hall stage hosted
 local opera and community activities \cite{6}. Viewers can move around the virtual stage
 to observe the volumetric performance from different angles.
@@ -239,7 +238,7 @@ to observe the volumetric performance from different angles.
   \label{fig:overview}
 \end{figure}
 
-Fig.~\ref{fig:pipeline} shows how two offline reconstruction pipelines support
+Figure.~\ref{fig:pipeline} shows how two offline reconstruction pipelines support
 this interaction. We use DualGS to reconstruct the costumed performance as a
 continuous sequence (a). From a separate recording session with the same performer
 in training attire, we build an animatable Gaussian avatar and a library of
@@ -432,7 +431,7 @@ reconstruction. Reconstruction and evaluation both ran at 2048$\times$1500 pixel
 We compared PSNR, SSIM, and LPIPS at matching frame indices
 so that each comparison covered the same instant of the performance.
 
-Fig.~\ref{fig:perframe} shows the per-frame PSNR of the three runs over a 100-frame window
+Figure.~\ref{fig:perframe} shows the per-frame PSNR of the three runs over a 100-frame window
 of the excerpt, averaged over the 32 views. The 1-frame run stays close to 37~dB throughout.
 The 5-frame run alternates between keyframes and interpolated frames with a period of five
 frames, which appears as a sawtooth. The 100-frame run shows the largest frame-to-frame
@@ -476,7 +475,7 @@ for independent per-frame reconstruction in this comparison.
   \end{tabular}
 \end{table}
 
-Fig.~\ref{fig:qualitative} shows the rendered result of each configuration at three
+Figure.~\ref{fig:qualitative} shows the rendered result of each configuration at three
 frames of the excerpt, together with the ground truth. A magnified view of the water
 sleeve is repeated for every render, since the sleeve occupies a small part of each
 frame and is where the three configurations differ most.
@@ -493,7 +492,7 @@ frame and is where the three configurations differ most.
 \end{figure}
 
 The quality comparison favours shorter segments for frame-wise visual accuracy, but this does not
-establish that shorter segments produce the most coherent video. Fig.~\ref{fig:qualitative} shows the
+establish that shorter segments produce the most coherent video. Figure.~\ref{fig:qualitative} shows the
 loss of sleeve structure in the 100-frame configuration, whereas shorter segments could exhibit
 temporal flicker during playback. These observations expose a trade-off between maintaining
 reconstruction quality within a segment and maintaining visual consistency between separately
@@ -567,7 +566,7 @@ We selected DualGS with five frames per segment for playback. Independent
 reconstruction gave DualGS its highest frame-wise fidelity, but reconstructing
 each frame separately risked visible flicker. Five-frame segments allowed
 DualGS to track motion between frames while preserving the sleeve structure
-lost in the 100-frame reconstruction (Fig.~\ref{fig:qualitative}). We based
+lost in the 100-frame reconstruction (Figure.~\ref{fig:qualitative}). We based
 this choice on the image metrics and visual inspection of playback. Future
 reconstruction methods should sustain this level of detail over longer sequences
 while suppressing flicker, particularly when the topology of the visible sleeve surface
@@ -650,7 +649,7 @@ made, leaving later viewers and students a record they can question rather than 
 recording they can only watch.
 
 
-\section*{Acknowledgements}
+\section*{Acknowledgments}
 [Thank the performers, the opera troupe, the heritage site, and the reviewers who provided
 language and writing support. Remove this section if it is not applicable.]
 
