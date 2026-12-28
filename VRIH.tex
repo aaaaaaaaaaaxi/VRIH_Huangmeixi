@@ -31,8 +31,8 @@
 \author[1]{Zhijing Shao}{}
 \author[2]{\\ Zhuofei Wu}{}
 \author[2]{Guangjun Wang}{}
-\author[3]{Hongbin Zha}{}
-\author[4]{Zeyu Wang}{zeyuwang@ust.hk}
+\author[2,3]{Hongbin Zha}{}
+\author[1,4]{Zeyu Wang}{zeyuwang@ust.hk}
 \runhead{\textit{Virtual Reality \& Intelligent Hardware}}
 
 \AuthorCitation{Ning Tang, Xiaolin Zhu, You Zhou, Zhijing Shao, Zhuofei Wu, Guangjun Wang, Hongbin Zha, Zeyu Wang. Complementary Digital Human Representations for Huangmei Opera}
@@ -40,8 +40,7 @@
 \address[1]{The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China;}
 \address[2]{School of Artificial Intelligence and Computer Science, Anqing Normal University, Anqing, China;}
 \address[3]{Peking University, Beijing, China;}
-\address[4]{Thrust of Computational Media and Arts,\\
-The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China}
+\address[4]{The Hong Kong University of Science and Technology, Hong Kong, China}
 
 \abstract{{\bf Abstract:} Passing Huangmei Opera on to future generations through digital media requires both a faithful portrayal of the performer's appearance and movements on stage and an explanation of what those movements mean in the cultural context of each scene. Volumetric video captures intricate costume dynamics but cannot, on its own, explain what a gesture signifies in Huangmei Opera. Interactive digital humans can pair spoken explanations with demonstrations, though the complex deformation of loose stage costumes remains difficult to reproduce. Our system combines two Gaussian representations of the same performer. We recorded two sessions with 32 synchronised cameras. From the first recording, we reconstructed the costumed performance using 4D Gaussians. Viewers can change viewpoint to examine the interplay between body and costume throughout the scene. In the second session, the performer wore training attire to reduce occlusion while demonstrating gestures, footwork, and stylised body movements. We fitted SMPL-X to these images and used the resulting motion sequences together with the images to train an animatable Gaussian avatar. Qwen3.7 answers viewers' questions using passages retrieved from a curated Huangmei Opera knowledge base. For each sentence of the answer, the system retrieves one of 28 semantically labelled motion recordings to animate the avatar. By preserving both the staged performance and separate demonstrations by the same performer, the system enables future viewers to examine how the performer coordinates gestures, footwork, and body movements and to explore the cultural significance of these movements in Huangmei Opera.}
 
@@ -101,7 +100,7 @@ Recent research on digital humans has increasingly turned to Gaussian splatting 
 
 In theatre and opera, volumetric video lets viewers change their viewpoint as a recorded performance unfolds \cite{8,9,10}. In Huangmei Opera, the same costume that makes a gesture visible across the stage can obscure how the performer executes it. A water sleeve, for instance, extends the sweep of the arm but can hide the wrist. We therefore record a costumed performance and a separate set of movement demonstrations.
 
-We construct two Gaussian representations of the same performer (Fig.~\ref{fig:pipeline}). The first preserves the timing of the staged performance, including the motion of the costume. The second is an animatable avatar that can demonstrate individual movements on request. We index each demonstration by its meaning so that a spoken explanation can be paired with the corresponding recording.
+We construct two Gaussian representations of the same performer (Figure~\ref{fig:pipeline}). The first preserves the timing of the staged performance, including the motion of the costume. The second is an animatable avatar that can demonstrate individual movements on request. We index each demonstration by its meaning so that a spoken explanation can be paired with the corresponding recording.
 
 \begin{figure}[!htbp]
   \centering
@@ -228,7 +227,7 @@ Together, the volumetric recording and the animatable avatar let viewers examine
 \label{sec:playback}
 \label{sec:demonstration}
 
-We integrated both Gaussian representations of the performer into a single Unity scene so that viewers could watch the costumed performance and then ask the avatar to demonstrate movements on the same virtual stage (Fig.~\ref{fig:overview}). We modelled the stage as a polygon mesh based on the Yuqingtang opera stage in Qimen County, Huangshan, Anhui Province. This Qing-dynasty ancestral-hall stage hosted local opera performances and community activities~\cite{6}. The client ran in Unity 2022.3.62f3c1 on a workstation equipped with an NVIDIA RTX A5000 GPU (24~GB). Viewers explored the stage through a Meta Quest~3 headset tethered to the workstation.
+We integrated both Gaussian representations of the performer into a single Unity scene so that viewers could watch the costumed performance and then ask the avatar to demonstrate movements on the same virtual stage (Figure~\ref{fig:overview}). We modelled the stage as a polygon mesh based on the Yuqingtang opera stage in Qimen County, Huangshan, Anhui Province. This Qing-dynasty ancestral-hall stage hosted local opera performances and community activities~\cite{6}. The client ran in Unity 2022.3.62f3c1 on a workstation equipped with an NVIDIA RTX A5000 GPU (24~GB). Viewers explored the stage through a Meta Quest~3 headset tethered to the workstation.
 
 \begin{figure}[H]
   \centering
@@ -281,7 +280,7 @@ All three image metrics ranked 1f first, 5f second and 100f last over the full p
   \end{tabular}
 \end{table}
 
-The 100-frame window shows how the scores vary between initialisations (Fig.~\ref{fig:perframe}). The 1f curve stays close to 37~dB, whereas the 5f curve rises at the start of each segment. Averaging the 20 five-frame segments by position gives 36.87, 34.04, 33.28, 32.95 and 32.54~dB from the first frame to the fifth. The mean PSNR thus fell by 4.33~dB from the first to the fifth frame, with the largest drop (2.83~dB) immediately after the initial frame. The 100f curve spans the widest range, from 26.78 to 36.98~dB.
+The 100-frame window shows how the scores vary between initialisations (Figure~\ref{fig:perframe}). The 1f curve stays close to 37~dB, whereas the 5f curve rises at the start of each segment. Averaging the 20 five-frame segments by position gives 36.87, 34.04, 33.28, 32.95 and 32.54~dB from the first frame to the fifth. The mean PSNR thus fell by 4.33~dB from the first to the fifth frame, with the largest drop (2.83~dB) immediately after the initial frame. The 100f curve spans the widest range, from 26.78 to 36.98~dB.
 
 \begin{figure}[H]
   \centering
@@ -302,7 +301,7 @@ Figure~\ref{fig:qualitative} compares the reconstructed water sleeves with the i
   \label{fig:qualitative}
 \end{figure}
 
-As the sleeve sweeps across the body, overlapping folds hide and reveal different parts of the fabric. These changes make it difficult to track the same surface points across successive frames. In longer segments, tracking errors may persist until the next initialisation, which could explain the blurred sleeve edges in the 100f examples in Fig.~\ref{fig:qualitative}.
+As the sleeve sweeps across the body, overlapping folds hide and reveal different parts of the fabric. These changes make it difficult to track the same surface points across successive frames. In longer segments, tracking errors may persist until the next initialisation, which could explain the blurred sleeve edges in the 100f examples in Figure~\ref{fig:qualitative}.
 
 During playback, texture flicker was most apparent in 1f, weaker in 5f and least apparent in 100f. We quantified frame-to-frame changes across the full performance using two measures (Table~\ref{tab:temporal}).
 
@@ -384,7 +383,7 @@ For the recorded excerpt, five-frame segments preserved water-sleeve contours mo
 
 A viewer who notices the sweep of a water sleeve can ask about the gesture and examine a separate demonstration of the hand and wrist movements that the costume can obscure. The accompanying explanation draws on the Huangmei Opera knowledge base to relate the gesture to the character's intentions in the scene. This link between performance, demonstration and explanation gives viewers a way to explore both how a movement is performed and what it conveys in the opera.
 
-\section*{Acknowledgements}
+\section*{Acknowledgments}
 [Thank the performers, the opera troupe, the heritage site, and the reviewers who provided language and writing support. Remove this section if it is not applicable.]
 
 \InterestConflict{The authors declare that they have no conflict of interest.}
