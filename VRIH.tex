@@ -268,7 +268,7 @@ We matched each rendered image to the reference image from the same camera and t
 
 To examine how reconstruction quality varies within a segment, we plotted the per-frame PSNR for all three DualGS configurations over frames 800--899. Each point represents the mean across the 32 camera views.
 
-\subsection{Effect of segment length on frame-wise fidelity}
+\subsection{Effects of segment length on reconstruction fidelity and temporal stability}
 \label{sec:segment-length}
 
 All three image metrics ranked 1f first, 5f second and 100f last over the full performance (Table~\ref{tab:quality}). Mean PSNR fell from 36.71 to 35.11 and then to 32.89~dB. SSIM also fell, while LPIPS increased.
@@ -292,6 +292,8 @@ All three image metrics ranked 1f first, 5f second and 100f last over the full p
 
 The 100-frame window shows how the scores vary between initialisations (Figure~\ref{fig:perframe}). The 1f curve stays close to 37~dB, whereas the 5f curve rises at the start of each segment. Averaging the 20 five-frame segments by position gives 36.87, 34.04, 33.28, 32.95 and 32.54~dB from the first frame to the fifth. The mean PSNR thus fell by 4.33~dB from the first to the fifth frame, with the largest drop (2.83~dB) immediately after the initial frame. The 100f curve spans the widest range, from 26.78 to 36.98~dB.
 
+The drop in mean PSNR after the first frame of a segment (Figure~\ref{fig:perframe}) may partly reflect the difficulty of tracking the moving sleeves. At the start of each segment, DualGS~\cite{3} fits joint Gaussians to the first frame's multi-view images and anchors skin Gaussians to them. For each subsequent frame, it predicts the positions of the joint Gaussians from their preceding positions and estimated velocities, then refines the reconstruction using the current images. As the sleeves sweep across the body, overlapping folds repeatedly obscure and reveal parts of the fabric. Any motion errors that remain after refinement can affect the placement of the skin Gaussians and carry over to later frames. Shortening the segment from 100 to five frames limits how long these errors can persist, which may explain the higher mean PSNR of 5f relative to 100f (Table~\ref{tab:quality}).
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{Figure_3.pdf}
@@ -299,10 +301,7 @@ The 100-frame window shows how the scores vary between initialisations (Figure~\
   \label{fig:perframe}
 \end{figure}
 
-\subsection{Water-sleeve detail, flicker and the choice of segment length}
-\label{sec:qualitative}
-
-Figure~\ref{fig:qualitative} compares the reconstructed water sleeves with the images recorded by camera~02. At frame~87, both 1f and 5f preserve the creases in the white fabric above the blue cuff. These creases are less distinct in 100f. At frame~819, the two overlapping edges of the sleeve are clearest in 1f. The upper edge softens in 5f and blends into the white background in 100f. At frame~892, both 1f and 5f capture the narrow strip of fabric extending from the cuff and the fold at its tip. In 100f, the tip is difficult to distinguish from the rest of the sleeve.
+To examine how the differences in frame-wise fidelity affected fine costume details, we compared the reconstructed water sleeves with the reference images from camera~02 (Figure~\ref{fig:qualitative}). At frame~87, both 1f and 5f preserve the creases in the white fabric above the blue cuff. These creases are less distinct in 100f. At frame~819, the two overlapping edges of the sleeve are clearest in 1f. The upper edge softens in 5f and blends into the white background in 100f. At frame~892, both 1f and 5f capture the narrow strip of fabric extending from the cuff and the fold at its tip. In 100f, the tip is difficult to distinguish from the rest of the sleeve.
 
 \begin{figure}[!htbp]
   \centering
@@ -311,11 +310,9 @@ Figure~\ref{fig:qualitative} compares the reconstructed water sleeves with the i
   \label{fig:qualitative}
 \end{figure}
 
-As the sleeve sweeps across the body, overlapping folds hide and reveal different parts of the fabric. These changes make it difficult to track the same surface points across successive frames. In longer segments, tracking errors may persist until the next initialisation, which could explain the blurred sleeve edges in the 100f examples in Figure~\ref{fig:qualitative}.
+Although 1f preserved the most detail in individual frames, we observed the most texture flicker during playback with 1f, less with 5f and the least with 100f.
 
-During playback, texture flicker was most apparent in 1f, weaker in 5f and least apparent in 100f. We quantified frame-to-frame changes across the full performance using two measures (Table~\ref{tab:temporal}).
-
-For each of the 2,108 adjacent frame pairs per view, we used the same optical flow and visibility masks across configurations. Following Lai et al.~\cite{37}, we summed the squared RGB differences after motion compensation and averaged over valid pixels to obtain $E_{\mathrm{warp}}$. We also applied LPIPS~\cite{36} directly to consecutive rendered frames to measure their perceptual difference.
+To assess temporal stability, we measured frame-to-frame changes across the full performance using two metrics (Table~\ref{tab:temporal}). For each of the 2,108 adjacent frame pairs per view, we used the same optical flow and visibility masks across configurations. Following Lai et al.~\cite{37}, we summed the squared RGB differences after motion compensation and averaged over valid pixels to obtain $E_{\mathrm{warp}}$. We also applied LPIPS~\cite{36} directly to consecutive rendered frames to measure their perceptual difference.
 
 Both measures decreased from 1f to 5f to 100f (Table~\ref{tab:temporal}), consistent with the ordering of visible flicker during playback. However, motion affects adjacent-frame LPIPS, and the loss of fine detail in 100f can reduce both measures. We therefore interpret these averages as indirect indicators of temporal stability. They cannot establish how often viewers notice flicker.
 
@@ -336,7 +333,7 @@ Both measures decreased from 1f to 5f to 100f (Table~\ref{tab:temporal}), consis
   \end{tabular}
 \end{table}
 
-We chose 5f for playback. It preserved the sleeve contours more clearly than 100f in the three examples, and we observed less texture flicker during playback than with 1f. This choice entails a loss of fine detail relative to 1f, as seen along the upper edge of the sleeve at frame~819.
+Given the trade-off between reconstruction fidelity and texture flicker, we chose 5f for playback. It preserved the sleeve contours more clearly than 100f in the three examples, and we observed less texture flicker during playback than with 1f.
 
 \subsection{Reconstruction quality of the animatable Gaussian avatar}
 \label{sec:avatar-evaluation}
@@ -394,7 +391,7 @@ Our system brings stage performance, movement demonstrations and cultural interp
 During the preparation of this manuscript, the authors used ChatGPT and Codex (OpenAI) to assist with literature searches, manuscript organisation and language refinement. The authors reviewed and revised the relevant content, verified the references and technical descriptions, and take full responsibility for the content of the published article.
 
 \section*{Acknowledgments}
-\noindent\textbf{Funding:} This work was supported by the Guangdong S\&T Program (No.~2026A0505000016).
+\noindent\textbf{Funding:} This work was supported by the Guangdong S\&T Program (No.~2026A0505000016). The funder had no role in the study design, data collection, analysis and interpretation, manuscript preparation, or the decision to submit the article for publication.
 
 We are especially grateful to Tinghui Duan, a young Huangmei Opera performer, for participating in the recording sessions for this study.
 

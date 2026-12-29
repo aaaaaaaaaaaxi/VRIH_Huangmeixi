@@ -1,7 +1,7 @@
 Highlights
 
-• Volumetric video and a Gaussian avatar represent the same opera performer
-• 32 cameras capture how a Huangmei Opera performer's costume responds to movement
-• The avatar demonstrates gestures and steps from 28 recorded motion sequences
-• Semantic labels link each sentence of an explanation to a recorded movement
-• Cutting DualGS segments from 100 to 5 frames raised mean PSNR by 1.96 dB
+• VR pairs a Huangmei Opera performance with the same performer's interactive avatar
+• Gaussian volumetric video lets viewers study water sleeves from different angles
+• Five-frame segments raised mean PSNR by 2.21 dB over 100-frame segments
+• A Gaussian avatar answers questions using a Huangmei Opera knowledge base
+• Each spoken sentence cues one of 28 recorded gestures, steps or other actions

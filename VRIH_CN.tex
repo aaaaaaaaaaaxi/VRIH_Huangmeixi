@@ -395,9 +395,9 @@ We matched each rendered image to the reference image from the same camera and t
 To examine how reconstruction quality varies within a segment, we plotted the per-frame PSNR for all three DualGS configurations over frames 800--899. Each point represents the mean across the 32 camera views.
 % 中文直译：为观察段内重建质量的变化，我们绘制了三种 DualGS 分段配置在第 800--899 帧上的逐帧 PSNR 曲线。每个点表示 32 个相机视角的平均值。
 
-\subsection{Effect of segment length on frame-wise fidelity}
+\subsection{Effects of segment length on reconstruction fidelity and temporal stability}
 \label{sec:segment-length}
-% 分段长度对逐帧保真度的影响
+% 分段长度对重建保真度与时序稳定性的影响
 
 All three image metrics ranked 1f first, 5f second and 100f last over the full performance (Table~\ref{tab:quality}). Mean PSNR fell from 36.71 to 35.11 and then to 32.89~dB. SSIM also fell, while LPIPS increased.
 % 中文直译：在整段表演中，三项图像指标均表明 1f 的逐帧保真度最高，5f 次之，100f 最低（表~\ref{tab:quality}）。平均 PSNR 从 36.71 依次降至 35.11 和 32.89~dB，SSIM 同样下降，LPIPS 则上升。
@@ -424,6 +424,9 @@ All three image metrics ranked 1f first, 5f second and 100f last over the full p
 The 100-frame window shows how the scores vary between initialisations (Figure~\ref{fig:perframe}). The 1f curve stays close to 37~dB, whereas the 5f curve rises at the start of each segment. Averaging the 20 five-frame segments by position gives 36.87, 34.04, 33.28, 32.95 and 32.54~dB from the first frame to the fifth. The mean PSNR thus fell by 4.33~dB from the first to the fifth frame, with the largest drop (2.83~dB) immediately after the initial frame. The 100f curve spans the widest range, from 26.78 to 36.98~dB.
 % 中文直译：100 帧窗口展示了相邻两次初始化之间的指标变化（图~\ref{fig:perframe}）。1f 曲线保持在 37~dB 附近，5f 曲线则在每段开始时回升。将 20 个五帧分段按帧在段内的位置分别求平均，从第 1 帧到第 5 帧的 PSNR 依次为 36.87、34.04、33.28、32.95 和 32.54~dB。从段内第 1 帧到第 5 帧，平均 PSNR 共下降 4.33~dB，其中第 1 帧到第 2 帧的降幅最大，达 2.83~dB。100f 曲线的取值范围最宽，为 26.78 至 36.98~dB。
 
+The drop in mean PSNR after the first frame of a segment (Figure~\ref{fig:perframe}) may partly reflect the difficulty of tracking the moving sleeves. At the start of each segment, DualGS~\cite{3} fits joint Gaussians to the first frame's multi-view images and anchors skin Gaussians to them. For each subsequent frame, it predicts the positions of the joint Gaussians from their preceding positions and estimated velocities, then refines the reconstruction using the current images. As the sleeves sweep across the body, overlapping folds repeatedly obscure and reveal parts of the fabric. Any motion errors that remain after refinement can affect the placement of the skin Gaussians and carry over to later frames. Shortening the segment from 100 to five frames limits how long these errors can persist, which may explain the higher mean PSNR of 5f relative to 100f (Table~\ref{tab:quality}).
+% 中文直译：我们认为，图~\ref{fig:perframe} 中分段首帧之后平均 PSNR 的下降，部分原因可能是水袖在运动中难以准确跟踪。每段开始时，DualGS~\cite{3} 根据首帧的多视角图像拟合关节高斯，并将表面高斯锚定到关节高斯上。对于后续各帧，DualGS 根据关节高斯在上一帧的位置和估计速度预测其当前位置，再利用当前帧图像优化重建结果。水袖扫过身体时，布料的不同部位随褶皱交叠而时隐时现。优化后残留的运动估计误差可能影响表面高斯的位置，并延续至后续帧。将每段从 100 帧缩短至 5 帧可以限制误差持续的时间，这或许可以解释为何 5f 的平均 PSNR 高于 100f（表~\ref{tab:quality}）。
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{Figure_3.pdf}
@@ -432,12 +435,8 @@ The 100-frame window shows how the scores vary between initialisations (Figure~\
   \label{fig:perframe}
 \end{figure}
 
-\subsection{Water-sleeve detail, flicker and the choice of segment length}
-\label{sec:qualitative}
-% 水袖细节、闪烁与分段长度的选择
-
-Figure~\ref{fig:qualitative} compares the reconstructed water sleeves with the images recorded by camera~02. At frame~87, both 1f and 5f preserve the creases in the white fabric above the blue cuff. These creases are less distinct in 100f. At frame~819, the two overlapping edges of the sleeve are clearest in 1f. The upper edge softens in 5f and blends into the white background in 100f. At frame~892, both 1f and 5f capture the narrow strip of fabric extending from the cuff and the fold at its tip. In 100f, the tip is difficult to distinguish from the rest of the sleeve.
-% 中文直译：图~\ref{fig:qualitative} 将水袖重建结果与相机 02 拍摄的原图进行对比。第 87 帧中，1f 和 5f 均保留了蓝色袖口上方白色布料的褶皱，100f 中的褶皱则较难辨认。第 819 帧中，水袖相互重叠的两层布边在 1f 中最为清晰。上层布边在 5f 中略显模糊，在 100f 中则与白色背景融为一体。第 892 帧中，1f 和 5f 均还原了从袖口伸出的狭长布条及其末端的折叠形态，而在 100f 中，袖端的折叠部分与其余布料难以区分。
+To examine how the differences in frame-wise fidelity affected fine costume details, we compared the reconstructed water sleeves with the reference images from camera~02 (Figure~\ref{fig:qualitative}). At frame~87, both 1f and 5f preserve the creases in the white fabric above the blue cuff. These creases are less distinct in 100f. At frame~819, the two overlapping edges of the sleeve are clearest in 1f. The upper edge softens in 5f and blends into the white background in 100f. At frame~892, both 1f and 5f capture the narrow strip of fabric extending from the cuff and the fold at its tip. In 100f, the tip is difficult to distinguish from the rest of the sleeve.
+% 中文直译：为考察逐帧保真度的差异如何体现在戏服细节上，我们将水袖重建结果与相机 02 拍摄的原图进行对比（图~\ref{fig:qualitative}）。第 87 帧中，1f 和 5f 均保留了蓝色袖口上方白色布料的褶皱，100f 中的褶皱则较难辨认。第 819 帧中，水袖相互重叠的两层布边在 1f 中最为清晰。上层布边在 5f 中略显模糊，在 100f 中则与白色背景融为一体。第 892 帧中，1f 和 5f 均还原了从袖口伸出的狭长布条及其末端的折叠形态，而在 100f 中，袖端的折叠部分与其余布料难以区分。
 
 \begin{figure}[!htbp]
   \centering
@@ -447,14 +446,11 @@ Figure~\ref{fig:qualitative} compares the reconstructed water sleeves with the i
   \label{fig:qualitative}
 \end{figure}
 
-As the sleeve sweeps across the body, overlapping folds hide and reveal different parts of the fabric. These changes make it difficult to track the same surface points across successive frames. In longer segments, tracking errors may persist until the next initialisation, which could explain the blurred sleeve edges in the 100f examples in Figure~\ref{fig:qualitative}.
-% 中文直译：水袖扫过身体时，布料的不同部位随褶皱交叠而时隐时现，使得跨帧跟踪同一组布料表面点更加困难。分段较长时，跟踪误差可能一直持续到下一次初始化，这或许可以解释图~\ref{fig:qualitative} 中 100f 示例的水袖边缘为何模糊。
+Although 1f preserved the most detail in individual frames, we observed the most texture flicker during playback with 1f, less with 5f and the least with 100f.
+% 中文直译：尽管 1f 在单帧中保留的细节最多，但我们在回放时观察到，1f 的纹理闪烁最明显，5f 次之，100f 最弱。
 
-During playback, texture flicker was most apparent in 1f, weaker in 5f and least apparent in 100f. We quantified frame-to-frame changes across the full performance using two measures (Table~\ref{tab:temporal}).
-% 中文直译：回放时，1f 的纹理闪烁最明显，5f 次之，100f 最弱。我们采用两项指标量化整段表演的帧间变化（表~\ref{tab:temporal}）。
-
-For each of the 2,108 adjacent frame pairs per view, we used the same optical flow and visibility masks across configurations. Following Lai et al.~\cite{37}, we summed the squared RGB differences after motion compensation and averaged over valid pixels to obtain $E_{\mathrm{warp}}$. We also applied LPIPS~\cite{36} directly to consecutive rendered frames to measure their perceptual difference.
-% 中文直译：每个视角包含 2,108 对相邻帧。对每一对帧，三种配置使用相同的光流和可见性掩码。参照 Lai 等人~\cite{37} 的方法，我们在运动补偿后对 RGB 三通道的差值平方求和，再对有效像素取平均，得到 $E_{\mathrm{warp}}$。我们还直接计算相邻渲染帧之间的 LPIPS~\cite{36}，衡量两帧的感知差异。
+To assess temporal stability, we measured frame-to-frame changes across the full performance using two metrics (Table~\ref{tab:temporal}). For each of the 2,108 adjacent frame pairs per view, we used the same optical flow and visibility masks across configurations. Following Lai et al.~\cite{37}, we summed the squared RGB differences after motion compensation and averaged over valid pixels to obtain $E_{\mathrm{warp}}$. We also applied LPIPS~\cite{36} directly to consecutive rendered frames to measure their perceptual difference.
+% 中文直译：为评估时序稳定性，我们采用两项指标量化整段表演的帧间变化（表~\ref{tab:temporal}）。每个视角包含 2,108 对相邻帧。对每一对帧，三种配置使用相同的光流和可见性掩码。参照 Lai 等人~\cite{37} 的方法，我们在运动补偿后对 RGB 三通道的差值平方求和，再对有效像素取平均，得到 $E_{\mathrm{warp}}$。我们还直接计算相邻渲染帧之间的 LPIPS~\cite{36}，衡量两帧的感知差异。
 
 Both measures decreased from 1f to 5f to 100f (Table~\ref{tab:temporal}), consistent with the ordering of visible flicker during playback. However, motion affects adjacent-frame LPIPS, and the loss of fine detail in 100f can reduce both measures. We therefore interpret these averages as indirect indicators of temporal stability. They cannot establish how often viewers notice flicker.
 % 中文直译：从 1f 到 5f 再到 100f，两项指标均依次下降（表~\ref{tab:temporal}），与回放时观察到的闪烁强弱顺序一致。然而，动作本身会影响相邻帧 LPIPS，100f 中细节的丢失也可能使两项指标均降低。因此，我们将这些均值作为时序稳定性的间接指标，仅凭它们无法判断观众察觉到闪烁的频率。
@@ -477,8 +473,8 @@ Both measures decreased from 1f to 5f to 100f (Table~\ref{tab:temporal}), consis
   \end{tabular}
 \end{table}
 
-We chose 5f for playback. It preserved the sleeve contours more clearly than 100f in the three examples, and we observed less texture flicker during playback than with 1f. This choice entails a loss of fine detail relative to 1f, as seen along the upper edge of the sleeve at frame~819.
-% 中文直译：我们选择 5f 用于回放。在这三个示例中，5f 比 100f 更清晰地保留了水袖轮廓，回放时观察到的纹理闪烁也少于 1f。与 1f 相比，5f 会损失部分细节，第 819 帧的水袖上缘便体现了这一差异。
+Given the trade-off between reconstruction fidelity and texture flicker, we chose 5f for playback. It preserved the sleeve contours more clearly than 100f in the three examples, and we observed less texture flicker during playback than with 1f.
+% 中文直译：权衡重建质量与纹理闪烁程度后，我们选择 5f 用于回放。在这三个示例中，5f 比 100f 更清晰地保留了水袖轮廓，回放时观察到的纹理闪烁也少于 1f。
 
 \subsection{Reconstruction quality of the animatable Gaussian avatar}
 \label{sec:avatar-evaluation}
@@ -557,8 +553,8 @@ During the preparation of this manuscript, the authors used ChatGPT and Codex (O
 % 中文直译：在本稿件的准备过程中，作者使用 ChatGPT 和 Codex（OpenAI）辅助文献检索、论文结构组织和语言润色。作者对相关内容进行了审阅和修改，核实了参考文献及技术描述，并对最终发表的文章内容承担全部责任。
 
 \section*{Acknowledgments}
-\noindent\textbf{Funding:} This work was supported by the Guangdong S\&T Program (No.~2026A0505000016).
-% 中文直译：本研究获得广东省科技计划项目（编号：2026A0505000016）资助。
+\noindent\textbf{Funding:} This work was supported by the Guangdong S\&T Program (No.~2026A0505000016). The funder had no role in the study design, data collection, analysis and interpretation, manuscript preparation, or the decision to submit the article for publication.
+% 中文直译：本研究获得广东省科技计划项目（编号：2026A0505000016）资助。资助方未参与研究设计、数据采集、分析与解释、论文撰写或投稿决策。
 
 We are especially grateful to Tinghui Duan, a young Huangmei Opera performer, for participating in the recording sessions for this study.
 % 中文直译：感谢黄梅戏青年演员段婷慧参与本研究的数据采集与拍摄。
