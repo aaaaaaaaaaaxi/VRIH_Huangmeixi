@@ -54,9 +54,8 @@
 \ensubject{Computer Graphics Techniques}
 \ArticleType{Article}
 
-\title{Documenting Embodied Cultural Knowledge in Huangmei Opera with Complementary Digital Human Representations}
-{Complementary Digital Human Representations for Huangmei Opera}
-% 中文直译：利用互补的数字人表示记录黄梅戏中的具身文化知识。短标题：面向黄梅戏的互补数字人表示。
+\title{Huangmei Opera in Virtual Reality: An Immersive System for Cultural Exploration Using Gaussian Volumetric Video and Interactive Gaussian Avatar Technology}{}
+% 中文直译：虚拟现实中的黄梅戏：融合高斯体积视频与交互式高斯数字人技术的沉浸式文化体验系统。
 
 \author[1]{Ning Tang}{}
 \author[1]{Xiaolin Zhu}{}
@@ -68,12 +67,12 @@
 \author[1,4]{Zeyu Wang}{zeyuwang@ust.hk}
 \runhead{\textit{Virtual Reality \& Intelligent Hardware}}
 
-\AuthorCitation{Ning Tang, Xiaolin Zhu, You Zhou, Zhijing Shao, Zhuofei Wu, Guangjun Wang, Hongbin Zha, Zeyu Wang. Complementary Digital Human Representations for Huangmei Opera}
+\AuthorCitation{Ning Tang, Xiaolin Zhu, You Zhou, Zhijing Shao, Zhuofei Wu, Guangjun Wang, Hongbin Zha, Zeyu Wang}
 
-\address[1]{The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China;}
-\address[2]{School of Artificial Intelligence and Computer Science, Anqing Normal University, Anqing, China;}
-\address[3]{Peking University, Beijing, China;}
-\address[4]{The Hong Kong University of Science and Technology, Hong Kong, China}
+\address[1]{The Hong Kong University of Science and Technology (Guangzhou), Guangzhou 511458, China;}
+\address[2]{School of Artificial Intelligence and Computer Science, Anqing Normal University, Anqing 246133, China;}
+\address[3]{Peking University, Beijing 100871, China;}
+\address[4]{The Hong Kong University of Science and Technology, Clear Water Bay, Kowloon, Hong Kong, China}
 
 % ===========================================================================
 % 摘要（<= 250 词）与关键词（1-7 个）
@@ -399,8 +398,8 @@ To examine how reconstruction quality varies within a segment, we plotted the pe
 \label{sec:segment-length}
 % 分段长度对重建保真度与时序稳定性的影响
 
-All three image metrics ranked 1f first, 5f second and 100f last over the full performance (Table~\ref{tab:quality}). Mean PSNR fell from 36.71 to 35.11 and then to 32.89~dB. SSIM also fell, while LPIPS increased.
-% 中文直译：在整段表演中，三项图像指标均表明 1f 的逐帧保真度最高，5f 次之，100f 最低（表~\ref{tab:quality}）。平均 PSNR 从 36.71 依次降至 35.11 和 32.89~dB，SSIM 同样下降，LPIPS 则上升。
+All three image metrics ranked 1f first, 5f second and 100f last over the full performance (Table~\ref{tab:quality}). Mean PSNR fell from 36.710 to 35.107 and then to 32.893~dB. SSIM also fell, while LPIPS increased.
+% 中文直译：在整段表演中，三项图像指标均表明 1f 的逐帧保真度最高，5f 次之，100f 最低（表~\ref{tab:quality}）。平均 PSNR 从 36.710 依次降至 35.107 和 32.893~dB，SSIM 同样下降，LPIPS 则上升。
 
 \begin{table}[H]
   \centering
@@ -414,15 +413,15 @@ All three image metrics ranked 1f first, 5f second and 100f last over the full p
     Segment length & PSNR (dB) $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ \\
     % 中文直译：分段长度、峰值信噪比、结构相似性、学习感知图像块相似度。
     \midrule
-    1f   & \textbf{36.7102} & \textbf{0.9860} & \textbf{0.0201} \\
-    5f   & 35.1072 & 0.9817 & 0.0249 \\
-    100f & 32.8928 & 0.9749 & 0.0341 \\
+    1f   & \textbf{36.710} & \textbf{0.9860} & \textbf{0.0201} \\
+    5f   & 35.107 & 0.9817 & 0.0249 \\
+    100f & 32.893 & 0.9749 & 0.0341 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-The 100-frame window shows how the scores vary between initialisations (Figure~\ref{fig:perframe}). The 1f curve stays close to 37~dB, whereas the 5f curve rises at the start of each segment. Averaging the 20 five-frame segments by position gives 36.87, 34.04, 33.28, 32.95 and 32.54~dB from the first frame to the fifth. The mean PSNR thus fell by 4.33~dB from the first to the fifth frame, with the largest drop (2.83~dB) immediately after the initial frame. The 100f curve spans the widest range, from 26.78 to 36.98~dB.
-% 中文直译：100 帧窗口展示了相邻两次初始化之间的指标变化（图~\ref{fig:perframe}）。1f 曲线保持在 37~dB 附近，5f 曲线则在每段开始时回升。将 20 个五帧分段按帧在段内的位置分别求平均，从第 1 帧到第 5 帧的 PSNR 依次为 36.87、34.04、33.28、32.95 和 32.54~dB。从段内第 1 帧到第 5 帧，平均 PSNR 共下降 4.33~dB，其中第 1 帧到第 2 帧的降幅最大，达 2.83~dB。100f 曲线的取值范围最宽，为 26.78 至 36.98~dB。
+The 100-frame window shows how the scores vary between initialisations (Figure~\ref{fig:perframe}). Over these 100 frames, mean PSNR was 36.857~dB for 1f. For 5f, PSNR rose at the start of each segment. Averaging the 20 five-frame segments by position gives 36.865, 34.036, 33.280, 32.951 and 32.540~dB from the first frame to the fifth. The mean PSNR thus fell by 4.325~dB from the first to the fifth frame, with the largest drop (2.829~dB) immediately after the initial frame. The 100f curve spans the widest range, from 26.778 to 36.979~dB.
+% 中文直译：100 帧窗口展示了相邻两次初始化之间的指标变化（图~\ref{fig:perframe}）。在这 100 帧中，1f 的平均 PSNR 为 36.857~dB。5f 的 PSNR 则在每段开始时回升。将 20 个五帧分段按帧在段内的位置分别求平均，从第 1 帧到第 5 帧的 PSNR 依次为 36.865、34.036、33.280、32.951 和 32.540~dB。从段内第 1 帧到第 5 帧，平均 PSNR 共下降 4.325~dB，其中第 1 帧到第 2 帧的降幅最大，达 2.829~dB。100f 曲线的取值范围最宽，为 26.778 至 36.979~dB。
 
 The drop in mean PSNR after the first frame of a segment (Figure~\ref{fig:perframe}) may partly reflect the difficulty of tracking the moving sleeves. At the start of each segment, DualGS~\cite{3} fits joint Gaussians to the first frame's multi-view images and anchors skin Gaussians to them. For each subsequent frame, it predicts the positions of the joint Gaussians from their preceding positions and estimated velocities, then refines the reconstruction using the current images. As the sleeves sweep across the body, overlapping folds repeatedly obscure and reveal parts of the fabric. Any motion errors that remain after refinement can affect the placement of the skin Gaussians and carry over to later frames. Shortening the segment from 100 to five frames limits how long these errors can persist, which may explain the higher mean PSNR of 5f relative to 100f (Table~\ref{tab:quality}).
 % 中文直译：我们认为，图~\ref{fig:perframe} 中分段首帧之后平均 PSNR 的下降，部分原因可能是水袖在运动中难以准确跟踪。每段开始时，DualGS~\cite{3} 根据首帧的多视角图像拟合关节高斯，并将表面高斯锚定到关节高斯上。对于后续各帧，DualGS 根据关节高斯在上一帧的位置和估计速度预测其当前位置，再利用当前帧图像优化重建结果。水袖扫过身体时，布料的不同部位随褶皱交叠而时隐时现。优化后残留的运动估计误差可能影响表面高斯的位置，并延续至后续帧。将每段从 100 帧缩短至 5 帧可以限制误差持续的时间，这或许可以解释为何 5f 的平均 PSNR 高于 100f（表~\ref{tab:quality}）。
@@ -464,7 +463,7 @@ Both measures decreased from 1f to 5f to 100f (Table~\ref{tab:temporal}), consis
   \small
   \begin{tabular}{@{}lcc@{}}
     \toprule
-    Segment length & $E_{\mathrm{warp}}$ ($\times 10^3$) & Adjacent-frame LPIPS ($\times 10^3$) \\
+    Segment length & $E_{\mathrm{warp}}$ ($\times 10^3$) $\downarrow$ & Adjacent-frame LPIPS ($\times 10^3$) $\downarrow$ \\
     \midrule
     1f   & 8.4830 & 33.7636 \\
     5f   & 7.3002 & 32.5857 \\
@@ -501,7 +500,7 @@ Following the compositing procedure described by Zhan et al.~\cite{26}, we overl
     \toprule
     $L_1$ & PSNR (dB) & SSIM & LPIPS & Mask IoU \\
     \midrule
-    0.02010 & 26.352 & 0.8922 & 0.1545 & 0.9677 \\
+    0.0201 & 26.352 & 0.8922 & 0.1545 & 0.9677 \\
     \bottomrule
   \end{tabular}
 \end{table}

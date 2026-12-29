@@ -30,8 +30,7 @@
 \ensubject{Computer Graphics Techniques}
 \ArticleType{Article}
 
-\title{Documenting Embodied Cultural Knowledge in Huangmei Opera with Complementary Digital Human Representations}
-{Complementary Digital Human Representations for Huangmei Opera}
+\title{Huangmei Opera in Virtual Reality: An Immersive System for Cultural Exploration Using Gaussian Volumetric Video and Interactive Gaussian Avatar Technology}{}
 
 \author[1]{Ning Tang}{}
 \author[1]{Xiaolin Zhu}{}
@@ -43,12 +42,12 @@
 \author[1,4]{Zeyu Wang}{zeyuwang@ust.hk}
 \runhead{\textit{Virtual Reality \& Intelligent Hardware}}
 
-\AuthorCitation{Ning Tang, Xiaolin Zhu, You Zhou, Zhijing Shao, Zhuofei Wu, Guangjun Wang, Hongbin Zha, Zeyu Wang. Complementary Digital Human Representations for Huangmei Opera}
+\AuthorCitation{Ning Tang, Xiaolin Zhu, You Zhou, Zhijing Shao, Zhuofei Wu, Guangjun Wang, Hongbin Zha, Zeyu Wang}
 
-\address[1]{The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China;}
-\address[2]{School of Artificial Intelligence and Computer Science, Anqing Normal University, Anqing, China;}
-\address[3]{Peking University, Beijing, China;}
-\address[4]{The Hong Kong University of Science and Technology, Hong Kong, China}
+\address[1]{The Hong Kong University of Science and Technology (Guangzhou), Guangzhou 511458, China;}
+\address[2]{School of Artificial Intelligence and Computer Science, Anqing Normal University, Anqing 246133, China;}
+\address[3]{Peking University, Beijing 100871, China;}
+\address[4]{The Hong Kong University of Science and Technology, Clear Water Bay, Kowloon, Hong Kong, China}
 
 \abstract{{\bf Abstract:} We present a virtual reality (VR) system that combines Gaussian volumetric video with an animatable Gaussian digital human to address the challenge of faithfully reproducing Huangmei Opera performances while providing interactive explanations of performance techniques. By integrating dynamic 3D Gaussian reconstruction, parametric human modelling and large language models, our system enables free-viewpoint viewing, natural language interaction and movement demonstrations within a shared virtual theatre. To reproduce Huangmei Opera performances with high fidelity, we use 4D Gaussians to reconstruct the performer in costume, preserving visual details such as water-sleeve motion and fabric folds. We also construct an animatable Gaussian digital human from multi-view recordings of the same performer in training attire. By combining retrieval-augmented generation with a library of 28 semantically annotated motion sequences, the digital human can demonstrate relevant performance techniques while answering viewers' questions. Our system brings together immersive viewing and interactive learning, offering a new approach to the digital preservation, dissemination and transmission of traditional Chinese opera.}
 
@@ -271,7 +270,7 @@ To examine how reconstruction quality varies within a segment, we plotted the pe
 \subsection{Effects of segment length on reconstruction fidelity and temporal stability}
 \label{sec:segment-length}
 
-All three image metrics ranked 1f first, 5f second and 100f last over the full performance (Table~\ref{tab:quality}). Mean PSNR fell from 36.71 to 35.11 and then to 32.89~dB. SSIM also fell, while LPIPS increased.
+All three image metrics ranked 1f first, 5f second and 100f last over the full performance (Table~\ref{tab:quality}). Mean PSNR fell from 36.710 to 35.107 and then to 32.893~dB. SSIM also fell, while LPIPS increased.
 
 \begin{table}[H]
   \centering
@@ -283,14 +282,14 @@ All three image metrics ranked 1f first, 5f second and 100f last over the full p
     \toprule
     Segment length & PSNR (dB) $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ \\
     \midrule
-    1f   & \textbf{36.7102} & \textbf{0.9860} & \textbf{0.0201} \\
-    5f   & 35.1072 & 0.9817 & 0.0249 \\
-    100f & 32.8928 & 0.9749 & 0.0341 \\
+    1f   & \textbf{36.710} & \textbf{0.9860} & \textbf{0.0201} \\
+    5f   & 35.107 & 0.9817 & 0.0249 \\
+    100f & 32.893 & 0.9749 & 0.0341 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-The 100-frame window shows how the scores vary between initialisations (Figure~\ref{fig:perframe}). The 1f curve stays close to 37~dB, whereas the 5f curve rises at the start of each segment. Averaging the 20 five-frame segments by position gives 36.87, 34.04, 33.28, 32.95 and 32.54~dB from the first frame to the fifth. The mean PSNR thus fell by 4.33~dB from the first to the fifth frame, with the largest drop (2.83~dB) immediately after the initial frame. The 100f curve spans the widest range, from 26.78 to 36.98~dB.
+The 100-frame window shows how the scores vary between initialisations (Figure~\ref{fig:perframe}). Over these 100 frames, mean PSNR was 36.857~dB for 1f. For 5f, PSNR rose at the start of each segment. Averaging the 20 five-frame segments by position gives 36.865, 34.036, 33.280, 32.951 and 32.540~dB from the first frame to the fifth. The mean PSNR thus fell by 4.325~dB from the first to the fifth frame, with the largest drop (2.829~dB) immediately after the initial frame. The 100f curve spans the widest range, from 26.778 to 36.979~dB.
 
 The drop in mean PSNR after the first frame of a segment (Figure~\ref{fig:perframe}) may partly reflect the difficulty of tracking the moving sleeves. At the start of each segment, DualGS~\cite{3} fits joint Gaussians to the first frame's multi-view images and anchors skin Gaussians to them. For each subsequent frame, it predicts the positions of the joint Gaussians from their preceding positions and estimated velocities, then refines the reconstruction using the current images. As the sleeves sweep across the body, overlapping folds repeatedly obscure and reveal parts of the fabric. Any motion errors that remain after refinement can affect the placement of the skin Gaussians and carry over to later frames. Shortening the segment from 100 to five frames limits how long these errors can persist, which may explain the higher mean PSNR of 5f relative to 100f (Table~\ref{tab:quality}).
 
@@ -324,7 +323,7 @@ Both measures decreased from 1f to 5f to 100f (Table~\ref{tab:temporal}), consis
   \small
   \begin{tabular}{@{}lcc@{}}
     \toprule
-    Segment length & $E_{\mathrm{warp}}$ ($\times 10^3$) & Adjacent-frame LPIPS ($\times 10^3$) \\
+    Segment length & $E_{\mathrm{warp}}$ ($\times 10^3$) $\downarrow$ & Adjacent-frame LPIPS ($\times 10^3$) $\downarrow$ \\
     \midrule
     1f   & 8.4830 & 33.7636 \\
     5f   & 7.3002 & 32.5857 \\
@@ -354,7 +353,7 @@ Following the compositing procedure described by Zhan et al.~\cite{26}, we overl
     \toprule
     $L_1$ & PSNR (dB) & SSIM & LPIPS & Mask IoU \\
     \midrule
-    0.02010 & 26.352 & 0.8922 & 0.1545 & 0.9677 \\
+    0.0201 & 26.352 & 0.8922 & 0.1545 & 0.9677 \\
     \bottomrule
   \end{tabular}
 \end{table}
