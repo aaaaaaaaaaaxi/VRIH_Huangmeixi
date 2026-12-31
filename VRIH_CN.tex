@@ -491,8 +491,8 @@ Figure~\ref{fig:avatar-views} shows the avatar's silhouette from the front, left
 \label{sec:conclusion}
 % 结论
 
-We reconstructed two complementary 3D Gaussian avatars of the same Huangmei Opera performer using 32 synchronised cameras. The performance-based avatar preserves the recorded movements and costume dynamics of an excerpt from \emph{Emperor's Female Son-in-Law} as Gaussian volumetric video. The pose-driven avatar uses a single model trained on 41 sequences in training attire to reproduce movements from SMPL-X parameters.
-% 中文直译：我们利用 32 台同步相机采集的影像，重建了同一位黄梅戏演员的两种互补的三维高斯数字人。表演重建型数字人以高斯体积视频的形式保留《女驸马》选段中的实录动作与戏服动态。我们利用演员身着训练服录制的 41 条动作序列训练姿态驱动型数字人，并通过 SMPL-X 参数再现动作。
+We reconstructed two complementary 3D Gaussian avatars of the same Huangmei Opera performer using 32 synchronised cameras. The performance-based avatar preserves the recorded movements and costume dynamics of an excerpt from \emph{Emperor's Female Son-in-Law} as Gaussian volumetric video. The pose-driven avatar is trained on 41 motion sequences recorded by the performer in training attire, and it reproduces specified movements through the SMPL-X parameters.
+% 中文直译：我们利用 32 台同步相机采集的影像，重建了同一位黄梅戏演员的两种互补的三维高斯数字人。表演重建型数字人以高斯体积视频的形式保留《女驸马》选段中的实录动作与戏服动态。姿态驱动型数字人由演员身着训练服录制的 41 条动作序列训练而成，并能够通过 SMPL-X 参数再现指定的动作。
 
 For the performance-based avatar, five-frame segments preserved water-sleeve contours more clearly than 100-frame segments and produced less visible flicker during playback than independent frame reconstruction. Across five categories of recorded movements, the pose-driven avatar achieved a mean SSIM of 0.8922 and a mean silhouette IoU of 0.9677, indicating that it closely reproduced the performer's appearance and silhouette in the evaluated poses.
 % 中文直译：对于表演重建型数字人，每段 5 帧的重建比每段 100 帧更清晰地保留了水袖轮廓，回放时可见的闪烁也少于逐帧独立重建。在五类实录动作中，姿态驱动型数字人的平均结构相似性（SSIM）为 0.8922，平均轮廓交并比（IoU）为 0.9677，说明在所评估的姿态下，化身较好地还原了演员的外观与身体轮廓。

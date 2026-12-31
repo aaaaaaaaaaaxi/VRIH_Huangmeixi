@@ -349,7 +349,7 @@ Figure~\ref{fig:avatar-views} shows the avatar's silhouette from the front, left
 \section{Conclusion}
 \label{sec:conclusion}
 
-We reconstructed two complementary 3D Gaussian avatars of the same Huangmei Opera performer using 32 synchronised cameras. The performance-based avatar preserves the recorded movements and costume dynamics of an excerpt from \emph{Emperor's Female Son-in-Law} as Gaussian volumetric video. The pose-driven avatar uses a single model trained on 41 sequences in training attire to reproduce movements from SMPL-X parameters.
+We reconstructed two complementary 3D Gaussian avatars of the same Huangmei Opera performer using 32 synchronised cameras. The performance-based avatar preserves the recorded movements and costume dynamics of an excerpt from \emph{Emperor's Female Son-in-Law} as Gaussian volumetric video. The pose-driven avatar is trained on 41 motion sequences recorded by the performer in training attire, and it reproduces specified movements through the SMPL-X parameters.
 
 For the performance-based avatar, five-frame segments preserved water-sleeve contours more clearly than 100-frame segments and produced less visible flicker during playback than independent frame reconstruction. Across five categories of recorded movements, the pose-driven avatar achieved a mean SSIM of 0.8922 and a mean silhouette IoU of 0.9677, indicating that it closely reproduced the performer's appearance and silhouette in the evaluated poses.
 
