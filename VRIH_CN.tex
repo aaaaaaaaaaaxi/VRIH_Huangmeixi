@@ -492,8 +492,8 @@ Figure~\ref{fig:avatar-views} shows the avatar's silhouette from the front, left
 In summary, we used 32 synchronised cameras to document costume motion and stylised movements in Huangmei Opera. We reconstructed an excerpt from \emph{Emperor's Female Son-in-Law} as volumetric video and compared three DualGS segment lengths. We trained a Gaussian avatar on 41 sequences of the same performer in training attire, pairing multi-view images with fitted SMPL-X parameters.
 % 中文直译：综上，我们采用 32 台同步相机记录黄梅戏的戏服动态和程式化身段。我们将《女驸马》选段重建为体积视频，并比较了 DualGS 的三种分段长度。我们还利用同一演员身着训练服录制的 41 条序列，将多视角图像与拟合得到的 SMPL-X 参数配对，训练高斯数字人。
 
-For the recorded excerpt, five-frame segments preserved water-sleeve contours more clearly than 100-frame segments and produced less visible flicker during playback than independent frame reconstruction. Across five categories of recorded movements, the avatar reproduced the performer's appearance and silhouette with a mean SSIM of 0.8922 and a mean silhouette IoU of 0.9677.
-% 中文直译：对于所录选段，每段 5 帧的重建比每段 100 帧更清晰地保留了水袖轮廓，回放时可见的闪烁也少于逐帧独立重建。在五类实录动作中，化身对演员外观和轮廓的重建结果分别达到 0.8922 的平均结构相似性（SSIM）和 0.9677 的平均轮廓交并比（IoU）。
+For the recorded excerpt, five-frame segments preserved water-sleeve contours more clearly than 100-frame segments and produced less visible flicker during playback than independent frame reconstruction. Across five categories of recorded movements, the avatar achieved a mean SSIM of 0.8922 and a mean silhouette IoU of 0.9677, indicating that it closely reproduced the performer's appearance and body contours.
+% 中文直译：对于所录选段，每段 5 帧的重建比每段 100 帧更清晰地保留了水袖轮廓，回放时可见的闪烁也少于逐帧独立重建。在五类实录动作中，化身的平均结构相似性（SSIM）为 0.8922，平均轮廓交并比（IoU）为 0.9677，说明化身较好地还原了演员的外观与身体轮廓。
 
 The evaluation covers one performer and measures reconstruction at recorded poses and camera views. Testing on held-out motions and viewpoints would establish how well the avatar generalises. For a pose-driven avatar in stage costume, a further challenge is to predict sleeve deformation from the recent history of arm motion.
 % 中文直译：本研究仅评估了一位演员在实录姿态和采集视角下的重建效果。后续可通过留出动作和视角检验数字人的泛化能力。对于身着戏服的姿态驱动数字人，还需要研究如何根据近期手臂运动预测水袖形变。
