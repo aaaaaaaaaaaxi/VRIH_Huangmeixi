@@ -476,7 +476,7 @@ These results show that 5f maintained high frame-wise fidelity while reducing fr
   \caption{Mean frame-to-frame changes across 32 views. Each view contributed 2,108 frame pairs for the full performance and 99 for the nearly static excerpt. All values are multiplied by $10^3$. Lower values indicate smaller changes. Bold marks the lowest value for each metric within each group of results.}
   % 中文直译：32 个视角的平均帧间变化。整段表演和近静止片段每个视角分别包含 2,108 对和 99 对连续帧。所有数值均放大 1,000 倍，数值越低表示帧间变化越小。各组结果中每项指标的最低值以粗体标出。
   \label{tab:temporal}
-  \par\vspace{8pt}
+  \par\vspace{4pt}
   \small
   \begin{tabular}{@{}lcc@{}}
     \toprule
@@ -500,11 +500,8 @@ These results show that 5f maintained high frame-wise fidelity while reducing fr
 \label{sec:avatar-evaluation}
 % 可驱动高斯化身的重建质量
 
-The avatar evaluation measured how faithfully one model could reproduce the recorded demonstrations. We trained the avatar model for 260,000 iterations using all five motion categories. The training pipeline filtered out near-duplicate frames based on pose and expression. We held out no camera or sequence.
-% 中文直译：化身评估考察同一个模型对实录示范的还原程度。我们使用全部五类动作的数据，对化身模型训练了 260,000 次迭代。训练流程依据姿态和表情过滤近似重复帧，未单独留出机位或动作序列。
-
-We sampled 100 evenly spaced frames per category and drove the avatar with the fitted SMPL-X parameters. We rendered each pose from all 32 camera views and weighted the 16,000 image pairs equally.
-% 中文直译：我们从每类动作中均匀抽取 100 帧，用拟合的 SMPL-X 参数驱动化身。每个姿态均从 32 个机位渲染，所得 16,000 对图像等权计入评估。
+The avatar evaluation measured how faithfully one model could reproduce the recorded demonstrations. We trained the avatar model for 260,000 iterations using all five motion categories. We sampled 100 evenly spaced frames per category and drove the avatar with the fitted SMPL-X parameters. We rendered each pose from all 32 camera views and weighted the 16,000 image pairs equally.
+% 中文直译：化身评估考察同一个模型对实录示范的还原程度。我们使用全部五类动作的数据，对化身模型训练了 260,000 次迭代。我们从每类动作中均匀抽取 100 帧，用拟合的 SMPL-X 参数驱动化身。每个姿态均从 32 个机位渲染，所得 16,000 对图像等权计入评估。
 
 Following Zhan et al.~\cite{22}, we composited each rendering over its camera image using the rendered opacity. Within the reference foreground bounding box, we compared the composite with the original image using mean absolute RGB error ($L_1$) on a $[0,1]$ scale, PSNR, SSIM and LPIPS with VGG16 features. We thresholded opacity at 0.5 and measured full-image intersection over union (IoU) against the reference mask.
 % 中文直译：参照 Zhan 等人~\cite{22} 的方法，我们按渲染不透明度将渲染结果叠加到对应的相机图像上。在参考前景的外接矩形内，我们使用归一化至 $[0,1]$ 的 RGB 平均绝对误差（$L_1$）、PSNR、SSIM 和基于 VGG16 特征的 LPIPS 比较合成图与原图。为评估轮廓准确性，我们以 0.5 为阈值将不透明度二值化，在全图范围内计算所得掩码与参考掩码的交并比（IoU）。
@@ -515,7 +512,7 @@ Following Zhan et al.~\cite{22}, we composited each rendering over its camera im
   \caption{Mean reconstruction scores for the animatable Gaussian avatar across all 16,000 image pairs.}
   % 中文直译：可驱动高斯化身在全部 16,000 对图像上的平均重建指标。
   \label{tab:avatar-quality}
-  \par\vspace{8pt}
+  \par\vspace{4pt}
   \small
   \begin{tabular}{@{}ccccc@{}}
     \toprule
@@ -526,12 +523,12 @@ Following Zhan et al.~\cite{22}, we composited each rendering over its camera im
   \end{tabular}
 \end{table}
 
-As shown in Table~\ref{tab:avatar-quality}, mean PSNR, SSIM and LPIPS were 26.352~dB, 0.8922 and 0.1545, respectively, across 16,000 image pairs. These values are close to the 25.346~dB, 0.8606 and 0.1576 reported by Zhan et al.~\cite{22} for held-out views and poses on AvatarReX. These data provide context for our evaluation, which used the training cameras and recordings to assess how faithfully the avatar reproduced the performer. Together with a mean mask IoU of 0.9677, our results indicate that the avatar preserved the performer's appearance and silhouette across the five categories of recorded Huangmei Opera demonstrations.
-% 中文直译：如表~\ref{tab:avatar-quality} 所示，在 16,000 对图像上，平均 PSNR、SSIM 和 LPIPS 分别为 26.352~dB、0.8922 和 0.1545，与 Zhan 等人~\cite{22} 在 AvatarReX 数据集的预留视角与姿态上报告的 25.346~dB、0.8606 和 0.1576 数值相近。这些数据为本次评估提供了参照。本研究使用训练所用的机位和录像，着重考察化身对实录演员的还原程度。结合 0.9677 的平均掩码交并比，结果表明，化身在五类黄梅戏动作示范中均能较好地保留演员的外观与身体轮廓。
+Table~\ref{tab:avatar-quality} reports the mean scores across 16,000 image pairs. Mean PSNR, SSIM and LPIPS were 26.352~dB, 0.8922 and 0.1545, respectively, and mean mask IoU was 0.9677. These results indicate that the avatar closely reproduced the performer's appearance and silhouette in the sampled poses from the five categories of Huangmei Opera demonstrations.
+% 中文直译：表~\ref{tab:avatar-quality} 汇总了 16,000 对图像的平均得分。PSNR、SSIM 和 LPIPS 的均值分别为 26.352~dB、0.8922 和 0.1545，平均掩码交并比为 0.9677。结果表明，化身在五类黄梅戏动作示范的采样姿态下较好地还原了演员的外观与身体轮廓。
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\textwidth]{Figure_5.pdf}
+  \includegraphics[width=0.95\textwidth]{Figure_5.pdf}
   \caption{Four views of the reconstructed Gaussian avatar in training attire. The two rightmost columns show facial expressions from solo performances and hand shapes from gesture demonstrations.}
   % 中文直译：身着训练服的高斯化身重建四视图。最右侧两列分别展示单人剧情表演中的面部表情和手势示范中的手形。
   \label{fig:avatar-views}

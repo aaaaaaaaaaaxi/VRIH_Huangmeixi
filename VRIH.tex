@@ -334,7 +334,7 @@ These results show that 5f maintained high frame-wise fidelity while reducing fr
   \centering
   \caption{Mean frame-to-frame changes across 32 views. Each view contributed 2,108 frame pairs for the full performance and 99 for the nearly static excerpt. All values are multiplied by $10^3$. Lower values indicate smaller changes. Bold marks the lowest value for each metric within each group of results.}
   \label{tab:temporal}
-  \par\vspace{8pt}
+  \par\vspace{4pt}
   \small
   \begin{tabular}{@{}lcc@{}}
     \toprule
@@ -357,9 +357,7 @@ These results show that 5f maintained high frame-wise fidelity while reducing fr
 \subsection{Reconstruction quality of the animatable Gaussian avatar}
 \label{sec:avatar-evaluation}
 
-The avatar evaluation measured how faithfully one model could reproduce the recorded demonstrations. We trained the avatar model for 260,000 iterations using all five motion categories. The training pipeline filtered out near-duplicate frames based on pose and expression. We held out no camera or sequence.
-
-We sampled 100 evenly spaced frames per category and drove the avatar with the fitted SMPL-X parameters. We rendered each pose from all 32 camera views and weighted the 16,000 image pairs equally.
+The avatar evaluation measured how faithfully one model could reproduce the recorded demonstrations. We trained the avatar model for 260,000 iterations using all five motion categories. We sampled 100 evenly spaced frames per category and drove the avatar with the fitted SMPL-X parameters. We rendered each pose from all 32 camera views and weighted the 16,000 image pairs equally.
 
 Following Zhan et al.~\cite{22}, we composited each rendering over its camera image using the rendered opacity. Within the reference foreground bounding box, we compared the composite with the original image using mean absolute RGB error ($L_1$) on a $[0,1]$ scale, PSNR, SSIM and LPIPS with VGG16 features. We thresholded opacity at 0.5 and measured full-image intersection over union (IoU) against the reference mask.
 
@@ -367,7 +365,7 @@ Following Zhan et al.~\cite{22}, we composited each rendering over its camera im
   \centering
   \caption{Mean reconstruction scores for the animatable Gaussian avatar across all 16,000 image pairs.}
   \label{tab:avatar-quality}
-  \par\vspace{8pt}
+  \par\vspace{4pt}
   \small
   \begin{tabular}{@{}ccccc@{}}
     \toprule
@@ -378,11 +376,11 @@ Following Zhan et al.~\cite{22}, we composited each rendering over its camera im
   \end{tabular}
 \end{table}
 
-As shown in Table~\ref{tab:avatar-quality}, mean PSNR, SSIM and LPIPS were 26.352~dB, 0.8922 and 0.1545, respectively, across 16,000 image pairs. These values are close to the 25.346~dB, 0.8606 and 0.1576 reported by Zhan et al.~\cite{22} for held-out views and poses on AvatarReX. These data provide context for our evaluation, which used the training cameras and recordings to assess how faithfully the avatar reproduced the performer. Together with a mean mask IoU of 0.9677, our results indicate that the avatar preserved the performer's appearance and silhouette across the five categories of recorded Huangmei Opera demonstrations.
+Table~\ref{tab:avatar-quality} reports the mean scores across 16,000 image pairs. Mean PSNR, SSIM and LPIPS were 26.352~dB, 0.8922 and 0.1545, respectively, and mean mask IoU was 0.9677. These results indicate that the avatar closely reproduced the performer's appearance and silhouette in the sampled poses from the five categories of Huangmei Opera demonstrations.
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\textwidth]{Figure_5.pdf}
+  \includegraphics[width=0.95\textwidth]{Figure_5.pdf}
   \caption{Four views of the reconstructed Gaussian avatar in training attire. The two rightmost columns show facial expressions from solo performances and hand shapes from gesture demonstrations.}
   \label{fig:avatar-views}
 \end{figure}
