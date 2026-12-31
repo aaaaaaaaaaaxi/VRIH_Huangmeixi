@@ -176,11 +176,11 @@ We use synchronised recordings from 32 cameras to reconstruct a costumed Huangme
 For the volumetric recording, we chose a well-known passage from \emph{Emperor's Female Son-in-Law} that begins with the line \emph{Wei jiu Li Lang li jia yuan}. This classic Huangmei Opera excerpt lets viewers observe how the performer coordinates gestures and footwork with the singing and how the costume responds to these movements. We recorded the performer's live singing in sync with the multi-view image sequences.
 % 中文直译：体积视频采集选取了黄梅戏《女驸马》中以“为救李郎离家园”开头的经典唱段。这一脍炙人口的唱段便于观众观察演员如何将手势、台步与唱腔相配合，以及戏服如何随动作变化。我们同步采集了多视角图像序列和演员现场演唱的音频。
 
-To reduce occlusion during pose estimation, the performer wore training attire. We recorded 41 sequences across five categories, totalling 8,135 frames (Table~\ref{tab:motion}). Drawing on our experience with motion capture, we selected 13 training movements to cover a wide range of poses so that the avatar could accurately reproduce the performer's appearance across different body positions, hand shapes and mouth shapes. Examples included reaching upwards and forwards, squatting and standing back up, forming the numbers one to nine with the fingers, and speaking with the arms relaxed at the sides.
-% 中文直译：为减少姿态估计时的肢体遮挡，演员身着训练服完成动作采集。我们共录制了五类动作的 41 条序列，合计 8,135 帧（表~\ref{tab:motion}）。为使数字人在不同身体姿态、手型和口型下都能准确再现演员的外观，我们根据以往的动作采集经验，专门选取了 13 项训练动作，尽可能覆盖多种姿态。典型动作包括向上和向前伸手、蹲下再站起、用手指比出数字 1 至 9，以及双臂自然下垂时开口说话。
+To reduce occlusion during pose estimation, the performer wore training attire. We recorded 41 sequences across five categories, totalling 8,135 frames (Table~\ref{tab:motion}). Drawing on our experience with motion capture, we selected 13 training movements to cover a wide range of poses so that the avatar could accurately reproduce the performer's appearance across different body positions, hand shapes and mouth shapes.
+% 中文直译：为减少姿态估计时的肢体遮挡，演员身着训练服完成动作采集。我们共录制了五类动作的 41 条序列，合计 8,135 帧（表~\ref{tab:motion}）。为使数字人在不同身体姿态、手型和口型下都能准确再现演员的外观，我们根据以往的动作采集经验，专门选取了 13 项训练动作，尽可能覆盖多种姿态。
 
-To support future interactions with the avatar, we recorded 11 conversational actions, including greetings and nods. The remaining 17 sequences document Huangmei Opera performance techniques through seven hand gestures, four stage steps and six solo passages. For example, the orchid-finger gesture (\emph{lanhuazhi}) illustrates the relative positions of the fingers, while the circular gliding walk (\emph{yuanchang}) shows how the performer coordinates footwork with changes of direction. Five solo passages combine movement with sung lines, and the sixth captures an entrance pose (\emph{liangxiang}) that combines posture and gaze.
-% 中文直译：考虑到后续数字人交互的需要，我们采集了问候、点头等 11 项日常对话动作。其余 17 条序列记录了黄梅戏的身段技法，包括 7 项手势、4 项台步和 6 段单人表演。其中，兰花指展示了各手指的相对位置，圆场步体现了步法与行进方向变化之间的协调。6 段单人表演中，5 段展示了身段动作与唱词的配合，另 1 段记录了身姿与眼神相配合的亮相动作。
+We also recorded 11 conversational actions, including greetings and nods. The remaining 17 sequences document Huangmei Opera performance techniques through seven hand gestures, four stage steps and six solo passages. For example, the orchid-finger gesture (\emph{lanhuazhi}) illustrates the relative positions of the fingers, while the circular gliding walk (\emph{yuanchang}) shows how the performer coordinates footwork with changes of direction. Five solo passages combine movement with sung lines, and the sixth captures an entrance pose (\emph{liangxiang}) that combines posture and gaze.
+% 中文直译：我们还采集了问候、点头等 11 项日常对话动作。其余 17 条序列记录了黄梅戏的身段技法，包括 7 项手势、4 项台步和 6 段单人表演。其中，兰花指展示了各手指的相对位置，圆场步体现了步法与行进方向变化之间的协调。6 段单人表演中，5 段展示了身段动作与唱词的配合，另 1 段记录了身姿与眼神相配合的亮相动作。
 
 \begin{table}[!t]
   \centering
@@ -189,79 +189,103 @@ To support future interactions with the avatar, we recorded 11 conversational ac
   \label{tab:motion}
   \par\vspace{8pt}
   \small
-  \renewcommand{\arraystretch}{0.94}
+  \renewcommand{\arraystretch}{0.90}
   \setlength{\tabcolsep}{4pt}
-  \begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
     \toprule
-    Category & Identifier & Movement or sung line \\
-    % 中文直译：类别、动作编号、动作或唱词。
+    Category & Movement or sung line \\
+    % 中文直译：类别、动作或唱词。
     \midrule
-    % 训练动作（13 条，列举典型动作）：伸手、蹲起、数字手势、双臂自然下垂时说话。
-    Training movements (13) & -- & Examples include reaching upwards and forwards, squatting and standing up, forming numbers 1 to 9 with the fingers, and speaking with arms relaxed at the sides. \\
+    Training movements (13) & Spread both hands, stand with legs apart and open the mouth \\
+    % 中文直译：伸开双手，两腿张开，张嘴。
+    & Extend both arms sideways at shoulder height and open the mouth \\
+    % 中文直译：双臂向两侧平举，张嘴。
+    & Form the numbers 1 to 9 with both hands \\
+    % 中文直译：双手比出数字 1 至 9。
+    & Reach upwards \\
+    % 中文直译：向上伸手。
+    & Reach forwards \\
+    % 中文直译：向前伸手。
+    & March in place for six steps \\
+    % 中文直译：原地踏步 6 下。
+    & Squat and stand back up \\
+    % 中文直译：蹲下再站起。
+    & Make a greeting gesture \\
+    % 中文直译：打招呼。
+    & Point repeatedly \\
+    % 中文直译：反复指点。
+    & Place both hands behind the back, then fold the arms across the chest \\
+    % 中文直译：双手背在身后，再向前抱胸。
+    & Stretch to the left and right \\
+    % 中文直译：向左右两侧伸展。
+    & Swing both arms at the sides \\
+    % 中文直译：双臂在身体两侧甩动。
+    & Speak for 5~s with both arms hanging naturally at the sides \\
+    % 中文直译：双臂自然下垂，张合嘴巴说话 5 秒。
     \midrule
     % 台步（4 条）
     % action_001 蹉步（表现焦急）
-    Stage steps (4) & \texttt{action\_001} & \emph{Cuobu} step to express anxiety \\
+    Stage steps (4) & \emph{Cuobu} step to express anxiety \\
     % action_002 云步（平缓飘步）
-     & \texttt{action\_002} & Gliding cloud step \\
+     & Gliding cloud step \\
     % action_003 圆场（可走可跑）
-     & \texttt{action\_003} & \emph{Yuanchang} at a walk or run \\
+     & \emph{Yuanchang} at a walk or run \\
     % action_004 青衣步
-     & \texttt{action\_004} & \emph{Qingyi} gait \\
+     & \emph{Qingyi} gait \\
     \midrule
     % 基础手型（7 条）
     % action_006 兰花指（单指与双指）
-    Hand gestures (7) & \texttt{action\_006} & Orchid fingers (one- and two-finger variants) \\
+    Hand gestures (7) & Orchid fingers (one- and two-finger variants) \\
     % action_007 双手摊掌
-     & \texttt{action\_007} & Open both palms \\
+     & Open both palms \\
     % action_008 开门
-     & \texttt{action\_008} & Open a door \\
+     & Open a door \\
     % action_009 摘花
-     & \texttt{action\_009} & Pick a flower \\
+     & Pick a flower \\
     % action_010 梳妆
-     & \texttt{action\_010} & Apply make-up \\
+     & Apply make-up \\
     % action_011 赞美指
-     & \texttt{action\_011} & Gesture of praise \\
+     & Gesture of praise \\
     % action_012 正反云手
-     & \texttt{action\_012} & Forward and reverse cloud hands \\
+     & Forward and reverse cloud hands \\
     \midrule
     % 日常对话动作（11 条）
     % action_005 双手轻合于腹前
-    Conversational actions (11) & \texttt{action\_005} & Fold both hands lightly at the abdomen \\
+    Conversational actions (11) & Fold both hands lightly at the abdomen \\
     % action_013 打招呼
-     & \texttt{action\_013} & Greet the viewer \\
+     & Greet the viewer \\
     % action_014 戏曲行礼
-     & \texttt{action\_014} & Give an opera-style salute \\
+     & Give an opera-style salute \\
     % action_015 思考（轻触下巴）
-     & \texttt{action\_015} & Touch the chin in thought \\
+     & Touch the chin in thought \\
     % action_016 抬手轻捋鬓角、顺头发
-     & \texttt{action\_016} & Smooth the hair at the temples \\
+     & Smooth the hair at the temples \\
     % action_017 点头附和
-     & \texttt{action\_017} & Nod in agreement \\
+     & Nod in agreement \\
     % action_018 轻轻摇头
-     & \texttt{action\_018} & Shake the head gently \\
+     & Shake the head gently \\
     % action_019 轻笑抬手掩嘴
-     & \texttt{action\_019} & Cover the mouth while chuckling \\
+     & Cover the mouth while chuckling \\
     % action_020 蹙眉单手轻扶额头
-     & \texttt{action\_020} & Frown and touch the forehead \\
+     & Frown and touch the forehead \\
     % action_021 双手轻攥放腰侧
-     & \texttt{action\_021} & Hold loose fists at the waist \\
+     & Hold loose fists at the waist \\
     % action_022 单手轻捂心口
-     & \texttt{action\_022} & Rest a hand over the heart \\
+     & Rest a hand over the heart \\
     \midrule
     % 剧情片段（6 条）
     % action_023 为救李郎离家园，谁料皇榜中状元
-    Solo passages (6) & \texttt{action\_023} & \emph{I left home to save Li Lang. Who knew I would top the imperial examination?} \\
+    Solo passages (6) & \emph{I left home to save Li Lang. Who knew I would top the imperial examination?} \\
     % action_024 帽插宫花好新鲜
-     & \texttt{action\_024} & \emph{How fresh the palace flowers look on my hat!} \\
+     & \emph{How fresh the palace flowers look on my hat!} \\
     % action_025 我也曾打马御街前
-     & \texttt{action\_025} & \emph{I too rode a horse along the imperial avenue.} \\
+     & \emph{I too rode a horse along the imperial avenue.} \\
     % action_026 原来纱帽罩婵娟
-     & \texttt{action\_026} & \emph{Beneath the official’s hat was a woman all along.} \\
+     & \emph{Beneath the official’s hat was a woman all along.} \\
     % action_027 夫妻恩爱花好月儿圆
-     & \texttt{action\_027} & \emph{Husband and wife in love, flowers in bloom and the moon full.} \\
+     & \emph{Husband and wife in love, flowers in bloom and the moon full.} \\
     % action_028 亮相（身姿与眼神配合）
-     & \texttt{action\_028} & Strike an entrance pose (\emph{liangxiang}) combining posture and gaze \\
+     & Strike an entrance pose (\emph{liangxiang}) combining posture and gaze \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -272,6 +296,7 @@ The camera array comprised 16 wide-angle cameras with horizontal fields of view 
 To separate the performer from the recording background, we manually outlined the foreground in the first frame to create an initial mask. We supplied this mask to MatAnyone~2~\cite{20}, which estimated an alpha matte for each subsequent frame. We used the resulting mattes to extract the performer and clothing from the multi-view recordings used for reconstruction.
 % 中文直译：为将演员与采集背景分离，我们在首帧手动勾勒前景轮廓，得到初始掩膜。随后以该掩膜为输入，使用 MatAnyone 2 估计后续各帧的透明度蒙版（alpha matte）。重建时，我们利用这些蒙版从多视角视频中提取演员及其服饰。
 
+\Needspace{5\baselineskip}
 \subsection{Volumetric reconstruction}
 \label{sec:branch-volumetric}
 % 体积视频重建

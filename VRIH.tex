@@ -124,9 +124,9 @@ We use synchronised recordings from 32 cameras to reconstruct a costumed Huangme
 
 For the volumetric recording, we chose a well-known passage from \emph{Emperor's Female Son-in-Law} that begins with the line \emph{Wei jiu Li Lang li jia yuan}. This classic Huangmei Opera excerpt lets viewers observe how the performer coordinates gestures and footwork with the singing and how the costume responds to these movements. We recorded the performer's live singing in sync with the multi-view image sequences.
 
-To reduce occlusion during pose estimation, the performer wore training attire. We recorded 41 sequences across five categories, totalling 8,135 frames (Table~\ref{tab:motion}). Drawing on our experience with motion capture, we selected 13 training movements to cover a wide range of poses so that the avatar could accurately reproduce the performer's appearance across different body positions, hand shapes and mouth shapes. Examples included reaching upwards and forwards, squatting and standing back up, forming the numbers one to nine with the fingers, and speaking with the arms relaxed at the sides.
+To reduce occlusion during pose estimation, the performer wore training attire. We recorded 41 sequences across five categories, totalling 8,135 frames (Table~\ref{tab:motion}). Drawing on our experience with motion capture, we selected 13 training movements to cover a wide range of poses so that the avatar could accurately reproduce the performer's appearance across different body positions, hand shapes and mouth shapes.
 
-To support future interactions with the avatar, we recorded 11 conversational actions, including greetings and nods. The remaining 17 sequences document Huangmei Opera performance techniques through seven hand gestures, four stage steps and six solo passages. For example, the orchid-finger gesture (\emph{lanhuazhi}) illustrates the relative positions of the fingers, while the circular gliding walk (\emph{yuanchang}) shows how the performer coordinates footwork with changes of direction. Five solo passages combine movement with sung lines, and the sixth captures an entrance pose (\emph{liangxiang}) that combines posture and gaze.
+We also recorded 11 conversational actions, including greetings and nods. The remaining 17 sequences document Huangmei Opera performance techniques through seven hand gestures, four stage steps and six solo passages. For example, the orchid-finger gesture (\emph{lanhuazhi}) illustrates the relative positions of the fingers, while the circular gliding walk (\emph{yuanchang}) shows how the performer coordinates footwork with changes of direction. Five solo passages combine movement with sung lines, and the sixth captures an entrance pose (\emph{liangxiang}) that combines posture and gaze.
 
 \begin{table}[!t]
   \centering
@@ -134,45 +134,57 @@ To support future interactions with the avatar, we recorded 11 conversational ac
   \label{tab:motion}
   \par\vspace{8pt}
   \small
-  \renewcommand{\arraystretch}{0.94}
+  \renewcommand{\arraystretch}{0.90}
   \setlength{\tabcolsep}{4pt}
-  \begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
     \toprule
-    Category & Identifier & Movement or sung line \\
+    Category & Movement or sung line \\
     \midrule
-    Training movements (13) & -- & Examples include reaching upwards and forwards, squatting and standing up, forming numbers 1 to 9 with the fingers, and speaking with arms relaxed at the sides. \\
+    Training movements (13) & Spread both hands, stand with legs apart and open the mouth \\
+    & Extend both arms sideways at shoulder height and open the mouth \\
+    & Form the numbers 1 to 9 with both hands \\
+    & Reach upwards \\
+    & Reach forwards \\
+    & March in place for six steps \\
+    & Squat and stand back up \\
+    & Make a greeting gesture \\
+    & Point repeatedly \\
+    & Place both hands behind the back, then fold the arms across the chest \\
+    & Stretch to the left and right \\
+    & Swing both arms at the sides \\
+    & Speak for 5~s with both arms hanging naturally at the sides \\
     \midrule
-    Stage steps (4) & \texttt{action\_001} & \emph{Cuobu} step to express anxiety \\
-     & \texttt{action\_002} & Gliding cloud step \\
-     & \texttt{action\_003} & \emph{Yuanchang} at a walk or run \\
-     & \texttt{action\_004} & \emph{Qingyi} gait \\
+    Stage steps (4) & \emph{Cuobu} step to express anxiety \\
+     & Gliding cloud step \\
+     & \emph{Yuanchang} at a walk or run \\
+     & \emph{Qingyi} gait \\
     \midrule
-    Hand gestures (7) & \texttt{action\_006} & Orchid fingers (one- and two-finger variants) \\
-     & \texttt{action\_007} & Open both palms \\
-     & \texttt{action\_008} & Open a door \\
-     & \texttt{action\_009} & Pick a flower \\
-     & \texttt{action\_010} & Apply make-up \\
-     & \texttt{action\_011} & Gesture of praise \\
-     & \texttt{action\_012} & Forward and reverse cloud hands \\
+    Hand gestures (7) & Orchid fingers (one- and two-finger variants) \\
+     & Open both palms \\
+     & Open a door \\
+     & Pick a flower \\
+     & Apply make-up \\
+     & Gesture of praise \\
+     & Forward and reverse cloud hands \\
     \midrule
-    Conversational actions (11) & \texttt{action\_005} & Fold both hands lightly at the abdomen \\
-     & \texttt{action\_013} & Greet the viewer \\
-     & \texttt{action\_014} & Give an opera-style salute \\
-     & \texttt{action\_015} & Touch the chin in thought \\
-     & \texttt{action\_016} & Smooth the hair at the temples \\
-     & \texttt{action\_017} & Nod in agreement \\
-     & \texttt{action\_018} & Shake the head gently \\
-     & \texttt{action\_019} & Cover the mouth while chuckling \\
-     & \texttt{action\_020} & Frown and touch the forehead \\
-     & \texttt{action\_021} & Hold loose fists at the waist \\
-     & \texttt{action\_022} & Rest a hand over the heart \\
+    Conversational actions (11) & Fold both hands lightly at the abdomen \\
+     & Greet the viewer \\
+     & Give an opera-style salute \\
+     & Touch the chin in thought \\
+     & Smooth the hair at the temples \\
+     & Nod in agreement \\
+     & Shake the head gently \\
+     & Cover the mouth while chuckling \\
+     & Frown and touch the forehead \\
+     & Hold loose fists at the waist \\
+     & Rest a hand over the heart \\
     \midrule
-    Solo passages (6) & \texttt{action\_023} & \emph{I left home to save Li Lang. Who knew I would top the imperial examination?} \\
-     & \texttt{action\_024} & \emph{How fresh the palace flowers look on my hat!} \\
-     & \texttt{action\_025} & \emph{I too rode a horse along the imperial avenue.} \\
-     & \texttt{action\_026} & \emph{Beneath the official’s hat was a woman all along.} \\
-     & \texttt{action\_027} & \emph{Husband and wife in love, flowers in bloom and the moon full.} \\
-     & \texttt{action\_028} & Strike an entrance pose (\emph{liangxiang}) combining posture and gaze \\
+    Solo passages (6) & \emph{I left home to save Li Lang. Who knew I would top the imperial examination?} \\
+     & \emph{How fresh the palace flowers look on my hat!} \\
+     & \emph{I too rode a horse along the imperial avenue.} \\
+     & \emph{Beneath the official’s hat was a woman all along.} \\
+     & \emph{Husband and wife in love, flowers in bloom and the moon full.} \\
+     & Strike an entrance pose (\emph{liangxiang}) combining posture and gaze \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -181,6 +193,7 @@ The camera array comprised 16 wide-angle cameras with horizontal fields of view 
 
 To separate the performer from the recording background, we manually outlined the foreground in the first frame to create an initial mask. We supplied this mask to MatAnyone~2~\cite{20}, which estimated an alpha matte for each subsequent frame. We used the resulting mattes to extract the performer and clothing from the multi-view recordings used for reconstruction.
 
+\Needspace{5\baselineskip}
 \subsection{Volumetric reconstruction}
 \label{sec:branch-volumetric}
 
