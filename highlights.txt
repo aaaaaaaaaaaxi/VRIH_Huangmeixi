@@ -1,7 +1,7 @@
 Highlights
 
-• VR pairs a Huangmei Opera performance with the same performer's interactive avatar
-• Gaussian volumetric video lets viewers study water sleeves from different angles
-• Five-frame segments raised mean PSNR by 2.214 dB over 100-frame segments
-• A Gaussian avatar answers questions using a Huangmei Opera knowledge base
-• Each spoken sentence cues one of 28 recorded gestures, steps or other actions
+• Two 32-view recordings capture one Huangmei Opera performer in different attire
+• DualGS reconstructs the performer and moving sleeves in 2,109 frames
+• Five-frame segments balance sleeve detail and temporal consistency
+• A pose-driven Gaussian avatar shares appearance parameters across 41 sequences
+• The avatar achieves a mean silhouette IoU of 0.9677 across 16,000 image pairs
