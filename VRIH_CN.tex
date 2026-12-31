@@ -78,7 +78,7 @@
 % ===========================================================================
 % 摘要（<= 250 词）与关键词（1-7 个）
 % ===========================================================================
-\abstract{{\bf Abstract:} To capture both complex costume dynamics and stylised body movements in Huangmei Opera, we used 32 synchronised cameras to record the same performer in stage costume and in training attire. We reconstructed two complementary 3D Gaussian representations. For volumetric video, DualGS tracked the performer and costume jointly across 2,109 frames. Segment lengths of 1, 5 and 100 frames yielded mean peak signal-to-noise ratios of 36.710, 35.107 and 32.893~dB, respectively. Motion-compensated image error also decreased as segment length increased. Five-frame segments preserved sharper sleeve contours than 100-frame segments and reduced flicker compared with independent per-frame reconstruction. We fitted SMPL-X to 41 sequences recorded in training attire and trained a single pose-driven Gaussian avatar with pruned local blendshapes. Across 16,000 pairs of rendered and recorded images, mean structural similarity reached 0.8922 and mean silhouette intersection over union reached 0.9677. In immersive interactive systems, these two Gaussian assets could support free-viewpoint playback of Huangmei Opera performances and interactive demonstrations of movement techniques, helping to preserve and share this operatic tradition.}
+\abstract{{\bf Abstract:} To capture both complex costume dynamics and stylised body movements in Huangmei Opera, we used 32 synchronised cameras to record the same performer in stage costume and in training attire. We reconstructed two complementary 3D Gaussian representations. For volumetric video, DualGS tracked the performer and costume jointly across 2,109 frames. Segment lengths of 1, 5 and 100 frames yielded mean peak signal-to-noise ratios of 36.710, 35.107 and 32.893~dB, respectively. Motion-compensated image error also decreased as segment length increased. Five-frame segments preserved sharper sleeve contours than 100-frame segments and reduced flicker compared with independent per-frame reconstruction. We fitted SMPL-X to 41 sequences recorded in training attire and trained a single pose-driven Gaussian avatar with pruned local blendshapes. Across 16,000 pairs of rendered and recorded images, mean structural similarity reached 0.8922 and mean silhouette intersection over union reached 0.9677. These two Gaussian assets could help preserve and share Huangmei Opera through free-viewpoint playback and interactive demonstrations of movement techniques in immersive systems.}
 % 中文直译：为同时呈现黄梅戏表演中戏服的复杂动态与演员的身段动作，我们用 32 台同步相机分别拍摄同一位黄梅戏演员身着戏服和训练服的表演，并根据这些影像重建了两种互补的三维高斯表示。在体积视频重建中，我们采用 DualGS 对 2,109 帧中的演员与戏服进行联合跟踪。分段长度为 1、5 和 100 帧时，平均峰值信噪比分别为 36.710、35.107 和 32.893~dB。运动补偿后的图像误差也随分段长度增加而降低。每段 5 帧比每段 100 帧保留了更清晰的水袖轮廓，且比逐帧独立重建的闪烁更少。我们对身着训练服录制的 41 条序列拟合 SMPL-X，并采用经剪枝的局部混合形状训练了一个姿态驱动的高斯数字人。在 16,000 对渲染图像和实拍图像上，平均结构相似性达到 0.8922，平均轮廓交并比达到 0.9677。这两种高斯资产有望在沉浸式交互系统中支持黄梅戏表演的自由视点回放与身段技法的互动示范，促进黄梅戏文化的保护与传播。
 
 \keywords{{\bf Keywords:} 3D Gaussian splatting; Volumetric video; Digital human; Chinese opera; Intangible cultural heritage}
@@ -125,6 +125,7 @@ Research on the digital presentation of Chinese opera has explored how to recrea
 These studies illustrate how digital technologies can bring Cantonese Opera and Kunqu Opera to wider audiences, but give less attention to the digital documentation of Huangmei Opera. Safeguarding this form of intangible cultural heritage calls for detailed records of its distinctive gestures, footwork and costume movements that future generations can study and learn from.
 % 中文直译：上述研究展示了数字技术在粤剧、昆曲等剧种传播中的潜力，但对黄梅戏表演的数字化记录关注较少。为保护和传承黄梅戏这一非物质文化遗产，有必要细致记录其独特的手势、台步和戏服动态，为后人研习表演技法提供数字资料。
 
+\Needspace{5\baselineskip}
 \subsection{Volumetric reconstruction of human performance}
 \label{sec:rw-volumetric}
 % 人体表演的体积重建
@@ -442,7 +443,7 @@ Over the full performance, 5f ranked between 1f and 100f on both sets of metrics
   \end{tabular}
 \end{table}
 
-\Needspace{3\baselineskip}
+\Needspace{6\baselineskip}
 \subsection{Reconstruction quality of the pose-driven Gaussian avatar}
 \label{sec:avatar-evaluation}
 % 姿态驱动高斯数字人的重建质量
