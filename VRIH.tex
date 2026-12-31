@@ -328,7 +328,7 @@ Across the full performance, both measures decreased from 1f to 5f to 100f, cons
 
 The relative differences were larger in the nearly static excerpt. For 1f, $E_{\mathrm{warp}}$ was 2.23 times the value for 5f, and LPIPS between consecutive frames was 2.27 times the value for 5f. These results support our observation that texture flicker was most pronounced in 1f even when the performer barely moved. However, the performer's movements affect LPIPS between consecutive frames, and the loss of fine detail in 100f can reduce both measures. We therefore use these averages as indirect indicators of temporal stability.
 
-These results show that 5f maintained high frame-wise fidelity while reducing frame-to-frame changes. Across the full performance, 5f achieved a mean PSNR of 35.107~dB, 2.214~dB higher than 100f (Table~\ref{tab:quality}). Compared with 1f, 5f reduced $E_{\mathrm{warp}}$ by 13.94\% and LPIPS between consecutive frames by 3.49\% (Table~\ref{tab:temporal}). We therefore chose 5f for playback to balance frame-wise fidelity and temporal stability.
+Across the full performance, 5f fell between 1f and 100f in both frame-wise reconstruction fidelity and the magnitude of frame-to-frame changes (Tables~\ref{tab:quality} and~\ref{tab:temporal}). We therefore chose 5f for playback to balance reconstruction fidelity and temporal consistency.
 
 \begin{table}[!t]
   \centering
@@ -359,6 +359,7 @@ These results show that 5f maintained high frame-wise fidelity while reducing fr
 
 The avatar evaluation measured how faithfully one model could reproduce the recorded demonstrations. We trained the avatar model for 260,000 iterations using all five motion categories. We sampled 100 evenly spaced frames per category and drove the avatar with the fitted SMPL-X parameters. We rendered each pose from all 32 camera views and weighted the 16,000 image pairs equally.
 
+\Needspace{3\baselineskip}
 Following Zhan et al.~\cite{22}, we composited each rendering over its camera image using the rendered opacity. Within the reference foreground bounding box, we compared the composite with the original image using mean absolute RGB error ($L_1$) on a $[0,1]$ scale, PSNR, SSIM and LPIPS with VGG16 features. We thresholded opacity at 0.5 and measured full-image intersection over union (IoU) against the reference mask.
 
 \begin{table}[!t]

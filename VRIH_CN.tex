@@ -468,8 +468,8 @@ Across the full performance, both measures decreased from 1f to 5f to 100f, cons
 The relative differences were larger in the nearly static excerpt. For 1f, $E_{\mathrm{warp}}$ was 2.23 times the value for 5f, and LPIPS between consecutive frames was 2.27 times the value for 5f. These results support our observation that texture flicker was most pronounced in 1f even when the performer barely moved. However, the performer's movements affect LPIPS between consecutive frames, and the loss of fine detail in 100f can reduce both measures. We therefore use these averages as indirect indicators of temporal stability.
 % 中文直译：在近静止片段中，三组之间的相对差异更大。1f 的 $E_{\mathrm{warp}}$ 和连续帧之间的 LPIPS 分别为 5f 的 2.23 倍和 2.27 倍。这一结果与回放观察一致，即使演员几乎没有动作，1f 的纹理闪烁仍最明显。然而，演员的动作本身会影响连续帧之间的 LPIPS，100f 中的细节丢失也可能使两项指标均降低。因此，我们将这两项指标的均值作为评估时序稳定性的参考。
 
-These results show that 5f maintained high frame-wise fidelity while reducing frame-to-frame changes. Across the full performance, 5f achieved a mean PSNR of 35.107~dB, 2.214~dB higher than 100f (Table~\ref{tab:quality}). Compared with 1f, 5f reduced $E_{\mathrm{warp}}$ by 13.94\% and LPIPS between consecutive frames by 3.49\% (Table~\ref{tab:temporal}). We therefore chose 5f for playback to balance frame-wise fidelity and temporal stability.
-% 中文直译：上述数据表明，在整段表演中，5f 在保持较高单帧重建精度的同时减小了帧间变化。5f 的平均 PSNR 为 35.107~dB，比 100f 高 2.214~dB（表~\ref{tab:quality}）。与 1f 相比，5f 的 $E_{\mathrm{warp}}$ 和连续帧之间的 LPIPS 分别降低了 13.94\% 和 3.49\%（表~\ref{tab:temporal}）。因此，为兼顾单帧重建精度和时序稳定性，我们选择 5f 进行回放。
+Across the full performance, 5f fell between 1f and 100f in both frame-wise reconstruction fidelity and the magnitude of frame-to-frame changes (Tables~\ref{tab:quality} and~\ref{tab:temporal}). We therefore chose 5f for playback to balance reconstruction fidelity and temporal consistency.
+% 中文直译：从整段表演的评估结果来看，5f 的单帧重建精度和帧间变化幅度均介于 1f 与 100f 之间（表~\ref{tab:quality} 和表~\ref{tab:temporal}）。因此，为兼顾重建精度与时序一致性，我们选择 5f 进行回放。
 
 \begin{table}[!t]
   \centering
@@ -503,6 +503,7 @@ These results show that 5f maintained high frame-wise fidelity while reducing fr
 The avatar evaluation measured how faithfully one model could reproduce the recorded demonstrations. We trained the avatar model for 260,000 iterations using all five motion categories. We sampled 100 evenly spaced frames per category and drove the avatar with the fitted SMPL-X parameters. We rendered each pose from all 32 camera views and weighted the 16,000 image pairs equally.
 % 中文直译：化身评估考察同一个模型对实录示范的还原程度。我们使用全部五类动作的数据，对化身模型训练了 260,000 次迭代。我们从每类动作中均匀抽取 100 帧，用拟合的 SMPL-X 参数驱动化身。每个姿态均从 32 个机位渲染，所得 16,000 对图像等权计入评估。
 
+\Needspace{3\baselineskip}
 Following Zhan et al.~\cite{22}, we composited each rendering over its camera image using the rendered opacity. Within the reference foreground bounding box, we compared the composite with the original image using mean absolute RGB error ($L_1$) on a $[0,1]$ scale, PSNR, SSIM and LPIPS with VGG16 features. We thresholded opacity at 0.5 and measured full-image intersection over union (IoU) against the reference mask.
 % 中文直译：参照 Zhan 等人~\cite{22} 的方法，我们按渲染不透明度将渲染结果叠加到对应的相机图像上。在参考前景的外接矩形内，我们使用归一化至 $[0,1]$ 的 RGB 平均绝对误差（$L_1$）、PSNR、SSIM 和基于 VGG16 特征的 LPIPS 比较合成图与原图。为评估轮廓准确性，我们以 0.5 为阈值将不透明度二值化，在全图范围内计算所得掩码与参考掩码的交并比（IoU）。
 
