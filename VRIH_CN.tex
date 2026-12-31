@@ -46,8 +46,8 @@
 
 \begin{document}
 \raggedbottom
-\clubpenalty=9000
-\widowpenalty=9000
+\clubpenalty=10000
+\widowpenalty=10000
 
 % ===========================================================================
 % 稿件元信息
@@ -102,8 +102,8 @@ To preserve both the motion of the costume and the technique behind it, we use t
 We make three contributions.
 % 中文直译：本文有三项贡献。
 \begin{enumerate}
-\item We develop a workflow that combines synchronised capture from 32 cameras with two complementary 3D Gaussian reconstruction methods to document both costume motion and the performer's stylised movements in Huangmei Opera.
-% 中文直译：我们将 32 台相机同步采集与两种互补的三维高斯重建方法相结合，形成一套兼顾戏服动态与演员身段技法的黄梅戏表演记录流程。
+\item We combine synchronised 32-camera capture with two Gaussian reconstruction methods to document costume motion and stylised movements in Huangmei Opera.
+% 中文直译：我们将 32 机位同步采集与两种高斯重建方法相结合，记录黄梅戏的戏服动态与程式化身段。
 \item We reconstruct an excerpt from the Huangmei Opera \emph{Emperor's Female Son-in-Law} as Gaussian volumetric video for free-viewpoint playback and the study of performance techniques. To assess how well the reconstruction captures the motion of the costume, we compare three DualGS segment lengths and examine the trade-off between preserving fine sleeve details and maintaining temporal consistency.
 % 中文直译：我们将黄梅戏《女驸马》选段重建为高斯体积视频，用于自由视点回放和表演技法研习。为评估戏服运动的重建效果，我们比较了 DualGS 的三种分段长度，分析保留水袖细节与维持时序一致性之间的权衡。
 \item We capture 41 motion sequences to build a dataset documenting stylised gestures and footwork in Huangmei Opera. Each frame pairs multi-view images of the performer with the corresponding SMPL-X parameters. We use this dataset to train a pose-driven Gaussian avatar and evaluate how accurately it reproduces the performer's appearance and silhouette across five motion categories using 16,000 image pairs.
@@ -129,7 +129,7 @@ The studies reviewed here illustrate how digital technologies can bring Cantones
 \label{sec:rw-volumetric}
 % 人体表演的体积重建
 
-Research on volumetric video has explored how viewers can choose where to stand and what to look at as a recorded event unfolds. Early systems reconstructed textured geometry from multiple views to support free-viewpoint playback~\cite{1,2}. Subsequent work developed production workflows for immersive extended reality~\cite{3} and explored the use of volumetric recordings in storytelling~\cite{10}, including museum narratives in augmented reality~\cite{11}. Studies of volumetric avatars have also examined social presence in virtual environments~\cite{12}. These applications give viewers six degrees of freedom to explore a recorded scene while the action retains its original timing.
+Volumetric video lets viewers choose their vantage point as a recorded event unfolds. Early systems reconstructed textured geometry from multiple views to support free-viewpoint playback~\cite{1,2}. Subsequent work developed production workflows for immersive extended reality~\cite{3} and explored the use of volumetric recordings in storytelling~\cite{10}, including museum narratives in augmented reality~\cite{11}. Studies of volumetric avatars have also examined social presence in virtual environments~\cite{12}. These applications give viewers six degrees of freedom to explore a recorded scene while the action retains its original timing.
 % 中文直译：体积视频研究探讨了如何让观众在观看录制内容时自主选择观察位置与视线方向。早期系统利用多视角图像重建带纹理的几何模型，以支持自由视点回放~\cite{1,2}。后续研究开发了面向沉浸式扩展现实的内容制作流程~\cite{3}，并探索体积影像在叙事中的应用~\cite{10}，包括增强现实中的博物馆叙事~\cite{11}。另有研究考察了体积化身对虚拟环境中社会临场感的影响~\cite{12}。这些应用使观众能够在保留原有动作时序的同时，以六自由度探索录制场景。
 
 3D Gaussian splatting enables real-time rendering of novel views by representing a scene with anisotropic Gaussians~\cite{4}. For dynamic performances, a further challenge is to maintain correspondence across frames as the performer moves. HiFi4G~\cite{13} divides a sequence into segments using keyframes. Within each segment, a coarse deformation graph tracks the performer's motion, while a finer graph encourages neighbouring Gaussians to move together. DualGS~\cite{5}, TaoGS~\cite{14} and RePerformer~\cite{15} all use separate sets of Gaussians to represent motion and appearance. DualGS focuses on robust tracking during rapid motion and occlusion. To handle changes in scene topology, TaoGS uses spatiotemporal tracking and photometric cues to identify regions where new Gaussians are needed, for example when a performer removes a jacket. RePerformer links motion and appearance Gaussians in a canonical space to replay recorded performances and synthesise motion variations.
@@ -401,8 +401,8 @@ To examine how the differences in frame-wise fidelity affected fine costume deta
   \label{fig:qualitative}
 \end{figure}
 
-Although 1f preserved the most detail in individual frames, we observed the most texture flicker during playback with 1f, less with 5f and the least with 100f.
-% 中文直译：尽管 1f 在单帧中保留的细节最多，但我们在回放时观察到，1f 的纹理闪烁最明显，5f 次之，100f 最弱。
+The 1f reconstruction retained the most detail. Flicker was strongest in 1f, weaker in 5f and weakest in 100f.
+% 中文直译：回放时，1f 的细节最丰富，闪烁也最明显。5f 的闪烁较少，100f 最少。
 
 To assess temporal consistency, we used two metrics to quantify frame-to-frame changes across the full performance (Table~\ref{tab:temporal}). The first was the warping error $E_{\mathrm{warp}}$~\cite{24}. For each pair of consecutive frames, we used the same optical flow and visibility masks across all three configurations. After motion compensation, we summed the squared differences across the three RGB channels at each valid pixel and averaged these sums over all valid pixels. For the second metric, we followed Cai et al.~\cite{25} and computed LPIPS~\cite{23} for each pair of adjacent frames in each camera view. We then took the arithmetic mean of these scores across all frame pairs and camera views.
 % 中文直译：为评估时序一致性，我们采用两项指标量化整段表演的帧间变化（表~\ref{tab:temporal}）。其一是运动补偿误差 $E_{\mathrm{warp}}$~\cite{24}。对于每对连续帧，三种配置使用相同的光流和可见性掩码。运动补偿后，我们在每个有效像素处对 RGB 三通道的差值平方求和，再对所有有效像素的结果取平均。对于第二项指标，我们参照 Cai 等人~\cite{25} 的做法，计算每个机位下每对相邻帧之间的 LPIPS~\cite{23}，再对所有帧对和机位的得分取算术平均值。
@@ -413,12 +413,12 @@ Across the full performance, both measures decreased from 1f to 5f to 100f, cons
 The relative differences were larger in the nearly static excerpt. For 1f, $E_{\mathrm{warp}}$ was 2.23 times the value for 5f, and LPIPS between consecutive frames was 2.27 times the value for 5f. These results support our observation that texture flicker was most pronounced in 1f even when the performer barely moved. However, the performer's movements affect LPIPS between consecutive frames, and the loss of fine detail in 100f can reduce both measures. We therefore use these averages as indirect indicators of temporal stability.
 % 中文直译：在近静止片段中，三组之间的相对差异更大。1f 的 $E_{\mathrm{warp}}$ 和连续帧之间的 LPIPS 分别为 5f 的 2.23 倍和 2.27 倍。这一结果与回放观察一致，即使演员几乎没有动作，1f 的纹理闪烁仍最明显。然而，演员的动作本身会影响连续帧之间的 LPIPS，100f 中的细节丢失也可能使两项指标均降低。因此，我们将这两项指标的均值作为评估时序稳定性的参考。
 
-Across the full performance, 5f fell between 1f and 100f in both frame-wise reconstruction fidelity and the magnitude of frame-to-frame changes (Tables~\ref{tab:quality} and~\ref{tab:temporal}). We therefore chose 5f to balance reconstruction fidelity and temporal consistency.
-% 中文直译：从整段表演的评估结果来看，5f 的单帧重建精度和帧间变化幅度均介于 1f 与 100f 之间（表~\ref{tab:quality} 和表~\ref{tab:temporal}）。因此，为兼顾重建精度与时序一致性，我们选择 5f。
+Over the full performance, 5f ranked between 1f and 100f on both sets of metrics (Tables~\ref{tab:quality} and~\ref{tab:temporal}). We chose 5f to balance frame-wise fidelity and temporal consistency.
+% 中文直译：整段表演中，5f 的两组指标均介于 1f 和 100f 之间（表~\ref{tab:quality} 和表~\ref{tab:temporal}）。我们选择 5f 以兼顾逐帧保真度和时序一致性。
 
 \begin{table}[!t]
   \centering
-  \caption{Mean frame-to-frame changes across 32 views. Each view contributed 2,108 frame pairs for the full performance and 99 for the nearly static excerpt. All values are multiplied by $10^3$. Lower values indicate smaller changes. Bold marks the lowest value for each metric within each group of results.}
+  \caption{Mean frame-to-frame changes across 32 views, scaled by $10^3$. Each view contributed 2,108 frame pairs for the full performance and 99 for the nearly static excerpt. Bold indicates the smallest change per metric in each group.}
   % 中文直译：32 个视角的平均帧间变化。整段表演和近静止片段每个视角分别包含 2,108 对和 99 对连续帧。所有数值均放大 1,000 倍，数值越低表示帧间变化越小。各组结果中每项指标的最低值以粗体标出。
   \label{tab:temporal}
   \par\vspace{4pt}
@@ -480,8 +480,8 @@ Table~\ref{tab:avatar-quality} reports the mean scores across 16,000 image pairs
   \label{fig:avatar-views}
 \end{figure}
 
-Figure~\ref{fig:avatar-views} illustrates how the Gaussian avatar reproduces the performer's appearance at two scales. Renderings from four standard viewpoints (front, left, right and back) show the overall silhouette, while close-ups of the face and hands reveal details of facial expressions and finger positions.
-% 中文直译：图~\ref{fig:avatar-views} 从整体和局部两个层面展示了高斯数字人对演员外观的还原效果。正面、左侧、右侧和背面四个标准视角的渲染图展示了演员的整体轮廓，面部和手部特写则呈现了表情和手指位置的细节。
+Figure~\ref{fig:avatar-views} shows the avatar's silhouette from the front, left, right and back. Close-ups show the performer's facial expressions and finger positions.
+% 中文直译：图~\ref{fig:avatar-views} 展示了数字人正面、左侧、右侧和背面的轮廓。局部特写呈现了演员的面部表情与手指位置。
 
 % ===========================================================================
 \Needspace{4\baselineskip}
@@ -489,8 +489,8 @@ Figure~\ref{fig:avatar-views} illustrates how the Gaussian avatar reproduces the
 \label{sec:conclusion}
 % 结论
 
-In summary, we developed a volumetric video capture and reconstruction workflow to document both costume motion and stylised movements in Huangmei Opera. Using synchronised recordings from 32 cameras, we reconstructed an excerpt from \emph{Emperor's Female Son-in-Law} as Gaussian volumetric video and compared three DualGS segment lengths. We also paired multi-view images from 41 motion sequences of the same performer in training attire with fitted SMPL-X parameters to train a pose-driven Gaussian avatar.
-% 中文直译：综上，我们提出了一套体积视频采集与重建流程，用于记录黄梅戏表演中的戏服动态与演员身段技法。我们利用 32 台相机同步采集的影像，将《女驸马》选段重建为高斯体积视频，并比较了 DualGS 在三种分段长度下的重建效果。我们还采集了同一位演员身着训练服时的 41 条动作序列，将多视角图像与拟合得到的 SMPL-X 参数配对，训练了一个姿态驱动的高斯数字人。
+In summary, we used 32 synchronised cameras to document costume motion and stylised movements in Huangmei Opera. We reconstructed an excerpt from \emph{Emperor's Female Son-in-Law} as volumetric video and compared three DualGS segment lengths. We trained a Gaussian avatar on 41 sequences of the same performer in training attire, pairing multi-view images with fitted SMPL-X parameters.
+% 中文直译：综上，我们采用 32 台同步相机记录黄梅戏的戏服动态和程式化身段。我们将《女驸马》选段重建为体积视频，并比较了 DualGS 的三种分段长度。我们还利用同一演员身着训练服录制的 41 条序列，将多视角图像与拟合得到的 SMPL-X 参数配对，训练高斯数字人。
 
 For the recorded excerpt, five-frame segments preserved water-sleeve contours more clearly than 100-frame segments and produced less visible flicker during playback than independent frame reconstruction. Across five categories of recorded movements, the avatar reproduced the performer's appearance and silhouette with a mean SSIM of 0.8922 and a mean silhouette IoU of 0.9677.
 % 中文直译：对于所录选段，每段 5 帧的重建比每段 100 帧更清晰地保留了水袖轮廓，回放时可见的闪烁也少于逐帧独立重建。在五类实录动作中，化身对演员外观和轮廓的重建结果分别达到 0.8922 的平均结构相似性（SSIM）和 0.9677 的平均轮廓交并比（IoU）。
@@ -498,8 +498,8 @@ For the recorded excerpt, five-frame segments preserved water-sleeve contours mo
 The evaluation covers one performer and measures reconstruction at recorded poses and camera views. Testing on held-out motions and viewpoints would establish how well the avatar generalises. For a pose-driven avatar in stage costume, a further challenge is to predict sleeve deformation from the recent history of arm motion.
 % 中文直译：本研究仅评估了一位演员在实录姿态和采集视角下的重建效果。后续可通过留出动作和视角检验数字人的泛化能力。对于身着戏服的姿态驱动数字人，还需要研究如何根据近期手臂运动预测水袖形变。
 
-In future work, we plan to explore how to integrate both Gaussian assets into an immersive interactive system. Viewers could choose their viewpoint to watch the costumed performance in Gaussian volumetric video and select gestures or stage steps for the pose-driven Gaussian avatar to demonstrate. By enabling audiences to explore both the performance and the techniques behind it, we aim to help safeguard Huangmei Opera and share it with wider audiences.
-% 中文直译：未来，我们将探索如何将这两种高斯资产整合到沉浸式交互系统中。观众可自由选择视角，通过高斯体积视频欣赏戏服表演，也可选择感兴趣的手势或台步，由姿态驱动的高斯数字人进行示范。我们希望让观众在欣赏剧目的同时深入了解演员的身段技法，从而促进黄梅戏文化的保护与传播。
+We plan to combine the two representations in an immersive system where viewers can watch the performance from different angles and select gestures or steps for the avatar to demonstrate. This could help preserve Huangmei Opera and introduce its techniques to a wider audience.
+% 中文直译：未来，我们计划将两种表示整合到沉浸式系统中，让观众从不同角度欣赏表演，并选择手势或台步由数字人示范。这有助于保护黄梅戏，并让更多观众了解其表演技法。
 
 \InterestConflict{Zeyu Wang reports financial support from the Department of Science and Technology of Guangdong Province. Given his role as an Editorial Board Member of Virtual Reality \& Intelligent Hardware, Hongbin Zha had no involvement in the peer review of this article and has no access to information regarding its peer review. Full responsibility for the editorial process for this article was delegated to another journal editor. The remaining authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.}
 % 中文直译：王泽宇声明获得广东省科学技术厅的资金支持。鉴于查红彬担任《Virtual Reality & Intelligent Hardware》编委，他未参与本文的同行评审，也无法获取相关评审信息。本文的编辑工作由该刊另一位编辑全权负责。其余作者声明，据其所知，不存在可能被视为影响本文所述研究的经济利益冲突或个人关系。
@@ -516,13 +516,15 @@ During the preparation of this manuscript, the authors used ChatGPT and Codex (O
 \noindent\textbf{Funding:} This work was supported by the Guangdong S\&T Program (No.~2026A0505000016).
 % 中文直译：本研究获得广东省科技计划项目（编号：2026A0505000016）资助。
 
-We are especially grateful to Tinghui Duan, a young Huangmei Opera performer, for participating in the recording sessions for this study.
+We thank Tinghui Duan, a young Huangmei Opera performer, for taking part in the recordings.
 % 中文直译：感谢黄梅戏青年演员段婷慧参与本研究的数据采集与拍摄。
 
 % ===========================================================================
 % 参考文献：顺序编码制，由 make_bibitems.py 从 references.bib 生成后内联
 % ===========================================================================
-\Needspace{4\baselineskip}
+\makeatletter
+\patchcmd{\thebibliography}{\section*}{\par\Needspace{7\baselineskip}\section*}{}{}
+\makeatother
 \begin{thebibliography}{100}
 \interlinepenalty=10000
 
