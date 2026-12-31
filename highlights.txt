@@ -1,7 +1,7 @@
 Highlights
 
-• Two 32-view recordings capture one Huangmei Opera performer in different attire
-• DualGS reconstructs the performer and moving sleeves in 2,109 frames
+• We reconstruct two Gaussian avatars of one Huangmei Opera performer from 32 views
+• The performance-based avatar captures costume motion in 2,109 frames
 • Five-frame segments balance sleeve detail and temporal consistency
-• A pose-driven Gaussian avatar shares appearance parameters across 41 sequences
-• The avatar achieves a mean silhouette IoU of 0.9677 across 16,000 image pairs
+• The pose-driven avatar shares one appearance model across 41 motion sequences
+• The pose-driven avatar achieves a mean silhouette IoU of 0.9677 over 16,000 pairs

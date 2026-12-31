@@ -52,7 +52,7 @@
 \address[3]{Peking University, Beijing 100871, China;}
 \address[4]{The Hong Kong University of Science and Technology, Clear Water Bay, Kowloon, Hong Kong, China}
 
-\abstract{{\bf Abstract:} To capture both complex costume dynamics and stylised body movements in Huangmei Opera, we used 32 synchronised cameras to record the same performer in stage costume and in training attire. We reconstructed two complementary 3D Gaussian representations. For volumetric video, DualGS tracked the performer and costume jointly across 2,109 frames. Segment lengths of 1, 5 and 100 frames yielded mean peak signal-to-noise ratios of 36.710, 35.107 and 32.893~dB, respectively. Motion-compensated image error also decreased as segment length increased. Five-frame segments preserved sharper sleeve contours than 100-frame segments and reduced flicker compared with independent per-frame reconstruction. We fitted SMPL-X to 41 sequences recorded in training attire and trained a single pose-driven Gaussian avatar with pruned local blendshapes. Across 16,000 pairs of rendered and recorded images, mean structural similarity reached 0.8922 and mean silhouette intersection over union reached 0.9677. These two Gaussian assets could help preserve and share Huangmei Opera through free-viewpoint playback and interactive demonstrations of movement techniques in immersive systems.}
+\abstract{{\bf Abstract:} To capture both complex costume dynamics and stylised body movements in Huangmei Opera, we used 32 synchronised cameras to record the same performer in stage costume and in training attire. We reconstructed two complementary 3D Gaussian avatars. For the performance-based avatar, we used DualGS to reconstruct 2,109 frames of volumetric video by tracking the performer and costume jointly. Segment lengths of 1, 5 and 100 frames yielded mean peak signal-to-noise ratios of 36.710, 35.107 and 32.893~dB, respectively. Motion-compensated image error also decreased as segment length increased. Five-frame segments preserved sharper sleeve contours than 100-frame segments and reduced flicker compared with independent per-frame reconstruction. We fitted SMPL-X to 41 sequences recorded in training attire and trained the pose-driven avatar with pruned local blendshapes. Across 16,000 pairs of rendered and recorded images, mean structural similarity reached 0.8922 and mean silhouette intersection over union reached 0.9677. These two avatars could help preserve and share Huangmei Opera through free-viewpoint playback and interactive demonstrations of movement techniques in immersive systems.}
 
 \keywords{{\bf Keywords:} 3D Gaussian splatting; Volumetric video; Digital human; Chinese opera; Intangible cultural heritage}
 
@@ -63,14 +63,14 @@
 
 As a form of intangible cultural heritage, Chinese opera encompasses knowledge and skills that are transmitted across generations and evolve through continued practice. Huangmei Opera, a regional form centred on Anhui and Hubei, was included in China's first national list of intangible cultural heritage in 2006. In Huangmei Opera, performers enact the story and pass on knowledge through bodily practice. They coordinate stylised gestures, stage steps and postures with their singing to portray characters and convey emotion.
 
-In Huangmei Opera, both the costume and the performer's movements carry cultural meaning. A water-sleeve gesture, for example, draws its expressive power from the interplay between the performer's arm and wrist movements and the way the fabric unfolds and falls. Volumetric video allows viewers to change their viewpoint as a recorded performance unfolds~\cite{1,2,3}. A frontal view can reveal how the performer coordinates a turn with an arm gesture, while a side view reveals the changing contours and folds of the sleeve. Recording the performer's poses also allows the underlying movements to be replayed on a Gaussian avatar, so that viewers can study the hand and arm movements that the sleeves often conceal.
+In Huangmei Opera, both the costume and the performer's movements carry cultural meaning. A water-sleeve gesture, for example, draws its expressive power from the interplay between the performer's arm and wrist movements and the way the fabric unfolds and falls. Volumetric video allows viewers to change their viewpoint as a recorded performance unfolds~\cite{1,2,3}. A frontal view can reveal how the performer coordinates a turn with an arm gesture, while a side view reveals the changing contours and folds of the sleeve. A pose-driven Gaussian avatar can replay separately recorded movements to reveal hand and arm positions that the sleeves often conceal.
 
-To preserve both costume dynamics and the techniques behind them, we record the same Huangmei Opera performer in stage costume and in training attire. We reconstruct the costumed performance as Gaussian volumetric video using 3D Gaussian splatting~\cite{4,5} and examine how the interval between tracking restarts affects the reproduction of sleeve motion. Training attire reduces occlusion of the limbs, allowing us to estimate the performer's pose frame by frame and build a Gaussian avatar driven by body pose, hand pose and facial expression parameters.
+We reconstruct two complementary Gaussian avatars of the same Huangmei Opera performer. The \emph{performance-based avatar} preserves the recorded performance in stage costume as Gaussian volumetric video. We use 3D Gaussian splatting~\cite{4,5} to reconstruct the performer and costume together, retaining the original timing of the sleeve movements. For the \emph{pose-driven avatar}, we record the performer in training attire to reduce limb occlusion. We estimate body pose, hand pose and facial expression for each frame and use these parameters to animate the avatar.
 
 We make three contributions.
 \begin{enumerate}
-\item We combine synchronised 32-camera capture with two Gaussian reconstruction methods to document costume motion and stylised movements in Huangmei Opera.
-\item We reconstruct an excerpt from the Huangmei Opera \emph{Emperor's Female Son-in-Law} as Gaussian volumetric video for free-viewpoint playback and the study of performance techniques. To assess how well the reconstruction captures the motion of the costume, we compare three DualGS segment lengths and examine the trade-off between preserving fine sleeve details and maintaining temporal consistency.
+\item We develop a workflow for reconstructing two complementary Gaussian avatars of one Huangmei Opera performer from 32 synchronised camera views.
+\item We reconstruct a performance-based Gaussian avatar from an excerpt of the Huangmei Opera \emph{Emperor's Female Son-in-Law} for free-viewpoint playback. We compare three DualGS segment lengths to assess the trade-off between fine sleeve detail and temporal consistency in the resulting volumetric video.
 \item We capture 41 motion sequences to build a dataset documenting stylised gestures and footwork in Huangmei Opera. For each frame, we pair the multi-view images with the corresponding SMPL-X parameters~\cite{6}. We use this dataset to train a pose-driven Gaussian avatar and evaluate how accurately it reproduces the performer's appearance and silhouette across five motion categories using 16,000 image pairs.
 
 \end{enumerate}
@@ -110,12 +110,12 @@ Research on Gaussian avatars has focused on the visual fidelity and rendering ef
 \subsection{Overview of the proposed method}
 \label{sec:overview}
 
-We use synchronised recordings from 32 cameras to reconstruct a costumed Huangmei Opera performance as Gaussian volumetric video and to build a pose-driven Gaussian avatar of the same performer. Figure~\ref{fig:pipeline} illustrates both reconstruction workflows. To reproduce the complex motion of the water sleeves, we use DualGS to track the performer and costume jointly within each segment and reconstruct a Gaussian model for each frame. To reproduce the performer's movements, we fit SMPL-X to each frame of 41 sequences recorded in training attire and train a shared Gaussian avatar with pruned local blendshapes. Pose and expression parameters drive the avatar. We first describe data acquisition and then explain how we reconstruct each Gaussian representation.
+Figure~\ref{fig:pipeline} shows how we reconstruct both Gaussian avatars from 32 synchronised views. For the performance-based avatar, DualGS tracks the performer and costume within each segment and produces one Gaussian model per frame. The sequence of models reproduces the recorded motion. For the pose-driven avatar, we fit SMPL-X to each frame of 41 sequences recorded in training attire. We pair the images with the fitted parameters to train a single model with pruned local blendshapes. Changing the pose and expression parameters animates this shared model.
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=0.76\textwidth]{Figure_1.pdf}
-  \caption{Gaussian reconstruction from 32 synchronised views. (a) DualGS tracks the performer and costume together. (b) SMPL-X fits and the corresponding images from 41 sequences provide training data for a single avatar.}
+  \includegraphics[width=0.82\textwidth]{Figure_1.pdf}
+  \caption{Two Gaussian avatars reconstructed from 32 synchronised views. (a) DualGS reconstructs the performance-based avatar in stage costume as volumetric video. (b) We train the pose-driven avatar on images and SMPL-X fits from 41 sequences.}
   \label{fig:pipeline}
 \end{figure}
 
@@ -123,10 +123,11 @@ We use synchronised recordings from 32 cameras to reconstruct a costumed Huangme
 \subsection{Multi-view data acquisition and preprocessing}
 \label{sec:capture}
 
-For the volumetric recording, we chose a well-known passage from \emph{Emperor's Female Son-in-Law} that begins with the line \emph{Wei jiu Li Lang li jia yuan}. This classic Huangmei Opera excerpt lets viewers observe how the performer coordinates gestures and footwork with the singing and how the costume responds to these movements. We recorded the performer's live singing in sync with the multi-view image sequences.
+For the performance-based avatar, we chose a well-known passage from \emph{Emperor's Female Son-in-Law} that begins with the line \emph{Wei jiu Li Lang li jia yuan}. This classic Huangmei Opera excerpt lets viewers observe how the performer coordinates gestures and footwork with the singing and how the costume responds to these movements. We recorded the performer's live singing in sync with the multi-view image sequences.
 
-To reduce occlusion during pose estimation, the performer wore training attire. We recorded 41 sequences across five categories, totalling 8,135 frames (Table~\ref{tab:motion}). Drawing on our experience with motion capture, we selected 13 training movements to cover a wide range of poses so that the avatar could accurately reproduce the performer's appearance across different body positions, hand shapes and mouth shapes.
+For the pose-driven avatar, the performer wore training attire to reduce occlusion during pose estimation. We recorded 41 sequences across five categories, totalling 8,135 frames (Table~\ref{tab:motion}). Drawing on our experience with motion capture, we selected 13 training movements to cover a wide range of poses so that the avatar could accurately reproduce the performer's appearance across different body positions, hand shapes and mouth shapes.
 
+\Needspace{5\baselineskip}
 We also recorded 11 conversational actions, including greetings and nods. The remaining 17 sequences document Huangmei Opera performance techniques through seven hand gestures, four stage steps and six solo passages. For example, the orchid-finger gesture (\emph{lanhuazhi}) illustrates the relative positions of the fingers, while the circular gliding walk (\emph{yuanchang}) shows how the performer coordinates footwork with changes of direction. Five solo passages combine movement with sung lines, and the sixth captures an entrance pose (\emph{liangxiang}) that combines posture and gaze.
 
 \begin{table}[!t]
@@ -194,12 +195,13 @@ The camera array comprised 16 wide-angle cameras with horizontal fields of view 
 
 To separate the performer from the recording background, we manually outlined the foreground in the first frame to create an initial mask. We supplied this mask to MatAnyone~2~\cite{21}, which estimated an alpha matte for each subsequent frame. We used the resulting mattes to extract the performer and clothing from the multi-view recordings used for reconstruction.
 
-\Needspace{5\baselineskip}
-\subsection{Volumetric reconstruction}
+\Needspace{8\baselineskip}
+\subsection{Performance-based Gaussian avatar reconstruction}
 \label{sec:branch-volumetric}
 
-To preserve subtle changes in the contours and folds of the sleeves and faithfully reproduce the performer's three-dimensional form in motion, we chose to reconstruct the performance as Gaussian volumetric video from synchronised image sequences captured from 32 viewpoints. Specifically, we use DualGS~\cite{5} to track motion with a sparse set of joint Gaussians. A denser set of skin Gaussians represents surface appearance and follows the motion interpolated from neighbouring joint Gaussians.
+We reconstruct the performance-based avatar as a sequence of 3D Gaussian models from 32 synchronised views. Together, these models form a volumetric video that captures changes in sleeve contours and fabric folds. DualGS~\cite{5} tracks motion with a sparse set of joint Gaussians. A denser set of skin Gaussians represents surface appearance and follows the motion interpolated from neighbouring joint Gaussians.
 
+\Needspace{3\baselineskip}
 To process the 2,109-frame performance in parallel, we initially divided it into segments of 100 frames. During playback, we observed that parts of the performer's silhouette could lose definition towards the end of a segment. We therefore varied how long DualGS tracked motion before reinitialisation. Each segment starts with an independently reconstructed frame. DualGS then tracks motion within the segment, and the next segment starts afresh.
 
 We compare segment lengths of one, five and 100 frames. A segment of length $L$ contains one independently reconstructed frame and at most $L-1$ tracking steps. Thus, the five-frame configuration propagates motion estimates for at most four steps. We export the reconstructed Gaussians for each frame in PLY format.
@@ -219,11 +221,11 @@ The trained avatar can replay all 41 recorded sequences using their correspondin
 \section{Experiments and Results}
 \label{sec:experiments}
 
-We conducted two experiments to evaluate reconstruction accuracy. The first compared segment lengths of one frame (1f), five frames (5f) and 100 frames (100f) for the same costumed performance. We examined frame-wise fidelity, water-sleeve detail and visible flicker during playback.
+We evaluated the reconstruction quality of both Gaussian avatars. For the performance-based avatar, we compared DualGS segment lengths of one frame (1f), five frames (5f) and 100 frames (100f). We examined frame-wise fidelity, water-sleeve detail and visible flicker during playback.
 
-The second experiment measured how accurately the pose-driven Gaussian avatar reproduced the performer's appearance and silhouette. We drove the avatar with recorded movements from five motion categories and compared the renderings with camera images from the corresponding viewpoints and time points.
+For the pose-driven avatar, we measured how accurately the model reproduced the performer's appearance and silhouette across five motion categories. We compared renderings with camera images matched by view and frame.
 
-\subsection{Experimental setup for the costumed performance}
+\subsection{Experimental setup for the performance-based Gaussian avatar}
 \label{sec:setup}
 
 We evaluated reconstruction quality on the 2,109-frame costumed performance. We ran DualGS with the three segment lengths (1f, 5f and 100f). In the 1f configuration, each frame is reconstructed independently. We used an NVIDIA A800 GPU for reconstruction in all three configurations. We evaluated them using the same camera views, reference images and metric implementations. The image resolution was $2048 \times 1500$ pixels.
@@ -349,13 +351,13 @@ Figure~\ref{fig:avatar-views} shows the avatar's silhouette from the front, left
 \section{Conclusion}
 \label{sec:conclusion}
 
-In summary, we used 32 synchronised cameras to document costume motion and stylised movements in Huangmei Opera. We reconstructed an excerpt from \emph{Emperor's Female Son-in-Law} as volumetric video and compared three DualGS segment lengths. We trained a Gaussian avatar on 41 sequences of the same performer in training attire, pairing multi-view images with fitted SMPL-X parameters.
+We reconstructed two complementary 3D Gaussian avatars of the same Huangmei Opera performer using 32 synchronised cameras. The performance-based avatar preserves the recorded movements and costume dynamics of an excerpt from \emph{Emperor's Female Son-in-Law} as Gaussian volumetric video. The pose-driven avatar uses a single model trained on 41 sequences in training attire to reproduce movements from SMPL-X parameters.
 
-For the recorded excerpt, five-frame segments preserved water-sleeve contours more clearly than 100-frame segments and produced less visible flicker during playback than independent frame reconstruction. Across five categories of recorded movements, the avatar achieved a mean SSIM of 0.8922 and a mean silhouette IoU of 0.9677, indicating that it closely reproduced the performer's appearance and silhouette in the evaluated poses.
+For the performance-based avatar, five-frame segments preserved water-sleeve contours more clearly than 100-frame segments and produced less visible flicker during playback than independent frame reconstruction. Across five categories of recorded movements, the pose-driven avatar achieved a mean SSIM of 0.8922 and a mean silhouette IoU of 0.9677, indicating that it closely reproduced the performer's appearance and silhouette in the evaluated poses.
 
-The evaluation covers one performer and measures reconstruction at recorded poses and camera views. Testing on held-out motions and viewpoints would establish how well the avatar generalises. For a pose-driven avatar in stage costume, a further challenge is to predict sleeve deformation from the recent history of arm motion.
+The evaluation covers one performer and measures reconstruction at recorded poses and camera views. Testing on held-out motions and viewpoints would establish how well the pose-driven avatar generalises. For a pose-driven avatar in stage costume, a further challenge is to predict sleeve deformation from the recent history of arm motion.
 
-We plan to combine the two representations in an immersive system where viewers can watch the performance from different angles and select gestures or steps for the avatar to demonstrate. This could help preserve Huangmei Opera and introduce its techniques to a wider audience.
+We plan to integrate both Gaussian avatars into an immersive system. Viewers could watch the performance-based avatar from different angles and select gestures or steps for the pose-driven avatar to demonstrate. This could help preserve Huangmei Opera and introduce its techniques to a wider audience.
 
 \InterestConflict{Zeyu Wang reports financial support from the Department of Science and Technology of Guangdong Province. Given his role as an Editorial Board Member of Virtual Reality \& Intelligent Hardware, Hongbin Zha had no involvement in the peer review of this article and has no access to information regarding its peer review. Full responsibility for the editorial process for this article was delegated to another journal editor. The remaining authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.}
 

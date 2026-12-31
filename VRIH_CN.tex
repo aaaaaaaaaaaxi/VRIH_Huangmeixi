@@ -78,8 +78,8 @@
 % ===========================================================================
 % 摘要（<= 250 词）与关键词（1-7 个）
 % ===========================================================================
-\abstract{{\bf Abstract:} To capture both complex costume dynamics and stylised body movements in Huangmei Opera, we used 32 synchronised cameras to record the same performer in stage costume and in training attire. We reconstructed two complementary 3D Gaussian representations. For volumetric video, DualGS tracked the performer and costume jointly across 2,109 frames. Segment lengths of 1, 5 and 100 frames yielded mean peak signal-to-noise ratios of 36.710, 35.107 and 32.893~dB, respectively. Motion-compensated image error also decreased as segment length increased. Five-frame segments preserved sharper sleeve contours than 100-frame segments and reduced flicker compared with independent per-frame reconstruction. We fitted SMPL-X to 41 sequences recorded in training attire and trained a single pose-driven Gaussian avatar with pruned local blendshapes. Across 16,000 pairs of rendered and recorded images, mean structural similarity reached 0.8922 and mean silhouette intersection over union reached 0.9677. These two Gaussian assets could help preserve and share Huangmei Opera through free-viewpoint playback and interactive demonstrations of movement techniques in immersive systems.}
-% 中文直译：为同时呈现黄梅戏表演中戏服的复杂动态与演员的身段动作，我们用 32 台同步相机分别拍摄同一位黄梅戏演员身着戏服和训练服的表演，并根据这些影像重建了两种互补的三维高斯表示。在体积视频重建中，我们采用 DualGS 对 2,109 帧中的演员与戏服进行联合跟踪。分段长度为 1、5 和 100 帧时，平均峰值信噪比分别为 36.710、35.107 和 32.893~dB。运动补偿后的图像误差也随分段长度增加而降低。每段 5 帧比每段 100 帧保留了更清晰的水袖轮廓，且比逐帧独立重建的闪烁更少。我们对身着训练服录制的 41 条序列拟合 SMPL-X，并采用经剪枝的局部混合形状训练了一个姿态驱动的高斯数字人。在 16,000 对渲染图像和实拍图像上，平均结构相似性达到 0.8922，平均轮廓交并比达到 0.9677。这两种高斯资产有望在沉浸式交互系统中支持黄梅戏表演的自由视点回放与身段技法的互动示范，促进黄梅戏文化的保护与传播。
+\abstract{{\bf Abstract:} To capture both complex costume dynamics and stylised body movements in Huangmei Opera, we used 32 synchronised cameras to record the same performer in stage costume and in training attire. We reconstructed two complementary 3D Gaussian avatars. For the performance-based avatar, we used DualGS to reconstruct 2,109 frames of volumetric video by tracking the performer and costume jointly. Segment lengths of 1, 5 and 100 frames yielded mean peak signal-to-noise ratios of 36.710, 35.107 and 32.893~dB, respectively. Motion-compensated image error also decreased as segment length increased. Five-frame segments preserved sharper sleeve contours than 100-frame segments and reduced flicker compared with independent per-frame reconstruction. We fitted SMPL-X to 41 sequences recorded in training attire and trained the pose-driven avatar with pruned local blendshapes. Across 16,000 pairs of rendered and recorded images, mean structural similarity reached 0.8922 and mean silhouette intersection over union reached 0.9677. These two avatars could help preserve and share Huangmei Opera through free-viewpoint playback and interactive demonstrations of movement techniques in immersive systems.}
+% 中文直译：为同时呈现黄梅戏表演中戏服的复杂动态与演员的身段动作，我们用 32 台同步相机分别拍摄同一位黄梅戏演员身着戏服和训练服的表演，并根据这些影像重建了两种互补的三维高斯数字人。对于表演重建型数字人，我们采用 DualGS 联合跟踪演员与戏服，重建了 2,109 帧的体积视频。分段长度为 1、5 和 100 帧时，平均峰值信噪比分别为 36.710、35.107 和 32.893~dB。运动补偿后的图像误差也随分段长度增加而降低。每段 5 帧比每段 100 帧保留了更清晰的水袖轮廓，且比逐帧独立重建的闪烁更少。我们对身着训练服录制的 41 条序列拟合 SMPL-X，并采用经剪枝的局部混合形状训练了一个姿态驱动型高斯数字人。在 16,000 对渲染图像和实拍图像上，平均结构相似性达到 0.8922，平均轮廓交并比达到 0.9677。这两种高斯数字人有望在沉浸式交互系统中支持黄梅戏表演的自由视点回放与身段技法的互动示范，促进黄梅戏文化的保护与传播。
 
 \keywords{{\bf Keywords:} 3D Gaussian splatting; Volumetric video; Digital human; Chinese opera; Intangible cultural heritage}
 % 中文直译：关键词：三维高斯泼溅；体积视频；数字人；中国戏曲；非物质文化遗产。
@@ -93,21 +93,21 @@
 As a form of intangible cultural heritage, Chinese opera encompasses knowledge and skills that are transmitted across generations and evolve through continued practice. Huangmei Opera, a regional form centred on Anhui and Hubei, was included in China's first national list of intangible cultural heritage in 2006. In Huangmei Opera, performers enact the story and pass on knowledge through bodily practice. They coordinate stylised gestures, stage steps and postures with their singing to portray characters and convey emotion.
 % 中文直译：作为非物质文化遗产的一种形式，中国戏曲蕴含着代代相传并在持续实践中不断演变的知识与技能。黄梅戏是主要流行于安徽和湖北的地方剧种，于 2006 年列入中国首批国家级非物质文化遗产名录。在黄梅戏中，演员通过身体实践演绎剧情并且传递知识。他们将程式化手势、台步和身体姿态与唱腔相配合，以塑造角色、传达情感。
 
-In Huangmei Opera, both the costume and the performer's movements carry cultural meaning. A water-sleeve gesture, for example, draws its expressive power from the interplay between the performer's arm and wrist movements and the way the fabric unfolds and falls. Volumetric video allows viewers to change their viewpoint as a recorded performance unfolds~\cite{1,2,3}. A frontal view can reveal how the performer coordinates a turn with an arm gesture, while a side view reveals the changing contours and folds of the sleeve. Recording the performer's poses also allows the underlying movements to be replayed on a Gaussian avatar, so that viewers can study the hand and arm movements that the sleeves often conceal.
-% 中文直译：在黄梅戏中，戏服与演员的身段动作都承载着黄梅戏的文化内涵。以水袖为例，其表现力来自演员挥臂、转腕与水袖舒展、垂落之间的配合。体积视频使观众能够在观看录制的表演时自由切换视角~\cite{1,2,3}。从正面可以观察演员如何配合转身与挥臂动作，从侧面则可以看清水袖轮廓与褶皱的变化。记录演员的姿态数据，还可以在高斯数字人身上重现这些身段动作，便于观众研习常被水袖遮挡的手部和手臂动作。
+In Huangmei Opera, both the costume and the performer's movements carry cultural meaning. A water-sleeve gesture, for example, draws its expressive power from the interplay between the performer's arm and wrist movements and the way the fabric unfolds and falls. Volumetric video allows viewers to change their viewpoint as a recorded performance unfolds~\cite{1,2,3}. A frontal view can reveal how the performer coordinates a turn with an arm gesture, while a side view reveals the changing contours and folds of the sleeve. A pose-driven Gaussian avatar can replay separately recorded movements to reveal hand and arm positions that the sleeves often conceal.
+% 中文直译：在黄梅戏中，戏服与演员的身段动作都承载着黄梅戏的文化内涵。以水袖为例，其表现力来自演员挥臂、转腕与水袖舒展、垂落之间的配合。体积视频使观众能够在观看录制的表演时自由切换视角~\cite{1,2,3}。从正面可以观察演员如何配合转身与挥臂动作，从侧面则可以看清水袖轮廓与褶皱的变化。姿态驱动型高斯数字人可重现单独录制的动作，展示常被水袖遮挡的手部与手臂位置。
 
-To preserve both costume dynamics and the techniques behind them, we record the same Huangmei Opera performer in stage costume and in training attire. We reconstruct the costumed performance as Gaussian volumetric video using 3D Gaussian splatting~\cite{4,5} and examine how the interval between tracking restarts affects the reproduction of sleeve motion. Training attire reduces occlusion of the limbs, allowing us to estimate the performer's pose frame by frame and build a Gaussian avatar driven by body pose, hand pose and facial expression parameters.
-% 中文直译：为同时再现戏服的动态和演员驾驭戏服的身段技法，我们分别拍摄同一位黄梅戏演员身着戏服和训练服的表演。我们采用三维高斯泼溅技术~\cite{4,5} 将戏服表演重建为高斯体积视频，并考察运动跟踪的重启间隔对水袖运动重建效果的影响。训练服减少了对四肢的遮挡，使我们能够根据训练服影像逐帧估计演员的姿态，构建由身体姿态、手部姿态和面部表情参数驱动的高斯数字人。
+We reconstruct two complementary Gaussian avatars of the same Huangmei Opera performer. The \emph{performance-based avatar} preserves the recorded performance in stage costume as Gaussian volumetric video. We use 3D Gaussian splatting~\cite{4,5} to reconstruct the performer and costume together, retaining the original timing of the sleeve movements. For the \emph{pose-driven avatar}, we record the performer in training attire to reduce limb occlusion. We estimate body pose, hand pose and facial expression for each frame and use these parameters to animate the avatar.
+% 中文直译：我们重建了同一位黄梅戏演员的两种互补的高斯数字人。表演重建型数字人以高斯体积视频的形式保存实录的戏服表演。我们利用三维高斯泼溅技术~\cite{4,5} 联合重建演员与戏服，保留水袖运动的原始时序。为构建姿态驱动型数字人，我们采集演员身着训练服的影像，以减少肢体遮挡。我们逐帧估计身体姿态、手部姿态和面部表情，并用这些参数驱动数字人。
 
 We make three contributions.
 % 中文直译：本文有三项贡献。
 \begin{enumerate}
-\item We combine synchronised 32-camera capture with two Gaussian reconstruction methods to document costume motion and stylised movements in Huangmei Opera.
-% 中文直译：我们将 32 机位同步采集与两种高斯重建方法相结合，记录黄梅戏的戏服动态与程式化身段。
-\item We reconstruct an excerpt from the Huangmei Opera \emph{Emperor's Female Son-in-Law} as Gaussian volumetric video for free-viewpoint playback and the study of performance techniques. To assess how well the reconstruction captures the motion of the costume, we compare three DualGS segment lengths and examine the trade-off between preserving fine sleeve details and maintaining temporal consistency.
-% 中文直译：我们将黄梅戏《女驸马》选段重建为高斯体积视频，用于自由视点回放和表演技法研习。为评估戏服运动的重建效果，我们比较了 DualGS 的三种分段长度，分析保留水袖细节与维持时序一致性之间的权衡。
+\item We develop a workflow for reconstructing two complementary Gaussian avatars of one Huangmei Opera performer from 32 synchronised camera views.
+% 中文直译：我们提出一套基于 32 个同步视角的重建流程，为同一位黄梅戏演员构建两种互补的高斯数字人。
+\item We reconstruct a performance-based Gaussian avatar from an excerpt of the Huangmei Opera \emph{Emperor's Female Son-in-Law} for free-viewpoint playback. We compare three DualGS segment lengths to assess the trade-off between fine sleeve detail and temporal consistency in the resulting volumetric video.
+% 中文直译：我们根据黄梅戏《女驸马》选段重建可供自由视点回放的表演重建型高斯数字人。我们比较 DualGS 的三种分段长度，评估所得体积视频在水袖细节与时序一致性之间的权衡。
 \item We capture 41 motion sequences to build a dataset documenting stylised gestures and footwork in Huangmei Opera. For each frame, we pair the multi-view images with the corresponding SMPL-X parameters~\cite{6}. We use this dataset to train a pose-driven Gaussian avatar and evaluate how accurately it reproduces the performer's appearance and silhouette across five motion categories using 16,000 image pairs.
-% 中文直译：我们采集了 41 条动作序列，构建了记录黄梅戏程式化手势与台步等身段技法的动作数据集。我们将每帧的多视角图像与对应的 SMPL-X 参数~\cite{6} 配对。我们利用该数据集训练了一个姿态驱动的高斯数字人，并用 16,000 对图像评估其在五类动作中对演员外观和轮廓的还原精度。
+% 中文直译：我们采集了 41 条动作序列，构建了记录黄梅戏程式化手势与台步等身段技法的动作数据集。我们将每帧的多视角图像与对应的 SMPL-X 参数~\cite{6} 配对。我们利用该数据集训练了一个姿态驱动型高斯数字人，并用 16,000 对图像评估其在五类动作中对演员外观和轮廓的还原精度。
 
 \end{enumerate}
 
@@ -141,13 +141,13 @@ Rapid turns and sweeping arm movements in Chinese opera can cause layers of fabr
 
 \subsection{Pose-driven Gaussian avatars}
 \label{sec:rw-avatar}
-% 姿态驱动高斯数字人
+% 姿态驱动型高斯数字人
 
 3D Gaussian splatting can render fine details of a performer's appearance realistically and in real time, making it an increasingly popular choice for human avatar modelling. GaussianAvatar~\cite{17} learns a pose-driven avatar from a single video, while DEGAS~\cite{18} reproduces subtle facial expressions on a full-body avatar. To preserve surface detail during body motion, SplattingAvatar~\cite{19} uses a deformable mesh to control the motion of Gaussians embedded in it. Zhan et al.~\cite{20} prune local blendshapes to reduce the computational cost of modelling pose-dependent appearance on mobile devices.
 % 中文直译：三维高斯泼溅能够实时、逼真地再现演员的外观细节，因此越来越多的研究将其用于数字人建模。GaussianAvatar~\cite{17} 从单段视频中学习由姿态驱动的数字人，DEGAS~\cite{18} 则能在全身数字人上再现细微的面部表情。为在驱动身体运动的同时保留表面细节，SplattingAvatar~\cite{19} 利用可变形网格控制嵌入其中的高斯基元的运动。Zhan 等人~\cite{20} 通过对局部混合形状进行剪枝，降低了在移动设备上建模姿态相关外观的计算开销。
 
 Research on Gaussian avatars has focused on the visual fidelity and rendering efficiency. Their use in sharing traditional Chinese opera with wider audiences has received less attention. In Huangmei Opera, for example, a pose-driven Gaussian avatar could demonstrate the precise finger positions of stylised gestures and the coordination of the whole body during stage steps.
-% 中文直译：上述研究主要关注高斯数字人的外观保真度与渲染效率，对其在传统戏曲文化传播中的应用探讨较少。以黄梅戏为例，姿态驱动的高斯数字人可向观众展示程式化手势中的指形细节，以及演员行台步时的全身协调动作。
+% 中文直译：上述研究主要关注高斯数字人的外观保真度与渲染效率，对其在传统戏曲文化传播中的应用探讨较少。以黄梅戏为例，姿态驱动型高斯数字人可向观众展示程式化手势中的指形细节，以及演员行台步时的全身协调动作。
 
 \Needspace{4\baselineskip}
 \section{Method}
@@ -158,14 +158,14 @@ Research on Gaussian avatars has focused on the visual fidelity and rendering ef
 \label{sec:overview}
 % 方法概述
 
-We use synchronised recordings from 32 cameras to reconstruct a costumed Huangmei Opera performance as Gaussian volumetric video and to build a pose-driven Gaussian avatar of the same performer. Figure~\ref{fig:pipeline} illustrates both reconstruction workflows. To reproduce the complex motion of the water sleeves, we use DualGS to track the performer and costume jointly within each segment and reconstruct a Gaussian model for each frame. To reproduce the performer's movements, we fit SMPL-X to each frame of 41 sequences recorded in training attire and train a shared Gaussian avatar with pruned local blendshapes. Pose and expression parameters drive the avatar. We first describe data acquisition and then explain how we reconstruct each Gaussian representation.
-% 中文直译：我们利用 32 台相机同步采集的影像，将黄梅戏演员的戏服表演重建为高斯体积视频，并为同一位演员构建了姿态驱动的高斯数字人。图~\ref{fig:pipeline} 展示了两种重建流程。为重现水袖的复杂运动，我们采用 DualGS 在戏服序列的每个分段内联合跟踪演员与戏服，逐帧重建高斯模型。为重现演员的身段动作，我们对 41 条训练服序列逐帧拟合 SMPL-X，并采用经剪枝的局部混合形状训练一个由所有序列共享的高斯数字人。该数字人由姿态和表情参数驱动。下文将依次介绍数据采集流程和两种高斯表示的重建方法。
+Figure~\ref{fig:pipeline} shows how we reconstruct both Gaussian avatars from 32 synchronised views. For the performance-based avatar, DualGS tracks the performer and costume within each segment and produces one Gaussian model per frame. The sequence of models reproduces the recorded motion. For the pose-driven avatar, we fit SMPL-X to each frame of 41 sequences recorded in training attire. We pair the images with the fitted parameters to train a single model with pruned local blendshapes. Changing the pose and expression parameters animates this shared model.
+% 中文直译：图~\ref{fig:pipeline} 展示了如何利用 32 个同步视角重建两种高斯数字人。对于表演重建型数字人，DualGS 在每个分段内跟踪演员与戏服，每帧生成一个高斯模型。按序渲染这些模型即可再现实录动作。对于姿态驱动型数字人，我们对训练服采集的 41 条序列逐帧拟合 SMPL-X，将图像与拟合参数配对，采用经剪枝的局部混合形状训练单个共享模型。改变姿态和表情参数即可驱动该模型。
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=0.76\textwidth]{Figure_1.pdf}
-  \caption{Gaussian reconstruction from 32 synchronised views. (a) DualGS tracks the performer and costume together. (b) SMPL-X fits and the corresponding images from 41 sequences provide training data for a single avatar.}
-  % 中文直译：基于 32 个同步视角的高斯重建。（a）DualGS 同时跟踪演员与戏服。（b）利用 41 条序列的 SMPL-X 拟合结果及对应图像训练一个数字人。
+  \includegraphics[width=0.82\textwidth]{Figure_1.pdf}
+  \caption{Two Gaussian avatars reconstructed from 32 synchronised views. (a) DualGS reconstructs the performance-based avatar in stage costume as volumetric video. (b) We train the pose-driven avatar on images and SMPL-X fits from 41 sequences.}
+  % 中文直译：基于 32 个同步视角重建的两种高斯数字人。（a）DualGS 以体积视频形式重建身着戏服的表演重建型数字人。（b）利用 41 条序列的图像和 SMPL-X 拟合结果训练姿态驱动型数字人。
   \label{fig:pipeline}
 \end{figure}
 
@@ -174,12 +174,13 @@ We use synchronised recordings from 32 cameras to reconstruct a costumed Huangme
 \label{sec:capture}
 % 多视角数据采集与预处理
 
-For the volumetric recording, we chose a well-known passage from \emph{Emperor's Female Son-in-Law} that begins with the line \emph{Wei jiu Li Lang li jia yuan}. This classic Huangmei Opera excerpt lets viewers observe how the performer coordinates gestures and footwork with the singing and how the costume responds to these movements. We recorded the performer's live singing in sync with the multi-view image sequences.
-% 中文直译：体积视频采集选取了黄梅戏《女驸马》中以“为救李郎离家园”开头的经典唱段。这一脍炙人口的唱段便于观众观察演员如何将手势、台步与唱腔相配合，以及戏服如何随动作变化。我们同步采集了多视角图像序列和演员现场演唱的音频。
+For the performance-based avatar, we chose a well-known passage from \emph{Emperor's Female Son-in-Law} that begins with the line \emph{Wei jiu Li Lang li jia yuan}. This classic Huangmei Opera excerpt lets viewers observe how the performer coordinates gestures and footwork with the singing and how the costume responds to these movements. We recorded the performer's live singing in sync with the multi-view image sequences.
+% 中文直译：为构建表演重建型数字人，我们选取了黄梅戏《女驸马》中以“为救李郎离家园”开头的经典唱段。这一脍炙人口的唱段便于观众观察演员如何将手势、台步与唱腔相配合，以及戏服如何随动作变化。我们同步采集了多视角图像序列和演员现场演唱的音频。
 
-To reduce occlusion during pose estimation, the performer wore training attire. We recorded 41 sequences across five categories, totalling 8,135 frames (Table~\ref{tab:motion}). Drawing on our experience with motion capture, we selected 13 training movements to cover a wide range of poses so that the avatar could accurately reproduce the performer's appearance across different body positions, hand shapes and mouth shapes.
-% 中文直译：为减少姿态估计时的肢体遮挡，演员身着训练服完成动作采集。我们共录制了五类动作的 41 条序列，合计 8,135 帧（表~\ref{tab:motion}）。为使数字人在不同身体姿态、手型和口型下都能准确再现演员的外观，我们根据以往的动作采集经验，专门选取了 13 项训练动作，尽可能覆盖多种姿态。
+For the pose-driven avatar, the performer wore training attire to reduce occlusion during pose estimation. We recorded 41 sequences across five categories, totalling 8,135 frames (Table~\ref{tab:motion}). Drawing on our experience with motion capture, we selected 13 training movements to cover a wide range of poses so that the avatar could accurately reproduce the performer's appearance across different body positions, hand shapes and mouth shapes.
+% 中文直译：在姿态驱动型数字人的采集中，演员身着训练服，以减少姿态估计时的肢体遮挡。我们共录制了五类动作的 41 条序列，合计 8,135 帧（表~\ref{tab:motion}）。为使数字人在不同身体姿态、手型和口型下都能准确再现演员的外观，我们根据以往的动作采集经验，专门选取了 13 项训练动作，尽可能覆盖多种姿态。
 
+\Needspace{5\baselineskip}
 We also recorded 11 conversational actions, including greetings and nods. The remaining 17 sequences document Huangmei Opera performance techniques through seven hand gestures, four stage steps and six solo passages. For example, the orchid-finger gesture (\emph{lanhuazhi}) illustrates the relative positions of the fingers, while the circular gliding walk (\emph{yuanchang}) shows how the performer coordinates footwork with changes of direction. Five solo passages combine movement with sung lines, and the sixth captures an entrance pose (\emph{liangxiang}) that combines posture and gaze.
 % 中文直译：我们还采集了问候、点头等 11 项日常对话动作。其余 17 条序列记录了黄梅戏的身段技法，包括 7 项手势、4 项台步和 6 段单人表演。其中，兰花指展示了各手指的相对位置，圆场步体现了步法与行进方向变化之间的协调。6 段单人表演中，5 段展示了身段动作与唱词的配合，另 1 段记录了身姿与眼神相配合的亮相动作。
 
@@ -297,14 +298,15 @@ The camera array comprised 16 wide-angle cameras with horizontal fields of view 
 To separate the performer from the recording background, we manually outlined the foreground in the first frame to create an initial mask. We supplied this mask to MatAnyone~2~\cite{21}, which estimated an alpha matte for each subsequent frame. We used the resulting mattes to extract the performer and clothing from the multi-view recordings used for reconstruction.
 % 中文直译：为将演员与采集背景分离，我们在首帧手动勾勒前景轮廓，得到初始掩膜。随后以该掩膜为输入，使用 MatAnyone 2 估计后续各帧的透明度蒙版（alpha matte）。重建时，我们利用这些蒙版从多视角视频中提取演员及其服饰。
 
-\Needspace{5\baselineskip}
-\subsection{Volumetric reconstruction}
+\Needspace{8\baselineskip}
+\subsection{Performance-based Gaussian avatar reconstruction}
 \label{sec:branch-volumetric}
-% 体积视频重建
+% 表演重建型高斯数字人重建
 
-To preserve subtle changes in the contours and folds of the sleeves and faithfully reproduce the performer's three-dimensional form in motion, we chose to reconstruct the performance as Gaussian volumetric video from synchronised image sequences captured from 32 viewpoints. Specifically, we use DualGS~\cite{5} to track motion with a sparse set of joint Gaussians. A denser set of skin Gaussians represents surface appearance and follows the motion interpolated from neighbouring joint Gaussians.
-% 中文直译：为精细还原衣袖轮廓与褶皱的变化，高保真地再现演员表演时的三维形态，我们选用高斯体积视频技术，利用 32 个视角同步采集的图像序列重建舞台表演。具体而言，我们采用 DualGS，以一组稀疏的关节高斯跟踪运动，再由一组更密集的表面高斯表达外观，其运动通过对邻近关节高斯的运动进行插值得到。
+We reconstruct the performance-based avatar as a sequence of 3D Gaussian models from 32 synchronised views. Together, these models form a volumetric video that captures changes in sleeve contours and fabric folds. DualGS~\cite{5} tracks motion with a sparse set of joint Gaussians. A denser set of skin Gaussians represents surface appearance and follows the motion interpolated from neighbouring joint Gaussians.
+% 中文直译：我们根据 32 个同步视角的影像，用一系列三维高斯模型表示表演重建型数字人。这些模型共同构成体积视频，记录衣袖轮廓与布料褶皱的变化。DualGS~\cite{5} 用一组稀疏的关节高斯跟踪运动，再用更密集的表面高斯表示外观，其运动由邻近关节高斯的运动插值得到。
 
+\Needspace{3\baselineskip}
 To process the 2,109-frame performance in parallel, we initially divided it into segments of 100 frames. During playback, we observed that parts of the performer's silhouette could lose definition towards the end of a segment. We therefore varied how long DualGS tracked motion before reinitialisation. Each segment starts with an independently reconstructed frame. DualGS then tracks motion within the segment, and the next segment starts afresh.
 % 中文直译：为并行处理共 2,109 帧的表演序列，我们最初按每段 100 帧进行划分。回放时发现，接近段末时，演员的部分轮廓会变得模糊。因此，我们调整了 DualGS 两次初始化之间连续跟踪运动的帧数。每段首帧独立重建，随后由 DualGS 在段内跟踪运动，下一段开始时重新初始化。
 
@@ -314,7 +316,7 @@ We compare segment lengths of one, five and 100 frames. A segment of length $L$ 
 \Needspace{3\baselineskip}
 \subsection{Pose-driven Gaussian avatar reconstruction}
 \label{sec:branch-avatar}
-% 姿态驱动高斯数字人重建
+% 姿态驱动型高斯数字人重建
 
 For each frame, we fit SMPL-X~\cite{6} to the synchronised images of the performer in training attire. Body and hand parameters describe posture and finger articulation, while facial expression and jaw parameters capture changes in expression and mouth shape. All camera images at a given time share the same fitted parameters.
 % 中文直译：我们对训练服录像中每帧的同步多视角图像拟合 SMPL-X~\cite{6}。身体和手部参数描述姿态与手指关节运动，表情和下颌参数记录神情与口型的变化。同一时刻的各机位图像共享一组拟合参数。
@@ -331,15 +333,15 @@ The trained avatar can replay all 41 recorded sequences using their correspondin
 \label{sec:experiments}
 % 实验与结果
 
-We conducted two experiments to evaluate reconstruction accuracy. The first compared segment lengths of one frame (1f), five frames (5f) and 100 frames (100f) for the same costumed performance. We examined frame-wise fidelity, water-sleeve detail and visible flicker during playback.
-% 中文直译：我们开展了两项实验评估重建精度。第一项实验对同一戏服表演比较每段 1 帧（1f）、5 帧（5f）和 100 帧（100f）三种设置，考察逐帧保真度、水袖细节与回放时可见的闪烁。
+We evaluated the reconstruction quality of both Gaussian avatars. For the performance-based avatar, we compared DualGS segment lengths of one frame (1f), five frames (5f) and 100 frames (100f). We examined frame-wise fidelity, water-sleeve detail and visible flicker during playback.
+% 中文直译：我们评估了两种高斯数字人的重建质量。对于表演重建型数字人，我们比较 DualGS 每段 1 帧（1f）、5 帧（5f）和 100 帧（100f）三种设置，考察逐帧保真度、水袖细节及回放时可见的闪烁。
 
-The second experiment measured how accurately the pose-driven Gaussian avatar reproduced the performer's appearance and silhouette. We drove the avatar with recorded movements from five motion categories and compared the renderings with camera images from the corresponding viewpoints and time points.
-% 中文直译：第二项实验评估姿态驱动高斯数字人对演员外观和身体轮廓的还原精度。我们使用五类实录动作驱动化身，将渲染结果与同一视角、同一时刻的相机原图进行比较。
+For the pose-driven avatar, we measured how accurately the model reproduced the performer's appearance and silhouette across five motion categories. We compared renderings with camera images matched by view and frame.
+% 中文直译：对于姿态驱动型数字人，我们评估模型在五类动作中对演员外观与轮廓的还原精度，将每张渲染图与同一视角、同一时刻的相机图像进行比较。
 
-\subsection{Experimental setup for the costumed performance}
+\subsection{Experimental setup for the performance-based Gaussian avatar}
 \label{sec:setup}
-% 戏服表演的实验设置
+% 表演重建型高斯数字人的实验设置
 
 We evaluated reconstruction quality on the 2,109-frame costumed performance. We ran DualGS with the three segment lengths (1f, 5f and 100f). In the 1f configuration, each frame is reconstructed independently. We used an NVIDIA A800 GPU for reconstruction in all three configurations. We evaluated them using the same camera views, reference images and metric implementations. The image resolution was $2048 \times 1500$ pixels.
 % 中文直译：我们使用 2,109 帧戏服表演序列评估重建质量。我们分别以每段 1 帧、5 帧和 100 帧运行 DualGS。1f 对每帧独立重建。三组重建统一使用 NVIDIA A800 显卡。评估时，三组均采用相同的相机视角、参考图像和指标实现。图像分辨率为 2048×1500 像素。
@@ -446,7 +448,7 @@ Over the full performance, 5f ranked between 1f and 100f on both sets of metrics
 \Needspace{6\baselineskip}
 \subsection{Reconstruction quality of the pose-driven Gaussian avatar}
 \label{sec:avatar-evaluation}
-% 姿态驱动高斯数字人的重建质量
+% 姿态驱动型高斯数字人的重建质量
 
 We trained the avatar model for 260,000 iterations using data from all five motion categories. To evaluate the avatar at recorded poses and viewpoints, we sampled 100 evenly spaced frames per category, rendered each fitted SMPL-X pose from all 32 views and gave equal weight to all 16,000 image pairs.
 % 中文直译：我们使用全部五类动作的数据，对化身模型训练了 260,000 次迭代。为评估化身在实录姿态和采集视角下的重建效果，我们从每类动作中均匀抽取 100 帧，从 32 个机位渲染每个拟合的 SMPL-X 姿态，并对所得 16,000 对图像等权评估。
@@ -459,7 +461,7 @@ Following Zhan et al.~\cite{20}, we composited each rendering over its camera im
 \begin{table}[!t]
   \centering
   \caption{Mean reconstruction scores for the pose-driven Gaussian avatar across all 16,000 image pairs.}
-  % 中文直译：姿态驱动高斯数字人在全部 16,000 对图像上的平均重建指标。
+  % 中文直译：姿态驱动型高斯数字人在全部 16,000 对图像上的平均重建指标。
   \label{tab:avatar-quality}
   \par\vspace{4pt}
   \small
@@ -492,17 +494,17 @@ Figure~\ref{fig:avatar-views} shows the avatar's silhouette from the front, left
 \label{sec:conclusion}
 % 结论
 
-In summary, we used 32 synchronised cameras to document costume motion and stylised movements in Huangmei Opera. We reconstructed an excerpt from \emph{Emperor's Female Son-in-Law} as volumetric video and compared three DualGS segment lengths. We trained a Gaussian avatar on 41 sequences of the same performer in training attire, pairing multi-view images with fitted SMPL-X parameters.
-% 中文直译：综上，我们采用 32 台同步相机记录黄梅戏的戏服动态和程式化身段。我们将《女驸马》选段重建为体积视频，并比较了 DualGS 的三种分段长度。我们还利用同一演员身着训练服录制的 41 条序列，将多视角图像与拟合得到的 SMPL-X 参数配对，训练高斯数字人。
+We reconstructed two complementary 3D Gaussian avatars of the same Huangmei Opera performer using 32 synchronised cameras. The performance-based avatar preserves the recorded movements and costume dynamics of an excerpt from \emph{Emperor's Female Son-in-Law} as Gaussian volumetric video. The pose-driven avatar uses a single model trained on 41 sequences in training attire to reproduce movements from SMPL-X parameters.
+% 中文直译：我们利用 32 台同步相机采集的影像，重建了同一位黄梅戏演员的两种互补的三维高斯数字人。表演重建型数字人以高斯体积视频的形式保留《女驸马》选段中的实录动作与戏服动态。我们利用演员身着训练服录制的 41 条动作序列训练姿态驱动型数字人，并通过 SMPL-X 参数再现动作。
 
-For the recorded excerpt, five-frame segments preserved water-sleeve contours more clearly than 100-frame segments and produced less visible flicker during playback than independent frame reconstruction. Across five categories of recorded movements, the avatar achieved a mean SSIM of 0.8922 and a mean silhouette IoU of 0.9677, indicating that it closely reproduced the performer's appearance and silhouette in the evaluated poses.
-% 中文直译：对于所录选段，每段 5 帧的重建比每段 100 帧更清晰地保留了水袖轮廓，回放时可见的闪烁也少于逐帧独立重建。在五类实录动作中，化身的平均结构相似性（SSIM）为 0.8922，平均轮廓交并比（IoU）为 0.9677，说明在所评估的姿态下，化身较好地还原了演员的外观与身体轮廓。
+For the performance-based avatar, five-frame segments preserved water-sleeve contours more clearly than 100-frame segments and produced less visible flicker during playback than independent frame reconstruction. Across five categories of recorded movements, the pose-driven avatar achieved a mean SSIM of 0.8922 and a mean silhouette IoU of 0.9677, indicating that it closely reproduced the performer's appearance and silhouette in the evaluated poses.
+% 中文直译：对于表演重建型数字人，每段 5 帧的重建比每段 100 帧更清晰地保留了水袖轮廓，回放时可见的闪烁也少于逐帧独立重建。在五类实录动作中，姿态驱动型数字人的平均结构相似性（SSIM）为 0.8922，平均轮廓交并比（IoU）为 0.9677，说明在所评估的姿态下，化身较好地还原了演员的外观与身体轮廓。
 
-The evaluation covers one performer and measures reconstruction at recorded poses and camera views. Testing on held-out motions and viewpoints would establish how well the avatar generalises. For a pose-driven avatar in stage costume, a further challenge is to predict sleeve deformation from the recent history of arm motion.
-% 中文直译：本研究仅评估了一位演员在实录姿态和采集视角下的重建效果。后续可通过留出动作和视角检验数字人的泛化能力。对于身着戏服的姿态驱动数字人，还需要研究如何根据近期手臂运动预测水袖形变。
+The evaluation covers one performer and measures reconstruction at recorded poses and camera views. Testing on held-out motions and viewpoints would establish how well the pose-driven avatar generalises. For a pose-driven avatar in stage costume, a further challenge is to predict sleeve deformation from the recent history of arm motion.
+% 中文直译：本研究仅评估了一位演员在实录姿态和采集视角下的重建效果。后续可通过留出动作和视角检验姿态驱动型数字人的泛化能力。对于身着戏服的姿态驱动数字人，还需要研究如何根据近期手臂运动预测水袖形变。
 
-We plan to combine the two representations in an immersive system where viewers can watch the performance from different angles and select gestures or steps for the avatar to demonstrate. This could help preserve Huangmei Opera and introduce its techniques to a wider audience.
-% 中文直译：未来，我们计划将两种表示整合到沉浸式系统中，让观众从不同角度欣赏表演，并选择手势或台步由数字人示范。这有助于保护黄梅戏，并让更多观众了解其表演技法。
+We plan to integrate both Gaussian avatars into an immersive system. Viewers could watch the performance-based avatar from different angles and select gestures or steps for the pose-driven avatar to demonstrate. This could help preserve Huangmei Opera and introduce its techniques to a wider audience.
+% 中文直译：未来，我们计划将两种高斯数字人整合到沉浸式系统中。观众可以从不同角度观看表演重建型数字人的演出，并选择手势或台步，由姿态驱动型数字人进行示范。这有助于保护黄梅戏，并让更多观众了解其表演技法。
 
 \InterestConflict{Zeyu Wang reports financial support from the Department of Science and Technology of Guangdong Province. Given his role as an Editorial Board Member of Virtual Reality \& Intelligent Hardware, Hongbin Zha had no involvement in the peer review of this article and has no access to information regarding its peer review. Full responsibility for the editorial process for this article was delegated to another journal editor. The remaining authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.}
 % 中文直译：王泽宇声明获得广东省科学技术厅的资金支持。鉴于查红彬担任《Virtual Reality & Intelligent Hardware》编委，他未参与本文的同行评审，也无法获取相关评审信息。本文的编辑工作由该刊另一位编辑全权负责。其余作者声明，据其所知，不存在可能被视为影响本文所述研究的经济利益冲突或个人关系。
