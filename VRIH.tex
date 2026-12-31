@@ -110,7 +110,7 @@ Research on Gaussian avatars has focused on the visual fidelity and rendering ef
 \subsection{Overview of the proposed method}
 \label{sec:overview}
 
-Figure~\ref{fig:pipeline} shows how we reconstruct both Gaussian avatars from 32 synchronised views. For the performance-based avatar, DualGS tracks the performer and costume within each segment and produces one Gaussian model per frame. The sequence of models reproduces the recorded motion. For the pose-driven avatar, we fit SMPL-X to each frame of 41 sequences recorded in training attire. We pair the images with the fitted parameters to train a single model with pruned local blendshapes. Changing the pose and expression parameters animates this shared model.
+We reconstruct two Gaussian avatars of the same performer from 32 synchronised views. Figure~\ref{fig:pipeline} illustrates both reconstruction workflows. For the performance-based avatar, DualGS tracks the performer and costume within each segment and produces one Gaussian model per frame. The sequence of models reproduces the recorded motion. For the pose-driven avatar, we fit SMPL-X to each frame of 41 sequences recorded in training attire. We pair the images with the fitted parameters to train a single model with pruned local blendshapes. Changing the pose and expression parameters animates this shared model.
 
 \begin{figure}[!t]
   \centering

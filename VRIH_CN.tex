@@ -158,8 +158,8 @@ Research on Gaussian avatars has focused on the visual fidelity and rendering ef
 \label{sec:overview}
 % 方法概述
 
-Figure~\ref{fig:pipeline} shows how we reconstruct both Gaussian avatars from 32 synchronised views. For the performance-based avatar, DualGS tracks the performer and costume within each segment and produces one Gaussian model per frame. The sequence of models reproduces the recorded motion. For the pose-driven avatar, we fit SMPL-X to each frame of 41 sequences recorded in training attire. We pair the images with the fitted parameters to train a single model with pruned local blendshapes. Changing the pose and expression parameters animates this shared model.
-% 中文直译：图~\ref{fig:pipeline} 展示了如何利用 32 个同步视角重建两种高斯数字人。对于表演重建型数字人，DualGS 在每个分段内跟踪演员与戏服，每帧生成一个高斯模型。按序渲染这些模型即可再现实录动作。对于姿态驱动型数字人，我们对训练服采集的 41 条序列逐帧拟合 SMPL-X，将图像与拟合参数配对，采用经剪枝的局部混合形状训练单个共享模型。改变姿态和表情参数即可驱动该模型。
+We reconstruct two Gaussian avatars of the same performer from 32 synchronised views. Figure~\ref{fig:pipeline} illustrates both reconstruction workflows. For the performance-based avatar, DualGS tracks the performer and costume within each segment and produces one Gaussian model per frame. The sequence of models reproduces the recorded motion. For the pose-driven avatar, we fit SMPL-X to each frame of 41 sequences recorded in training attire. We pair the images with the fitted parameters to train a single model with pruned local blendshapes. Changing the pose and expression parameters animates this shared model.
+% 中文直译：我们利用 32 个视角同步采集的影像，重建了同一位演员的两种高斯数字人。图~\ref{fig:pipeline} 展示了两种数字人的重建流程。对于表演重建型数字人，DualGS 在每个分段内跟踪演员与戏服，每帧生成一个高斯模型。按序渲染这些模型即可再现实录动作。对于姿态驱动型数字人，我们对训练服采集的 41 条序列逐帧拟合 SMPL-X，将图像与拟合参数配对，采用经剪枝的局部混合形状训练单个共享模型。改变姿态和表情参数即可驱动该模型。
 
 \begin{figure}[!t]
   \centering
